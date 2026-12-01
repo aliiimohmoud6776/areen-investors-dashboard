@@ -18,7 +18,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:
  radial-gradient(900px 520px at 78% -8%,rgba(94,120,70,.38),transparent 62%),
  radial-gradient(700px 480px at 8% 18%,rgba(150,105,60,.26),transparent 60%),
  radial-gradient(800px 600px at 60% 108%,rgba(40,90,70,.34),transparent 60%),var(--bg)}
-.shell{display:grid;grid-template-columns:76px 1fr;gap:18px;max-width:1320px;margin:0 auto;padding:18px 16px 40px}
+.shell{display:grid;grid-template-columns:76px minmax(0,1fr);gap:18px;max-width:1320px;margin:0 auto;padding:18px 16px 40px}
 /* rail */
 .rail{position:sticky;top:calc(18px + env(safe-area-inset-top,0px));align-self:start;height:calc(100vh - 36px);display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 0;background:var(--glass);border:1px solid var(--line);border-radius:26px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 .rail .logo{width:44px;height:44px;border-radius:15px;background:linear-gradient(145deg,var(--mint),var(--mint2));display:grid;place-items:center;color:#05261b;font-weight:800;font-size:22px;margin-bottom:10px;box-shadow:0 10px 28px rgba(79,227,176,.28)}
@@ -124,6 +124,30 @@ h3{margin:0 0 2px;font-size:16px;font-weight:700}.sub{color:var(--mut);font-size
 .pr{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}.pr:first-of-type{border-top:0}.pr small{color:var(--mut)}
 @media (max-width:700px){.cols{grid-template-columns:1fr}.eqn i{display:none}.bx{flex:1 1 100%}}
 .pays{margin-top:12px;display:grid;gap:6px}.pays div{display:flex;justify-content:space-between;gap:10px;font-size:13px;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:12px;padding:8px 12px}.pays small{color:#bdb9aa}
+.hello{font-size:clamp(20px,2.6vw,28px)!important;margin:2px 0 14px}
+.eyebrow2{color:var(--mint);font-size:13px;font-weight:700}
+.bigval{font-size:clamp(46px,7.5vw,88px);font-weight:800;line-height:1.02;background:linear-gradient(90deg,#fff 30%,var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.5px}
+.bigval small{font-size:.25em;margin-inline-start:10px;-webkit-text-fill-color:var(--mut);font-weight:500}
+.ticker{overflow:hidden;max-width:100%;contain:paint;border:1px solid var(--line);border-radius:999px;background:var(--glass);margin-bottom:14px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.ticker .track{display:flex;gap:26px;white-space:nowrap;width:max-content;padding:10px 22px;font-size:13px;color:var(--mut);animation:tick 45s linear infinite}
+.ticker .track b{color:var(--mint);margin-inline-start:6px;font-weight:700}.ticker .track i{font-style:normal;color:var(--line)}
+.ticker:hover .track{animation-play-state:paused}
+@keyframes tick{to{transform:translateX(50%)}}
+@keyframes tk{from{opacity:0}}
+#app.static line{animation:none!important}
+.bx b,.bx small{display:inline-block}
+.metric .v{font-size:25px;white-space:nowrap}.metric .v small{white-space:nowrap}
+.sim{display:flex;flex-direction:column;gap:12px}
+.simrow{display:flex;align-items:baseline;gap:8px}.simrow b{font-size:38px;font-weight:300}.simrow small{color:var(--mut)}
+.sim input[type=range]{width:100%;accent-color:var(--mint);height:6px;cursor:pointer}
+.presets{display:flex;gap:8px;flex-wrap:wrap}
+.presets button{font:inherit;font-size:12.5px;color:var(--txt);background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;transition:.2s}
+.presets button:hover{background:rgba(79,227,176,.16);border-color:rgba(79,227,176,.5);color:var(--mint)}
+.simout{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.simout div{background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:16px;padding:10px 14px}
+.simout span{display:block;font-size:12px;color:var(--mut)}.simout b{font-size:22px;color:var(--mint)}
+.simnote{font-size:12px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){.ticker .track{animation:none}}
 .cap{grid-column:span 12;padding:18px 20px}
 .capbar{display:flex;height:14px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.08);margin:12px 0 10px}
 .capbar i{display:block;height:100%;transition:width 1s ease}
@@ -141,7 +165,7 @@ h3{margin:0 0 2px;font-size:16px;font-weight:700}.sub{color:var(--mut);font-size
 .bigv{font-size:38px;font-weight:300;margin-top:14px}.bigv small{font-size:14px;color:var(--mut)}
 .err{display:none;margin-bottom:12px;padding:10px 14px;border-radius:14px;background:rgba(224,184,124,.14);color:var(--warm);font-size:13px}
 footer{text-align:center;color:var(--mut);font-size:12px;margin-top:22px}
-@media (max-width:1000px){.shell{grid-template-columns:1fr;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+@media (max-width:1000px){.shell{grid-template-columns:minmax(0,1fr);padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
  .rail{position:fixed;inset:auto 12px calc(12px + env(safe-area-inset-bottom,0px)) 12px;top:auto;height:auto;flex-direction:row;justify-content:space-around;padding:8px;z-index:20;border-radius:22px;background:rgba(24,27,20,.82)}
  .rail .logo,.rail .sp{display:none}
  .hero,.dial,.comp,.ai,.ad,.dev,.room{grid-column:span 12}.scene,.metric{grid-column:span 6}.teach{grid-column:span 12}}
@@ -172,6 +196,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:22px}
     </div>
     <div class="err" id="err">تعذّر الاتصال بقاعدة البيانات، يتم عرض آخر بيانات محفوظة.</div>
 
+    <div class="ticker" aria-hidden="true"><div class="track" id="track"></div></div>
     <div class="grid" id="app"></div>
     <footer>بيانات مباشرة من Supabase · تتحدث تلقائيًا كل 30 ثانية</footer>
   </main>
@@ -181,13 +206,13 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:22px}
 const SUPABASE_URL="https://lmgmagaiosadqnulybwp.supabase.co";
 const SUPABASE_KEY="sb_publishable_Sr-YQEenmzFnyptM5Pe8LQ_O1_FTgpU";
 let DATA={
-  settings:{platform_name:"منصة عرين",developer_name:"أحمد حسن حامد",share_price:1500,code_value:150000,usd_rate:50,trial_teachers:42,pro_teachers:0,students:584,shares_outstanding:100,value_per_student:0,value_per_trial_teacher:0,value_per_pro_teacher:0,profits:0,ad_campaign_price:13000,ad_campaign_status:"running",ad_auto_stop_on_update:true,last_update_at:new Date().toISOString()},
+  settings:{platform_name:"منصة عرين",developer_name:"أحمد حسن حامد",share_price:1500,code_value:150000,usd_rate:50,trial_teachers:42,pro_teachers:0,students:584,shares_outstanding:100,value_per_student:0,value_per_trial_teacher:0,value_per_pro_teacher:0,profits:0,ad_campaign_price:13000,ad_campaign_status:"paused",ad_auto_stop_on_update:true,last_update_at:new Date().toISOString()},
   expenses:[{name:"اشتراكات الخدمات",note:"SMS · Vercel · Supabase · Domain",amount:600,currency:"USD"},{name:"خدمات شهرية",note:"اشتراكات شهرية",amount:5450,currency:"EGP"}],
   ai:[{model_name:"Claude",accounts:2,price_per_account:2100}],
-  payments:[{investor_id:1,amount:34800,label:"الدفعة الأولى",paid_at:null},{investor_id:1,amount:5500,label:"استثمار إضافي",paid_at:"2026-11-26"},{investor_id:2,amount:22000,label:"سداد جزء من الخدمات (600$)",paid_at:null}],
+  payments:[{investor_id:1,amount:34800,label:"الدفعة الأولى",paid_at:null},{investor_id:1,amount:5500,label:"استثمار إضافي",paid_at:"2026-11-26"},{investor_id:2,amount:22000,label:"سداد جزء من الخدمات (600 دولار)",paid_at:null}],
   investors:[{id:1,name:"رامي أحمد جادالله",role:"مستثمر",paid_amount:34800,is_remainder:false,sort_order:1},{id:2,name:"أحمد حسن حامد",role:"مبرمج المنصة",paid_amount:null,is_remainder:true,sort_order:2}]
 };
-let LIVE_RATE=null;
+let LIVE_RATE=null,SIM=25000;
 const COL=["#4fe3b0","#e0b87c","#7cc8f0","#c79bf2","#f08fb0"];
 const $=id=>document.getElementById(id);
 const f=(n,d=0)=>Number(n).toLocaleString("en-US",{maximumFractionDigits:d,minimumFractionDigits:d});
@@ -249,22 +274,28 @@ function dial(c){
   for(let i=0;i<T;i++){
     const pos=i/(T-1)*100;let k=bounds.findIndex(b=>pos<=b+0.0001);if(k<0)k=c.inv.length-1;
     const a=(start+span*i/(T-1))*Math.PI/180,long=i%6===0,ri=long?r1-5:r1;
-    h+=`<line x1="${cx+ri*Math.cos(a)}" y1="${cy+ri*Math.sin(a)}" x2="${cx+r2*Math.cos(a)}" y2="${cy+r2*Math.sin(a)}" stroke="${COL[k%5]}" stroke-width="${long?2.6:1.6}" stroke-linecap="round" opacity="${long?1:.78}"/>`;
+    h+=`<line x1="${cx+ri*Math.cos(a)}" y1="${cy+ri*Math.sin(a)}" x2="${cx+r2*Math.cos(a)}" y2="${cy+r2*Math.sin(a)}" stroke="${COL[k%5]}" stroke-width="${long?2.6:1.6}" stroke-linecap="round" opacity="${long?1:.78}" style="animation:tk .5s both;animation-delay:${i*14}ms"/>`;
   }
   return`<svg viewBox="0 0 240 240">${h}</svg>`;
 }
 
 const svcList=()=>DATA.expenses.flatMap(e=>e.currency==="EGP"?[`${e.name} · ${f(e.amount)} ج.م`]:String(e.note||e.name).split("·").map(t=>t.trim()).filter(Boolean));
+function simOut(){
+  const c=window._c;if(!c||!document.getElementById("simAmt"))return;
+  document.getElementById("simAmt").textContent=f(SIM);
+  document.getElementById("simSh").textContent=f(SIM/c.price,2);
+  document.getElementById("simPc").textContent=f(SIM/(c.total+SIM)*100,2)+"%";
+}
 function render(){
   const s=DATA.settings,c=calc(),on=s.ad_campaign_status==="running";
   $("pname").textContent=s.platform_name;
   $("today").textContent=new Date().toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
   $("rate").innerHTML=`1$ = <b class="num">${f(c.rate,2)}</b> ج.م ${LIVE_RATE?"· لحظي":""}`;
-  $("upd").textContent="آخر تحديث: "+new Date(s.last_update_at).toLocaleDateString("ar-EG",{day:"numeric",month:"short",year:"numeric"});
+  $("upd").textContent="آخر تحديث للبيانات: "+new Date(s.updated_at||s.last_update_at).toLocaleDateString("ar-EG",{day:"numeric",month:"short",year:"numeric"});
   const hr=new Date().getHours(),greet=hr<12?"صباح الخير":"مساء الخير";
   const rooms=["a","b","c"];
   const svcNames=svcList();
-  const aiTxt=DATA.ai.map(a=>`${a.model_name} · ${a.accounts} حساب × ${f(a.price_per_account)}`).join(" + ");
+  const aiTxt=DATA.ai.map(a=>`${f(a.accounts)} حساب × ${f(a.price_per_account)} ج.م`).join(" + ");
   const items=[["سعر المنصة (كود المشروع)",c.code,null],["الخدمات والاشتراكات التقنية",c.services,svcNames],["اشتراكات "+DATA.ai.map(a=>a.model_name).join(" + "),c.ai,aiTxt],["الحملة الإعلانية",c.ad,on?"شغالة":"متوقفة"]].concat(c.traction>0?[["قيمة المستخدمين (معلمين وطلاب)",c.traction,null]]:[]);
   const invCards=c.inv.map((x,k)=>{
     const head=`<div class="who"><div class="av">${esc((x.name||"؟").trim().charAt(0))}</div><div><div class="n">${esc(x.name)}</div><div class="r">${esc(x.role)}</div></div></div>`;
@@ -273,7 +304,7 @@ function render(){
       <span class="seal">${ic("code")} ${x.paid>0?`سدّد ${f(x.paid)} ج.م من الخدمات · أسهمه لا تتغير`:"لم يدفع أي مبلغ نقدي · 0 ج.م"}</span>
       <div class="paid-l">الأسهم المتبقية تعود إليه</div>
       <div class="eq">${N(x.shares,2,"eq"+k)}<small>سهم</small></div>
-      <p class="why">بقية أسهم المنصة بعد أسهم المستثمرين تعود لمبرمجها مقابل بناء الكود وتطويره بالكامل، وما سدّده من الخدمات (600$) لا يغيّر عدد أسهمه، لأن أي أسهم متبقية بعد المستثمرين ترجع له.</p>
+      <p class="why">بقية أسهم المنصة بعد أسهم المستثمرين تعود لمبرمجها مقابل بناء الكود وتطويره بالكامل، وما سدّده من الخدمات (600 دولار) لا يغيّر عدد أسهمه، لأن أي أسهم متبقية بعد المستثمرين ترجع له.</p>
       <div class="trio"><div><span>نسبة الملكية</span><b class="num">${f(x.pct,2)}%</b></div><div><span>قيمة الحصة</span><b class="num">${f(x.shares*c.price)}</b></div><div><span>المدفوع نقدًا</span><b class="num">${f(x.paid)}</b></div></div>
       ${x.pays.length?`<div class="pays">${x.pays.map(p=>`<div><span>${esc(p.label||"دفعة")}</span><b class="num">${f(p.amount)} ج.م</b></div>`).join("")}</div>`:""}
       <div class="det"><div class="h">كيف تتحسب حصته؟</div>
@@ -288,10 +319,10 @@ function render(){
     <div class="trio"><div><span>عدد الأسهم</span><b class="num">${f(x.shares,2)}</b></div><div><span>نسبة الملكية</span><b class="num">${f(x.pct,2)}%</b></div><div><span>قيمة الحصة</span><b class="num">${f(x.shares*c.price)}</b></div></div>
     ${x.pays.length>1?`<div class="pays">${x.pays.map(p=>`<div><span>${esc(p.label||"دفعة")}${p.paid_at?` <small>· ${new Date(p.paid_at).toLocaleDateString("ar-EG",{day:"numeric",month:"short",year:"numeric"})}</small>`:""}</span><b class="num">${f(p.amount)} ج.م</b></div>`).join("")}</div>`:""}
     <div class="det"><div class="h">معلومات المنصة وأسعارها</div>
-      ${items.map(it=>`<div class="r"><span class="a">${esc(it[0])}</span><span class="b num">${f(it[1])}</span>${Array.isArray(it[2])?`<div class="svc">${it[2].map(n=>`<span>${esc(n)}</span>`).join("")}<span>$${f(DATA.expenses.reduce((t,e)=>t+(e.currency==="USD"?+e.amount:0),0))} × ${f(c.rate,2)}</span></div>`:it[2]?`<div class="svc"><span>${esc(it[2])}</span></div>`:""}</div>`).join("")}
+      ${items.map(it=>`<div class="r"><span class="a">${esc(it[0])}</span><span class="b num">${f(it[1])}</span>${Array.isArray(it[2])?`<div class="svc">${it[2].map(n=>`<span>${esc(n)}</span>`).join("")}<span>${f(DATA.expenses.reduce((t,e)=>t+(e.currency==="USD"?+e.amount:0),0))} دولار × ${f(c.rate,2)} ج.م</span></div>`:it[2]?`<div class="svc"><span>${esc(it[2])}</span></div>`:""}</div>`).join("")}
       <div class="tot"><span>قيمة المنصة الإجمالية</span><span class="num">${f(c.total)} ج.م</span></div></div>
     </div></article>`;}).join("");
-  const parts=[["كود المشروع",c.code,"تكلفة تطوير الكود",ic("code")],["اشتراكات الخدمات",c.services,svcList().join(" · "),ic("server")],["اشتراكات نماذج AI",c.ai,DATA.ai.map(a=>`${a.model_name} × ${a.accounts}`).join(" · "),ic("bot")],["الحملة الإعلانية",c.ad,on?"شغالة الآن":"متوقفة",ic("mega")]];
+  const parts=[["كود المشروع",c.code,"تكلفة تطوير الكود",ic("code")],["اشتراكات الخدمات",c.services,svcList().join(" · "),ic("server")],["اشتراكات نماذج AI",c.ai,DATA.ai.map(a=>`حسابات ${a.model_name}: ${a.accounts}`).join(" · "),ic("bot")],["الحملة الإعلانية",c.ad,on?"شغالة الآن":"متوقفة",ic("mega")]];
   const cashPct=c.cash/c.total*100;
   const tt=(+s.trial_teachers||0)+(+s.pro_teachers||0),tp=tt?(+s.trial_teachers||0)/tt*100:100;
   const first=!window._r;window._r=1;
@@ -299,7 +330,8 @@ function render(){
   $("app").innerHTML=`
   <section class="card hero" style="--i:0"><div class="win"></div>
     <div><div class="label">نظرة عامة · ${esc(s.platform_name)}</div>
-      <h1 class="hello">${greet}،<br><b>فريق عرين</b></h1></div>
+      <h1 class="hello">${greet}، <b>فريق عرين</b></h1>
+      <div class="eyebrow2">قيمة المنصة الحالية</div><div class="bigval">${N(c.total,0,"hv")}<small>ج.م</small></div></div>
     <div>
       <div class="chips" style="margin-bottom:12px">
         <span class="chip">${ic("grad")} ${f(s.trial_teachers)} معلم تجريبي</span>
@@ -319,11 +351,11 @@ function render(){
       <div class="v">${N((+s.trial_teachers||0)+(+s.pro_teachers||0),0,"tt")}<small>معلم</small></div>
       <div class="split"><i style="width:${tp}%;background:var(--warm)"></i><i style="width:${100-tp}%;background:var(--mint)"></i></div>
       <div class="tl"><span><i class="d" style="background:var(--warm)"></i>تجريبي <b>${N(+s.trial_teachers||0,0,"trk")}</b></span><span><i class="d" style="background:var(--mint)"></i>Pro <b>${N(+s.pro_teachers||0,0,"prk")}</b></span></div></div></article>
-  <article class="card scene" style="--i:4;--c:#7cc8f0"><div class="tile">${ic("users")}</div><div><div class="t">عدد الطلاب</div><div class="v">${N(+s.students,0,"st")}</div></div></article>
-  <article class="card scene" style="--i:5;--c:#c79bf2"><div class="tile">${ic("coin")}</div><div><div class="t">سعر السهم</div><div class="v">${N(c.price,0,"sp")}<small>ج.م</small></div></div></article>
+  <article class="card scene" style="--i:4;--c:#7cc8f0"><div class="tile">${ic("users")}</div><div><div class="t">طالب مسجل على المنصة</div><div class="v">${N(+s.students,0,"st")}</div></div></article>
+  <article class="card scene" style="--i:5;--c:#c79bf2"><div class="tile">${ic("coin")}</div><div><div class="t">سعر السهم · القيمة ÷ ${f(c.totalShares)} سهم</div><div class="v">${N(c.price,0,"sp")}<small>ج.م</small></div></div></article>
 
   <article class="card metric" style="--i:6"><div class="k">${ic("chart")} قيمة المنصة</div><div class="v">${N(c.total,0,"tv")} <small>ج.م</small></div><div class="bar"><i style="width:100%"></i></div><div class="f">كود + خدمات + نماذج + حملة</div></article>
-  <article class="card metric" style="--i:6"><div class="k">${ic("wallet")} المدفوع نقدًا من المستثمرين</div><div class="v">${N(c.cash,0,"cs")} <small>ج.م</small></div><div class="bar"><i style="width:${cashPct}%"></i></div><div class="f">${f(cashPct,1)}% من قيمة المنصة</div></article>
+  <article class="card metric" style="--i:6"><div class="k">${ic("wallet")} نقد المستثمرين</div><div class="v">${N(c.cash,0,"cs")} <small>ج.م</small></div><div class="bar"><i style="width:${cashPct}%"></i></div><div class="f">${f(cashPct,1)}% من قيمة المنصة</div></article>
   <article class="card metric" style="--i:7"><div class="k">${ic("box")} أسهم المستثمرين</div><div class="v">${N(c.cash/c.price,2,"is")} <small>سهم</small></div><div class="bar"><i style="width:${cashPct}%"></i></div><div class="f">المدفوع ÷ سعر السهم</div></article>
   <article class="card metric" style="--i:7"><div class="k">${ic("coin")} سعر الدولار</div><div class="v">${N(c.rate,2,"rt")} <small>ج.م</small></div><div class="bar"><i style="width:100%"></i></div><div class="f">${LIVE_RATE?"سعر لحظي تلقائي":"السعر المخزن"}</div></article>
   <article class="card metric" style="--i:8"><div class="k">${ic("chart")} الأرباح</div><div class="v">${N(+s.profits||0,0,"pf")} <small>ج.م</small></div><div class="bar"><i style="width:${(+s.profits||0)>0?100:0}%"></i></div><div class="f">${(+s.profits||0)>0?"صافي الأرباح المحققة":"لم تتحقق أرباح بعد"}</div></article>
@@ -334,7 +366,12 @@ function render(){
     <div class="eqn"><div class="bx"><span>قيمة المنصة</span><b>${N(c.total,0,"pv")}</b><small>ج.م</small></div><i>÷</i><div class="bx"><span>الأسهم المصدرة</span><b>${N(c.totalShares,0,"pn")}</b><small>سهم</small></div><i>=</i><div class="bx hi"><span>سعر السهم</span><b>${N(c.price,0,"pp")}</b><small>ج.م</small></div></div>
     <div class="cols">
       <div><div class="h2">مكونات قيمة المنصة</div>${[["كود المشروع",c.code],["الخدمات والاشتراكات التقنية",c.services],["اشتراكات نماذج AI",c.ai],["الحملة الإعلانية",c.ad]].concat(c.traction>0?[["قيمة المستخدمين",c.traction]]:[]).map(r=>`<div class="pr"><span>${r[0]}</span><b class="num">${f(r[1])} ج.م</b></div>`).join("")}</div>
-      <div><div class="h2">تكلفة شراء حصة من المنصة</div>${[1,5,10,25].map(p=>`<div class="pr"><span>${p}% <small>· ${f(c.totalShares*p/100,c.totalShares*p/100%1?2:0)} سهم</small></span><b class="num">${f(c.total*p/100)} ج.م</b></div>`).join("")}</div>
+      <div class="sim"><div class="h2">محاكي الاستثمار</div>
+        <div class="simrow"><b class="num" id="simAmt">0</b><small>ج.م</small></div>
+        <input id="simR" type="range" min="1000" max="100000" step="500" value="${SIM}" aria-label="مبلغ الاستثمار" oninput="SIM=+this.value;simOut()">
+        <div class="presets">${[5000,10000,25000,50000].map(v=>`<button type="button" onclick="SIM=${v};document.getElementById('simR').value=${v};simOut()">${f(v)}</button>`).join("")}</div>
+        <div class="simout"><div><span>عدد الأسهم</span><b class="num" id="simSh">0</b></div><div><span>الحصة بعد الاستثمار</span><b class="num" id="simPc">0%</b></div></div>
+        <div class="simnote">حساب رياضي بسعر السهم الحالي، وليس عرض بيع.</div></div></div>
     </div></section>
 
   <div class="sec" id="investors"><h3>المستثمرون والمدفوع</h3><span>الأسهم تُحسب تلقائيًا من المبلغ المدفوع</span></div>
@@ -348,14 +385,20 @@ function render(){
   <section class="card comp" style="--i:11"><h3>تفصيل قيمة المنصة</h3><div class="sub">كل بند ونسبته من الإجمالي</div>
     ${parts.map(p=>`<div class="row"><div class="l"><div style="display:flex;gap:11px;align-items:center"><div class="tile" style="width:38px;height:38px;border-radius:12px">${p[3]}</div><div><div class="n">${esc(p[0])}</div><div class="m">${esc(p[2])}</div></div></div><div class="num" style="font-weight:800">${f(p[1])} ج.م</div></div><div class="bar"><i style="width:${p[1]/c.total*100}%"></i></div></div>`).join("")}</section>
   <section class="card ai" style="--i:12"><h3>اشتراكات نماذج الذكاء الاصطناعي</h3><div class="sub">عدد الحسابات وسعر الاشتراك</div>
-    ${DATA.ai.map(a=>`<div class="row"><div class="l"><div style="display:flex;gap:11px;align-items:center"><div class="tile" style="--c:#c79bf2">${ic("bot")}</div><div><div class="n">${esc(a.model_name)}</div><div class="m">${f(a.accounts)} حساب × ${f(a.price_per_account)} ج.م</div></div></div><div class="num" style="font-weight:800">${f(a.accounts*a.price_per_account)} ج.م</div></div></div>`).join("")}</section>
+    ${DATA.ai.map(a=>`<div class="row"><div class="l"><div style="display:flex;gap:11px;align-items:center"><div class="tile" style="--c:#c79bf2">${ic("bot")}</div><div><div class="n">${esc(a.model_name)}</div><div class="m">${f(a.accounts)} حساب × ${f(a.price_per_account)} ج.م</div></div></div><div class="num" style="font-weight:800">${f(a.accounts*a.price_per_account)} ج.م</div></div></div>`).join("")}
+    <div class="row"><div class="l"><span class="n">إجمالي الاشتراكات</span><b class="num">${f(c.ai)} ج.م</b></div><div class="bar"><i style="width:${c.ai/c.total*100}%;background:linear-gradient(90deg,#8d6bc0,#c79bf2)"></i></div><div class="m" style="margin-top:6px">${f(c.ai/c.total*100,1)}% من قيمة المنصة</div></div>
+    <div class="bigv" style="margin-top:6px">${N(DATA.ai.reduce((t,a)=>t+(+a.accounts||0),0),0,"aia")}<small> حساب نشط</small></div></section>
 
   <section class="card ad" id="campaign" style="--i:13"><h3>الحملة الإعلانية</h3><div class="sub">الحالة وتكلفتها</div>
     <span class="state ${on?"on":"off"}"><span class="dot ${on?"":"off"}"></span>${on?"الحملة شغالة":"الحملة متوقفة"}</span>
     <div class="bigv">${N(+s.ad_campaign_price,0,"ad")} <small>ج.م</small></div>
-    ${s.ad_auto_stop_on_update?'<div class="note">تتوقف الحملة تلقائيًا عند نزول أي تحديث جديد للمنصة.</div>':""}</section>
+    </section>
   <section class="card dev" style="--i:14"><h3>مبرمج المنصة</h3><div class="sub">صاحب الكود والتطوير</div>
-    <div class="who"><div class="av" style="--c:#e0b87c;width:58px;height:58px;font-size:24px">${esc((s.developer_name||"؟").trim().charAt(0))}</div><div><div class="n" style="font-size:22px">${esc(s.developer_name)}</div>${(()=>{const d=c.inv.find(x=>x.is_remainder);return d?`<div class="r" style="color:var(--mut)">${f(d.shares,2)} سهم · ${f(d.pct,2)}% من المنصة</div>`:""})()}</div></div></section>`;
+    ${(()=>{const d=c.inv.find(x=>x.is_remainder);return `<div class="who"><div class="av" style="--c:#e0b87c;width:58px;height:58px;font-size:24px">${esc((s.developer_name||"؟").trim().charAt(0))}</div><div><div class="n" style="font-size:22px">${esc(s.developer_name)}</div>${d?`<div class="r" style="color:var(--mut)">${f(d.shares,2)} سهم · ${f(d.pct,2)}% من المنصة</div>`:""}</div></div>${d?`<div class="bar" style="margin-top:14px"><i style="width:${d.pct}%;background:linear-gradient(90deg,#b88a4a,var(--warm))"></i></div><div class="chips" style="margin-top:14px"><span class="chip">قيمة حصته ${f(d.shares*c.price)} ج.م</span>${d.paid>0?`<span class="chip">سدّد ${f(d.paid)} ج.م من الخدمات</span>`:""}</div>`:""}`})()}
+  </section>`;
+  window._c=c;simOut();
+  const tk=[["قيمة المنصة",f(c.total)+" ج.م"],["سعر السهم",f(c.price)+" ج.م"],["المعلمون",f(tt)],["الطلاب",f(s.students)],["نقد المستثمرين",f(c.cash)+" ج.م"],["الحملة",on?"شغالة":"متوقفة"]].map(x=>`<span>${x[0]} <b>${x[1]}</b></span>`).join("<i>•</i>");
+  $("track").innerHTML=tk+"<i>•</i>"+tk+"<i>•</i>";
   counters();
 }
 document.addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.closest(".card");if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")});
