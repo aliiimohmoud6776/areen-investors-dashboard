@@ -321,11 +321,13 @@ function calc(){
   const paysOf=x=>(DATA.payments||[]).filter(p=>p.investor_id===x.id);
   const paidOf=x=>{const ps=paysOf(x);return ps.length?ps.reduce((t,p)=>t+(+p.amount||0),0):(+x.paid_amount||0)};
   const cash=DATA.investors.filter(x=>!x.is_remainder).reduce((t,x)=>t+paidOf(x),0);
-  const capital=s.include_investor_cash===false?0:cash;
-  const total=cost+traction+capital,totalShares=+s.shares_outstanding||100,price=total/totalShares;
+  const progCash=DATA.investors.filter(x=>x.is_remainder).reduce((t,x)=>t+paidOf(x),0);
+  const allCash=cash+progCash,capital=allCash;
+  const spent=services+ai+ad,unalloc=allCash-spent;
+  const total=code+allCash+traction,totalShares=+s.shares_outstanding||100,price=total/totalShares;
   const monthly=DATA.expenses.filter(e=>e.currency==="EGP").reduce((t,e)=>t+(+e.amount||0),0);
   const inv=DATA.investors.map(x=>{const shares=x.is_remainder?Math.max(totalShares-cash/price,0):paidOf(x)/price;return{...x,shares,pct:shares/totalShares*100,pays:paysOf(x),paid:paidOf(x)}});
-  return{monthly,capital,services,ai,ad,code,cost,traction,total,totalShares,inv,price,rate,cash};
+  return{monthly,capital,progCash,allCash,spent,unalloc,services,ai,ad,code,cost,traction,total,totalShares,inv,price,rate,cash};
 }
 
 function dial(c){
@@ -411,21 +413,23 @@ function render(){
   const rooms=["a","b","c"];
   const svcNames=svcList();
   const aiTxt=DATA.ai.map(a=>`${f(a.accounts)} حساب × ${f(a.price_per_account)} ج.م`).join(" + ");
-  const items=[["سعر المنصة (كود المشروع)",c.code,null],["الخدمات والاشتراكات التقنية",c.services,svcNames],["اشتراكات "+DATA.ai.map(a=>a.model_name).join(" + "),c.ai,aiTxt],["الحملة الإعلانية",c.ad,on?"شغالة":"متوقفة"]].concat(c.capital>0?[["رأس المال المستثمر (مصروفات ممولة)",c.capital,null]]:[]).concat(c.traction>0?[["قيمة المستخدمين (معلمين وطلاب)",c.traction,null]]:[]);
+  const usdSum=DATA.expenses.reduce((t,e)=>t+(e.currency==="USD"?+e.amount:0),0);
+  const spendChips=[...svcNames,aiTxt,`الحملة ${f(c.ad)} ج.م`].concat(c.unalloc>0.5?[`مصروفات أخرى ${f(c.unalloc)} ج.م`]:[]);
+  const items=[["سعر المنصة (كود المشروع)",c.code,null],["المدفوع نقدًا وصُرف على الخدمات والتشغيل",c.allCash,spendChips]].concat(c.traction>0?[["قيمة المستخدمين (معلمين وطلاب)",c.traction,null]]:[]);
   const invCards=c.inv.map((x,k)=>{
     const head=`<div class="who"><div class="av">${esc((x.name||"؟").trim().charAt(0))}</div><div><div class="n">${esc(x.name)}</div><div class="r">${esc(x.role)}</div></div><button type="button" class="certbtn" onclick="openCert(${x.id})">${ic("file")} شهادة ملكية</button></div>`;
     if(x.is_remainder){
       return `<article class="card room ${rooms[k%3]}" style="--c:${COL[k%5]};--i:${8+k}"><div class="bg"></div><div class="body">${head}
-      <span class="seal">${ic("code")} ${x.paid>0?`سدّد ${f(x.paid)} ج.م من الخدمات · أسهمه لا تتغير`:"لم يدفع أي مبلغ نقدي · 0 ج.م"}</span>
-      <div class="paid-l">الأسهم المتبقية تعود إليه</div>
+      <span class="seal">${ic("code")} كود المنصة ${f(c.code)} ج.م${x.paid>0?` + سدّد ${f(x.paid)} ج.م نقدًا`:""}</span>
+      <div class="paid-l">الأسهم المتبقية بعد المستثمر تعود إليه</div>
       <div class="eq">${N(x.shares,2,"eq"+k)}<small>سهم</small></div>
-      <p class="why">بقية أسهم المنصة بعد أسهم المستثمرين تعود لمبرمجها مقابل بناء الكود وتطويره بالكامل، وما سدّده من الخدمات (600 دولار) لا يغيّر عدد أسهمه، لأن أي أسهم متبقية بعد المستثمرين ترجع له.</p>
+      <p class="why">حصته = قيمة الكود المصدري (${f(c.code)} ج.م) + ما سدّده نقدًا على الخدمات (${f(x.paid)} ج.م). وهي بالظبط الأسهم المتبقية بعد أسهم المستثمر.</p>
       <div class="trio"><div><span>نسبة الملكية</span><b class="num">${f(x.pct,2)}%</b></div><div><span>قيمة الحصة</span><b class="num">${f(x.shares*c.price)}</b></div><div><span>المدفوع نقدًا</span><b class="num">${f(x.paid)}</b></div></div>
       ${x.pays.length?`<div class="pays">${x.pays.map(p=>`<div><span>${esc(p.label||"دفعة")}</span><b class="num">${f(p.amount)} ج.م</b></div>`).join("")}</div>`:""}
       <div class="det"><div class="h">كيف تتحسب حصته؟</div>
-        <div class="r"><span class="a">إجمالي قيمة المنصة</span><span class="b num">${f(c.total)}</span><span class="m"></span></div>
-        <div class="r"><span class="a">ناقص: ما دفعه المستثمرون نقدًا</span><span class="b num">− ${f(c.cash)}</span><span class="m"></span></div>
-        <div class="tot"><span>الباقي = حصة المبرمج</span><span class="num" style="color:var(--warm)">${f(x.shares*c.price)} ج.م</span></div></div>
+        <div class="r"><span class="a">قيمة الكود المصدري</span><span class="b num">${f(c.code)}</span><span class="m"></span></div>
+        <div class="r"><span class="a">زائد: المدفوع نقدًا</span><span class="b num">+ ${f(x.paid)}</span><span class="m"></span></div>
+        <div class="tot"><span>إجمالي مساهمته</span><span class="num" style="color:var(--warm)">${f(c.code+x.paid)} ج.م</span></div></div>
       </div></article>`;
     }
     return `<article class="card room ${rooms[k%3]}" style="--c:${COL[k%5]};--i:${8+k}"><div class="bg"></div><div class="body">${head}
@@ -437,7 +441,7 @@ function render(){
       ${items.map(it=>`<div class="r"><span class="a">${esc(it[0])}</span><span class="b num">${f(it[1])}</span>${Array.isArray(it[2])?`<div class="svc">${it[2].map(n=>`<span>${esc(n)}</span>`).join("")}<span>${f(DATA.expenses.reduce((t,e)=>t+(e.currency==="USD"?+e.amount:0),0))} دولار × ${f(c.rate,2)} ج.م</span></div>`:it[2]?`<div class="svc"><span>${esc(it[2])}</span></div>`:""}</div>`).join("")}
       <div class="tot"><span>قيمة المنصة الإجمالية</span><span class="num">${f(c.total)} ج.م</span></div></div>
     </div></article>`;}).join("");
-  const parts=[["كود المشروع",c.code,"تكلفة تطوير الكود",ic("code")],["اشتراكات الخدمات",c.services,svcList().join(" · "),ic("server")],["اشتراكات نماذج AI",c.ai,DATA.ai.map(a=>`حسابات ${a.model_name}: ${a.accounts}`).join(" · "),ic("bot")],["الحملة الإعلانية",c.ad,on?"شغالة الآن":"متوقفة",ic("mega")]].concat(c.capital>0?[["رأس المال المستثمر",c.capital,"مصروفات ممولة من مدفوعات المستثمرين",ic("wallet")]]:[]);
+  const parts=[["كود المشروع",c.code,"تكلفة تطوير الكود المصدري",ic("code")],["اشتراكات الخدمات",c.services,svcList().join(" · "),ic("server")],["اشتراكات نماذج AI",c.ai,DATA.ai.map(a=>`حسابات ${a.model_name}: ${a.accounts}`).join(" · "),ic("bot")],["الحملة الإعلانية",c.ad,on?"شغالة الآن":"متوقفة",ic("mega")]].concat(c.unalloc>0.5?[["مصروفات أخرى غير مفصّلة",c.unalloc,"باقي المدفوع نقدًا بعد البنود المسجلة",ic("wallet")]]:[]).concat(c.traction>0?[["قيمة المستخدمين",c.traction,"معلمون وطلاب",ic("users")]]:[]);
   const cashPct=c.cash/c.total*100;
   const tt=(+s.trial_teachers||0)+(+s.pro_teachers||0),tp=tt?(+s.trial_teachers||0)/tt*100:100;
   const first=!window._r;window._r=1;
@@ -454,7 +458,7 @@ function render(){
         <span class="chip">${ic("users")} ${f(s.students)} طالب</span>
         <span class="chip ${on?"ok":"bad"}"><span class="dot ${on?"":"off"}"></span>${on?"الحملة شغالة":"الحملة متوقفة"}</span>
       </div>
-      <p class="lead">قيمة المنصة <b>${f(c.total)} ج.م</b> موزعة على <b>${f(c.totalShares,0)} سهم</b> بسعر <b>${f(c.price)} ج.م</b> للسهم (القيمة ÷ الأسهم). دفع المستثمرون نقدًا <b>${f(c.cash)} ج.م</b> (${f(cashPct,1)}% من القيمة) وبقية الأسهم تعود للمبرمج.</p>
+      <p class="lead">قيمة المنصة <b>${f(c.total)} ج.م</b> موزعة على <b>${f(c.totalShares,0)} سهم</b> بسعر <b>${f(c.price)} ج.م</b> للسهم (القيمة ÷ الأسهم). القيمة = كود المشروع <b>${f(c.code)}</b> + المدفوع نقدًا <b>${f(c.allCash)}</b> (المستثمر ${f(c.cash)} والمبرمج ${f(c.progCash)}) ، وبقية الأسهم بعد المستثمر تعود للمبرمج.</p>
     </div></section>
 
   <section class="card dial" style="--i:1"><div class="label">توزيع الملكية</div>
@@ -469,7 +473,7 @@ function render(){
   <article class="card scene" style="--i:4;--c:#7cc8f0"><div class="tile">${ic("users")}</div><div><div class="t">طالب مسجل على المنصة</div><div class="v">${N(+s.students,0,"st")}</div></div></article>
   <article class="card scene" style="--i:5;--c:#c79bf2"><div class="tile">${ic("coin")}</div><div><div class="t">سعر السهم · القيمة ÷ ${f(c.totalShares)} سهم</div><div class="v">${N(c.price,0,"sp")}<small>ج.م</small></div></div></article>
 
-  <article class="card metric" style="--i:6"><div class="k">${ic("chart")} قيمة المنصة</div><div class="v">${N(c.total,0,"tv")} <small>ج.م</small></div><div class="bar"><i style="width:100%"></i></div><div class="f">كود + خدمات + نماذج + حملة + رأس المال</div></article>
+  <article class="card metric" style="--i:6"><div class="k">${ic("chart")} قيمة المنصة</div><div class="v">${N(c.total,0,"tv")} <small>ج.م</small></div><div class="bar"><i style="width:100%"></i></div><div class="f">كود المشروع + كل المدفوع نقدًا</div></article>
   <article class="card metric" style="--i:6"><div class="k">${ic("wallet")} نقد المستثمرين</div><div class="v">${N(c.cash,0,"cs")} <small>ج.م</small></div><div class="bar"><i style="width:${cashPct}%"></i></div><div class="f">${f(cashPct,1)}% من قيمة المنصة</div></article>
   <article class="card metric" style="--i:7"><div class="k">${ic("box")} أسهم المستثمرين</div><div class="v">${N(c.cash/c.price,2,"is")} <small>سهم</small></div><div class="bar"><i style="width:${cashPct}%"></i></div><div class="f">المدفوع ÷ سعر السهم</div></article>
   <article class="card metric" style="--i:7"><div class="k">${ic("coin")} سعر الدولار</div><div class="v">${N(c.rate,2,"rt")} <small>ج.م</small></div><div class="bar"><i style="width:100%"></i></div><div class="f">${LIVE_RATE?"سعر لحظي تلقائي":"السعر المخزن"}</div></article>
@@ -477,10 +481,10 @@ function render(){
   <article class="card metric" style="--i:8"><div class="k">${ic("server")} الخدمات الشهرية</div><div class="v">${N(c.monthly,0,"mo")} <small>ج.م</small></div><div class="bar"><i style="width:${c.monthly/c.total*100}%"></i></div><div class="f">اشتراكات شهرية متجددة</div></article>
 
   <section class="card price" style="--i:8"><div class="label">تسعير السهم</div>
-    <h3>كيف يتحدد سعر السهم؟</h3><div class="sub">الطريقة العالمية: القيمة السوقية للشركة ÷ عدد الأسهم المصدرة. تتحدث تلقائيًا مع بيانات المنصة وسعر الدولار.</div>
+    <h3>كيف يتحدد سعر السهم؟</h3><div class="sub">الطريقة العالمية: القيمة السوقية للشركة ÷ عدد الأسهم المصدرة. قيمة المنصة = كود المشروع + كل الأموال المدفوعة نقدًا.</div>
     <div class="eqn"><div class="bx"><span>قيمة المنصة</span><b>${N(c.total,0,"pv")}</b><small>ج.م</small></div><i>÷</i><div class="bx"><span>الأسهم المصدرة</span><b>${N(c.totalShares,0,"pn")}</b><small>سهم</small></div><i>=</i><div class="bx hi"><span>سعر السهم</span><b>${N(c.price,0,"pp")}</b><small>ج.م</small></div></div>
     <div class="cols">
-      <div><div class="h2">مكونات قيمة المنصة</div>${[["كود المشروع",c.code],["الخدمات والاشتراكات التقنية",c.services],["اشتراكات نماذج AI",c.ai],["الحملة الإعلانية",c.ad]].concat(c.capital>0?[["رأس المال المستثمر",c.capital]]:[]).concat(c.traction>0?[["قيمة المستخدمين",c.traction]]:[]).map(r=>`<div class="pr"><span>${r[0]}</span><b class="num">${f(r[1])} ج.م</b></div>`).join("")}</div>
+      <div><div class="h2">مكونات قيمة المنصة</div>${[["كود المشروع",c.code],["المدفوع من المستثمرين",c.cash],["المدفوع من المبرمج",c.progCash]].concat(c.traction>0?[["قيمة المستخدمين",c.traction]]:[]).map(r=>`<div class="pr"><span>${r[0]}</span><b class="num">${f(r[1])} ج.م</b></div>`).join("")}</div>
       <div class="sim"><div class="h2">محاكي الاستثمار</div>
         <div class="simrow"><b class="num" id="simAmt">0</b><small>ج.م</small></div>
         <input id="simR" type="range" min="1000" max="100000" step="500" value="${SIM}" aria-label="مبلغ الاستثمار" oninput="SIM=+this.value;simOut()">
@@ -494,7 +498,7 @@ function render(){
 
   <section class="card cap" id="capital" style="--i:10"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><h3>من يملك ماذا</h3><b class="num" style="color:var(--mint)">${f(c.total)} ج.م</b></div>
     <div class="capbar">${c.inv.map((x,k)=>`<i style="width:${x.pct}%;background:${COL[k%5]}"></i>`).join("")}</div>
-    <div class="caplg">${c.inv.map((x,k)=>`<span><i style="background:${COL[k%5]}"></i>${esc(x.name)}: ${x.paid<=0?`<b>بدون دفع نقدي</b> · ${f(x.shares,2)} سهم`:`<b class="num">${f(x.paid)} ج.م</b> نقدًا · ${f(x.shares,2)} سهم`} (${f(x.pct,1)}%)</span>`).join("")}</div></section>
+    <div class="caplg">${c.inv.map((x,k)=>`<span><i style="background:${COL[k%5]}"></i>${esc(x.name)}: ${x.is_remainder?`كود ${f(c.code)} + <b class="num">${f(x.paid)} ج.م</b> نقدًا · ${f(x.shares,2)} سهم`:x.paid<=0?`<b>بدون دفع نقدي</b> · ${f(x.shares,2)} سهم`:`<b class="num">${f(x.paid)} ج.م</b> نقدًا · ${f(x.shares,2)} سهم`} (${f(x.pct,1)}%)</span>`).join("")}</div></section>
 
   <div class="sec" id="growth"><h3>رحلة النمو</h3><span>أرقام حقيقية تتسجل تلقائيًا</span></div>
   <section class="card chartc" style="--i:11"><div class="label">مسار المنصة</div><div id="chart"></div></section>
@@ -513,7 +517,7 @@ function render(){
       <div id="scnRes"></div></div></section>
 
   <div class="sec" id="components"><h3>مكونات القيمة</h3><span>الاشتراكات والنماذج</span></div>
-  <section class="card comp" style="--i:11"><h3>تفصيل قيمة المنصة</h3><div class="sub">كل بند ونسبته من الإجمالي</div>
+  <section class="card comp" style="--i:11"><h3>أين ذهبت الأموال؟</h3><div class="sub">كود المشروع + توزيع المدفوع نقدًا على الخدمات والتشغيل</div>
     ${parts.map(p=>`<div class="row"><div class="l"><div style="display:flex;gap:11px;align-items:center"><div class="tile" style="width:38px;height:38px;border-radius:12px">${p[3]}</div><div><div class="n">${esc(p[0])}</div><div class="m">${esc(p[2])}</div></div></div><div class="num" style="font-weight:800">${f(p[1])} ج.م</div></div><div class="bar"><i style="width:${p[1]/c.total*100}%"></i></div></div>`).join("")}</section>
   <section class="card ai" style="--i:12"><h3>اشتراكات نماذج الذكاء الاصطناعي</h3><div class="sub">عدد الحسابات وسعر الاشتراك</div>
     ${DATA.ai.map(a=>`<div class="row"><div class="l"><div style="display:flex;gap:11px;align-items:center"><div class="tile" style="--c:#c79bf2">${ic("bot")}</div><div><div class="n">${esc(a.model_name)}</div><div class="m">${f(a.accounts)} حساب × ${f(a.price_per_account)} ج.م</div></div></div><div class="num" style="font-weight:800">${f(a.accounts*a.price_per_account)} ج.م</div></div></div>`).join("")}
