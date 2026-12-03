@@ -198,6 +198,17 @@ em{font-style:normal;font-size:13px;font-weight:700}em.up{color:var(--mint)}em.d
 @page{size:A4 landscape;margin:10mm}
 @media print{body{background:#fff!important}body::before{display:none}.shell{display:none!important}.rail{display:none!important}.modal{position:static!important;background:none!important;display:block!important;padding:0;overflow:visible}.certActions{display:none!important}.cert{box-shadow:none}}
 @media (max-width:560px){.uegrid{grid-template-columns:1fr 1fr}.cf{grid-template-columns:1fr}.cn{font-size:26px}.ck{font-size:25px}}
+.pm{grid-column:span 3}.pdist{grid-column:span 7}.pled{grid-column:span 5}
+.hrow{display:grid;grid-template-columns:1fr auto;gap:10px 16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}.hrow:first-of-type{border-top:0;padding-top:0}
+.hnums{display:flex;gap:18px;grid-column:1/2}.hnums span{display:block;font-size:11.5px;color:var(--mut)}.hnums b{font-size:17px}
+.hrow .st{justify-self:end;grid-column:2;grid-row:1}
+.st{display:inline-flex;align-items:center;gap:6px;padding:5px 13px;border-radius:999px;font-size:12.5px;font-weight:700;white-space:nowrap}.st .ic{width:14px;height:14px}
+.st.wait{background:rgba(224,184,124,.16);color:var(--warm);border:1px solid rgba(224,184,124,.4)}.st.ok{background:rgba(79,227,176,.16);color:var(--mint);border:1px solid rgba(79,227,176,.4)}
+.st.part{background:rgba(124,200,240,.16);color:var(--blue);border:1px solid rgba(124,200,240,.4)}.st.idle{background:rgba(255,255,255,.07);color:var(--mut)}
+.led{padding:12px 0;border-top:1px solid var(--line)}.led:first-of-type{border-top:0;padding-top:0}
+.lh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.lds{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ld{font-size:11.5px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(0,0,0,.25)}.ld.wait{color:var(--warm)}.ld.ok{color:var(--mint)}
+@media (max-width:700px){.hnums{gap:12px}.hrow{grid-template-columns:1fr}.hrow .st{grid-column:1;grid-row:auto;justify-self:start}.hnums{grid-column:1}}
 .cap{grid-column:span 12;padding:18px 20px}
 .capbar{display:flex;height:14px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.08);margin:12px 0 10px}
 .capbar i{display:block;height:100%;transition:width 1s ease}
@@ -218,7 +229,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:22px}
 @media (max-width:1000px){.shell{grid-template-columns:minmax(0,1fr);padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
  .rail{position:fixed;inset:auto 12px calc(12px + env(safe-area-inset-bottom,0px)) 12px;top:auto;height:auto;flex-direction:row;justify-content:space-around;padding:8px;z-index:20;border-radius:22px;background:rgba(24,27,20,.82)}
  .rail .logo,.rail .sp{display:none}
- .hero,.dial,.comp,.ai,.ad,.dev,.room,.chartc,.miles,.pulse,.ue,.scn{grid-column:span 12}.scene,.metric{grid-column:span 6}.teach{grid-column:span 12}}
+ .hero,.dial,.comp,.ai,.ad,.dev,.room,.chartc,.miles,.pulse,.ue,.scn,.pdist,.pled{grid-column:span 12}.scene,.metric{grid-column:span 6}.teach{grid-column:span 12}}
 @media (max-width:560px){.scene,.metric,.teach{grid-column:span 12}.trio{grid-template-columns:1fr 1fr 1fr}.trio b{font-size:15px}}
 #app.static .card{animation:none;opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.card{animation:none;opacity:1;transform:none}.dot{animation:none}}
@@ -259,10 +270,10 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:22px}
 const SUPABASE_URL="https://lmgmagaiosadqnulybwp.supabase.co";
 const SUPABASE_KEY="sb_publishable_Sr-YQEenmzFnyptM5Pe8LQ_O1_FTgpU";
 let DATA={
-  settings:{platform_name:"منصة عرين",developer_name:"أحمد حسن حامد",share_price:1500,code_value:150000,usd_rate:50,trial_teachers:42,pro_teachers:0,students:584,shares_outstanding:100,value_per_student:0,value_per_trial_teacher:0,value_per_pro_teacher:0,profits:0,ad_campaign_price:13000,ad_campaign_status:"paused",ad_auto_stop_on_update:true,last_update_at:new Date().toISOString()},
+  settings:{platform_name:"منصة عرين",developer_name:"أحمد حسن حامد",share_price:1500,code_value:150000,usd_rate:50,trial_teachers:42,pro_teachers:0,students:584,shares_outstanding:100,value_per_student:0,value_per_trial_teacher:0,value_per_pro_teacher:0,profits:0,monthly_price:700,ad_campaign_price:13000,ad_campaign_status:"paused",ad_auto_stop_on_update:true,last_update_at:new Date().toISOString()},
   expenses:[{name:"اشتراكات الخدمات",note:"SMS · Vercel · Supabase · Domain",amount:600,currency:"USD"},{name:"خدمات شهرية",note:"اشتراكات شهرية",amount:5450,currency:"EGP"}],
   ai:[{model_name:"Claude",accounts:2,price_per_account:2100}],
-  snaps:[],miles:[],acts:[],
+  snaps:[],miles:[],acts:[],subs:[],entries:[],dists:[],
   payments:[{investor_id:1,amount:34800,label:"الدفعة الأولى",paid_at:null},{investor_id:1,amount:5500,label:"استثمار إضافي",paid_at:"2026-11-26"},{investor_id:2,amount:22000,label:"سداد جزء من الخدمات (600 دولار)",paid_at:null}],
   investors:[{id:1,name:"رامي أحمد جادالله",role:"مستثمر",paid_amount:34800,is_remainder:false,sort_order:1},{id:2,name:"أحمد حسن حامد",role:"مبرمج المنصة",paid_amount:null,is_remainder:true,sort_order:2}]
 };
@@ -309,7 +320,7 @@ async function q(t,o,x){const r=await fetch(`${SUPABASE_URL}/rest/v1/${t}?select
 async function fetchRate(){try{const r=await fetch("https://open.er-api.com/v6/latest/USD");const j=await r.json();if(j&&j.rates&&j.rates.EGP)LIVE_RATE=+j.rates.EGP}catch(e){}}
 async function load(){
   await fetchRate();
-  try{const[s,e,a,i,pm,sn,ml,ac]=await Promise.all([q("platform_settings"),q("expenses","id"),q("ai_subscriptions","id"),q("investors","sort_order"),q("investor_payments","id").catch(()=>[]),q("platform_snapshots","day").catch(()=>[]),q("milestones","sort_order").catch(()=>[]),q("activity_log","created_at.desc","&limit=12").catch(()=>[])]);if(!s.length)throw 0;DATA={settings:s[0],expenses:e,ai:a,investors:i,payments:pm,snaps:sn,miles:ml,acts:ac};$("err").style.display="none"}catch(x){$("err").style.display="block"}
+  try{const[s,e,a,i,pm,sn,ml,ac,su,en,di]=await Promise.all([q("platform_settings"),q("expenses","id"),q("ai_subscriptions","id"),q("investors","sort_order"),q("investor_payments","id").catch(()=>[]),q("platform_snapshots","day").catch(()=>[]),q("milestones","sort_order").catch(()=>[]),q("activity_log","created_at.desc","&limit=12").catch(()=>[]),q("subscriptions","id").catch(()=>[]),q("profit_entries","created_at.desc").catch(()=>[]),q("profit_distributions","id").catch(()=>[])]);if(!s.length)throw 0;DATA={settings:s[0],expenses:e,ai:a,investors:i,payments:pm,snaps:sn,miles:ml,acts:ac,subs:su,entries:en,dists:di};$("err").style.display="none"}catch(x){$("err").style.display="block"}
   render();
 }
 function calc(){
@@ -444,6 +455,30 @@ function render(){
   const parts=[["كود المشروع",c.code,"تكلفة تطوير الكود المصدري",ic("code")],["اشتراكات الخدمات",c.services,svcList().join(" · "),ic("server")],["اشتراكات نماذج AI",c.ai,DATA.ai.map(a=>`حسابات ${a.model_name}: ${a.accounts}`).join(" · "),ic("bot")],["الحملة الإعلانية",c.ad,on?"شغالة الآن":"متوقفة",ic("mega")]].concat(c.unalloc>0.5?[["مصروفات أخرى غير مفصّلة",c.unalloc,"باقي المدفوع نقدًا بعد البنود المسجلة",ic("wallet")]]:[]).concat(c.traction>0?[["قيمة المستخدمين",c.traction,"معلمون وطلاب",ic("users")]]:[]);
   const cashPct=c.cash/c.total*100;
   const tt=(+s.trial_teachers||0)+(+s.pro_teachers||0),tp=tt?(+s.trial_teachers||0)/tt*100:100;
+  const fm=v=>f(v,Math.abs(v%1)>0.004?2:0);
+  const entries=DATA.entries||[],dists=DATA.dists||[],subsAll=DATA.subs||[];
+  const mprice=+s.monthly_price||0,proN=+s.pro_teachers||0,mrr=proN*mprice;
+  const totalProfit=entries.reduce((t,e)=>t+(+e.amount||0),0);
+  const todayStr=new Date().toDateString(),todayProfit=entries.filter(e=>new Date(e.created_at).toDateString()===todayStr).reduce((t,e)=>t+(+e.amount||0),0);
+  const pendingSubs=subsAll.filter(z=>z.status==="pending").length;
+  const byInv=c.inv.map((x,k)=>{const ds=dists.filter(d=>d.investor_id===x.id);const due=ds.reduce((t,d)=>t+(+d.amount||0),0);const got=ds.filter(d=>d.received).reduce((t,d)=>t+(+d.amount||0),0);return{x,k,due,got,left:due-got}});
+  const stOf=r=>r.due<=0?["لا مستحقات","idle"]:r.got<=0?["لم يتم الاستلام","wait"]:r.due-r.got>0.005?["استُلم جزئيًا","part"]:["تم الاستلام","ok"];
+  const anyUnreceived=dists.some(d=>!d.received);
+  const profitHtml=`
+  <div class="sec" id="profits"><h3>محرك الأرباح</h3><span>إيرادات الاشتراكات وتوزيعها على المساهمين بحسب الأسهم</span></div>
+  <article class="card metric pm" style="--i:9"><div class="k">${ic("coin")} سعر الاشتراك الشهري</div><div class="v">${N(mprice,0,"mp")} <small>ج.م</small></div><div class="bar"><i style="width:100%"></i></div><div class="f">لكل معلم Pro</div></article>
+  <article class="card metric pm" style="--i:9"><div class="k">${ic("star")} معلمو Pro المشتركون</div><div class="v">${N(proN,0,"pn2")} <small>معلم</small></div><div class="bar"><i style="width:${tt?proN/tt*100:0}%"></i></div><div class="f">${pendingSubs?`${pendingSubs} اشتراك قيد التأكيد`:"اشتراكات مؤكدة فقط"}</div></article>
+  <article class="card metric pm" style="--i:10"><div class="k">${ic("chart")} الإيراد الشهري الجاري</div><div class="v">${N(mrr,0,"mr")} <small>ج.م</small></div><div class="bar"><i style="width:${c.monthly?Math.min(mrr/c.monthly*100,100):0}%"></i></div><div class="f">${c.monthly?`يغطي ${f(Math.min(mrr/c.monthly*100,100),1)}% من الخدمات الشهرية`:"معلمو Pro × السعر"}</div></article>
+  <article class="card metric pm" style="--i:10"><div class="k">${ic("wallet")} إجمالي الأرباح المسجلة</div><div class="v">${N(totalProfit,0,"tp")} <small>ج.م</small></div><div class="bar"><i style="width:${totalProfit>0?100:0}%"></i></div><div class="f">${todayProfit>0?`منها اليوم ${fm(todayProfit)} ج.م`:"لم تُسجَّل أرباح اليوم"}</div></article>
+  <section class="card pdist" style="--i:11"><div class="label">التوزيع على المساهمين</div><h3>نصيب كل مساهم من الأرباح</h3><div class="sub">يُوزَّع كل ربح تلقائيًا بنسبة الأسهم وقت تسجيله، وتظهر حالة الاستلام لكل مساهم</div>
+    ${byInv.map(r=>{const st=stOf(r);return `<div class="hrow" style="--c:${COL[r.k%5]}"><div class="who" style="margin:0"><div class="av" style="width:42px;height:42px;font-size:17px">${esc((r.x.name||"؟").trim().charAt(0))}</div><div><div class="n" style="font-size:15px">${esc(r.x.name)}</div><div class="r" style="color:var(--mut);font-size:12px">${f(r.x.pct,2)}% من الأسهم</div></div></div>
+      <div class="hnums"><div><span>مستحق</span><b class="num">${fm(r.due)}</b></div><div><span>مستلم</span><b class="num">${fm(r.got)}</b></div><div><span>متبقٍ</span><b class="num" style="color:var(--warm)">${fm(r.left)}</b></div></div>
+      <span class="st ${st[1]}">${st[1]==="ok"?ic("check"):""}${st[0]}</span>
+      <div class="bar" style="grid-column:1/-1"><i style="width:${r.due>0?r.got/r.due*100:0}%;background:linear-gradient(90deg,#2a9d77,var(--mint))"></i></div></div>`}).join("")}
+    ${anyUnreceived?`<div class="note">حاليًا لا يتم صرف أرباح للمساهمين. كل المستحقات مسجلة ومحفوظة بحالة "لم يتم الاستلام" إلى أن يتم التسليم الفعلي ويُسجَّل.</div>`:""}</section>
+  <section class="card pled" style="--i:12"><div class="label">سجل الأرباح</div><h3>آخر العمليات</h3><div class="sub">كل اشتراك مؤكد يُسجَّل كربح ويتوزع فورًا</div>
+    ${entries.length?entries.slice(0,6).map(e=>{const ds=dists.filter(d=>d.entry_id===e.id);return `<div class="led"><div class="lh"><div><div class="n">${esc((e.note||"ربح").replace("اشتراك شهري: ","اشتراك شهري · "))}</div><div class="m">${new Date(e.created_at).toLocaleString("ar-EG",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})}</div></div><b class="num" style="color:var(--mint)">+ ${fm(+e.amount)} ج.م</b></div>
+      <div class="lds">${ds.map(d=>{const inv=c.inv.find(z=>z.id===d.investor_id);return `<span class="ld ${d.received?"ok":"wait"}">${esc(inv?inv.name.split(" ")[0]:"")} · ${fm(+d.amount)} · ${d.received?"مستلم":"لم يُستلم"}</span>`}).join("")}</div></div>`}).join(""):`<div class="empty">${ic("coin")}<div>لا توجد أرباح مسجلة بعد</div><small>أول اشتراك مؤكد هيظهر هنا ويتوزع تلقائيًا.</small></div>`}</section>`;
   const first=!window._r;window._r=1;
   $("app").className="grid"+(first?"":" static");
   $("app").innerHTML=`
@@ -499,7 +534,7 @@ function render(){
   <section class="card cap" id="capital" style="--i:10"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><h3>من يملك ماذا</h3><b class="num" style="color:var(--mint)">${f(c.total)} ج.م</b></div>
     <div class="capbar">${c.inv.map((x,k)=>`<i style="width:${x.pct}%;background:${COL[k%5]}"></i>`).join("")}</div>
     <div class="caplg">${c.inv.map((x,k)=>`<span><i style="background:${COL[k%5]}"></i>${esc(x.name)}: ${x.is_remainder?`كود ${f(c.code)} + <b class="num">${f(x.paid)} ج.م</b> نقدًا · ${f(x.shares,2)} سهم`:x.paid<=0?`<b>بدون دفع نقدي</b> · ${f(x.shares,2)} سهم`:`<b class="num">${f(x.paid)} ج.م</b> نقدًا · ${f(x.shares,2)} سهم`} (${f(x.pct,1)}%)</span>`).join("")}</div></section>
-
+${profitHtml}
   <div class="sec" id="growth"><h3>رحلة النمو</h3><span>أرقام حقيقية تتسجل تلقائيًا</span></div>
   <section class="card chartc" style="--i:11"><div class="label">مسار المنصة</div><div id="chart"></div></section>
   <section class="card miles" style="--i:12"><div class="label">المراحل القادمة</div><h3>خريطة الإنجازات</h3><div class="sub">أهداف النمو وتقدمنا نحوها</div>
