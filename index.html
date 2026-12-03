@@ -211,6 +211,7 @@ em{font-style:normal;font-size:13px;font-weight:700}em.up{color:var(--mint)}em.d
 @media (max-width:700px){.hnums{gap:12px}.hrow{grid-template-columns:1fr}.hrow .st{grid-column:1;grid-row:auto;justify-self:start}.hnums{grid-column:1}}
 .pshare{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:12px;padding:10px 14px;border-radius:16px;background:linear-gradient(145deg,rgba(79,227,176,.14),rgba(0,0,0,.28));border:1px solid rgba(79,227,176,.3)}
 .pshare span{display:block;font-size:11.5px;color:#bdb9aa}.pshare b{font-size:18px;color:var(--mint)}.pshare .st{margin-inline-start:auto;font-size:12px;display:inline-flex}
+.metric.m6{grid-column:span 6}
 .cap{grid-column:span 12;padding:18px 20px}
 .capbar{display:flex;height:14px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.08);margin:12px 0 10px}
 .capbar i{display:block;height:100%;transition:width 1s ease}
@@ -513,9 +514,7 @@ function render(){
   <div class="sec" id="investors"><h3>المستثمرون والمدفوع</h3><span>الأسهم تُحسب تلقائيًا من المبلغ المدفوع</span></div>
   ${invCards}
 
-  <section class="card cap" id="capital" style="--i:10"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><h3>من يملك ماذا</h3><b class="num" style="color:var(--mint)">${f(c.total)} ج.م</b></div>
-    <div class="capbar">${c.inv.map((x,k)=>`<i style="width:${x.pct}%;background:${COL[k%5]}"></i>`).join("")}</div>
-    <div class="caplg">${c.inv.map((x,k)=>`<span><i style="background:${COL[k%5]}"></i>${esc(x.name)}: ${x.is_remainder?`كود ${f(c.code)} + <b class="num">${f(x.paid)} ج.م</b> نقدًا · ${f(x.shares,2)} سهم`:x.paid<=0?`<b>بدون دفع نقدي</b> · ${f(x.shares,2)} سهم`:`<b class="num">${f(x.paid)} ج.م</b> نقدًا · ${f(x.shares,2)} سهم`} (${f(x.pct,1)}%)</span>`).join("")}</div></section>
+  
   <article class="card scene teach" style="--i:2"><div class="tile big">${ic("grad")}</div>
     <div class="tb"><div class="t">إجمالي المعلمين على المنصة</div>
       <div class="v">${N((+s.trial_teachers||0)+(+s.pro_teachers||0),0,"tt")}<small>معلم</small></div>
@@ -524,12 +523,12 @@ function render(){
   <article class="card scene" style="--i:4;--c:#7cc8f0"><div class="tile">${ic("users")}</div><div><div class="t">طالب مسجل على المنصة</div><div class="v">${N(+s.students,0,"st")}</div></div></article>
   <article class="card scene" style="--i:5;--c:#c79bf2"><div class="tile">${ic("coin")}</div><div><div class="t">سعر السهم · القيمة ÷ ${f(c.totalShares)} سهم</div><div class="v">${N(c.price,0,"sp")}<small>ج.م</small></div></div></article>
 
-  <article class="card metric" style="--i:6"><div class="k">${ic("chart")} قيمة المنصة</div><div class="v">${N(c.total,0,"tv")} <small>ج.م</small></div><div class="bar"><i style="width:100%"></i></div><div class="f">كود المشروع + كل المدفوع نقدًا</div></article>
-  <article class="card metric" style="--i:6"><div class="k">${ic("wallet")} نقد المستثمرين</div><div class="v">${N(c.cash,0,"cs")} <small>ج.م</small></div><div class="bar"><i style="width:${cashPct}%"></i></div><div class="f">${f(cashPct,1)}% من قيمة المنصة</div></article>
-  <article class="card metric" style="--i:7"><div class="k">${ic("box")} أسهم المستثمرين</div><div class="v">${N(c.cash/c.price,2,"is")} <small>سهم</small></div><div class="bar"><i style="width:${cashPct}%"></i></div><div class="f">المدفوع ÷ سعر السهم</div></article>
-  <article class="card metric" style="--i:7"><div class="k">${ic("coin")} سعر الدولار</div><div class="v">${N(c.rate,2,"rt")} <small>ج.م</small></div><div class="bar"><i style="width:100%"></i></div><div class="f">${LIVE_RATE?"سعر لحظي تلقائي":"السعر المخزن"}</div></article>
-  <article class="card metric" style="--i:8"><div class="k">${ic("chart")} الأرباح</div><div class="v">${N(+s.profits||0,0,"pf")} <small>ج.م</small></div><div class="bar"><i style="width:${(+s.profits||0)>0?100:0}%"></i></div><div class="f">${(+s.profits||0)>0?"صافي الأرباح المحققة":"لم تتحقق أرباح بعد"}</div></article>
-  <article class="card metric" style="--i:8"><div class="k">${ic("server")} الخدمات الشهرية</div><div class="v">${N(c.monthly,0,"mo")} <small>ج.م</small></div><div class="bar"><i style="width:${c.monthly/c.total*100}%"></i></div><div class="f">اشتراكات شهرية متجددة</div></article>
+  
+  
+  
+  <article class="card metric m6" style="--i:7"><div class="k">${ic("coin")} سعر الدولار</div><div class="v">${N(c.rate,2,"rt")} <small>ج.م</small></div><div class="bar"><i style="width:100%"></i></div><div class="f">${LIVE_RATE?"سعر لحظي تلقائي":"السعر المخزن"}</div></article>
+  
+  <article class="card metric m6" style="--i:8"><div class="k">${ic("server")} الخدمات الشهرية</div><div class="v">${N(c.monthly,0,"mo")} <small>ج.م</small></div><div class="bar"><i style="width:${c.monthly/c.total*100}%"></i></div><div class="f">اشتراكات شهرية متجددة</div></article>
 
   <section class="card price" style="--i:8"><div class="label">تسعير السهم</div>
     <h3>كيف يتحدد سعر السهم؟</h3><div class="sub">الطريقة العالمية: القيمة السوقية للشركة ÷ عدد الأسهم المصدرة. قيمة المنصة = كود المشروع + كل الأموال المدفوعة نقدًا.</div>
