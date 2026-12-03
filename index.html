@@ -84,7 +84,7 @@ h3{margin:0 0 2px;font-size:16px;font-weight:700}.sub{color:var(--mut);font-size
 .metric .f{font-size:11.5px;color:var(--mut);margin-top:8px}
 .sec{grid-column:span 12;display:flex;justify-content:space-between;align-items:end;margin:14px 4px 0}
 .sec h3{font-size:19px}.sec span{color:var(--mut);font-size:12.5px}
-.room{grid-column:span 6;min-height:560px;padding:0;display:flex;flex-direction:column;justify-content:flex-end}
+.room{grid-column:span 6;min-height:600px;padding:0;display:flex;flex-direction:column;justify-content:flex-end}
 .room .bg{position:absolute;inset:0}
 .room.a .bg{background:radial-gradient(380px 240px at 82% 12%,rgba(255,214,150,.45),transparent 62%),linear-gradient(155deg,#5d4a35 0%,#2a2a20 55%,#171a13 100%)}
 .room.b .bg{background:radial-gradient(380px 240px at 18% 14%,rgba(150,225,200,.32),transparent 62%),linear-gradient(155deg,#3a4d40 0%,#232a22 55%,#12150f 100%)}
@@ -209,6 +209,8 @@ em{font-style:normal;font-size:13px;font-weight:700}em.up{color:var(--mint)}em.d
 .lh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.lds{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .ld{font-size:11.5px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(0,0,0,.25)}.ld.wait{color:var(--warm)}.ld.ok{color:var(--mint)}
 @media (max-width:700px){.hnums{gap:12px}.hrow{grid-template-columns:1fr}.hrow .st{grid-column:1;grid-row:auto;justify-self:start}.hnums{grid-column:1}}
+.pshare{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:12px;padding:10px 14px;border-radius:16px;background:linear-gradient(145deg,rgba(79,227,176,.14),rgba(0,0,0,.28));border:1px solid rgba(79,227,176,.3)}
+.pshare span{display:block;font-size:11.5px;color:#bdb9aa}.pshare b{font-size:18px;color:var(--mint)}.pshare .st{margin-inline-start:auto;font-size:12px;display:inline-flex}
 .cap{grid-column:span 12;padding:18px 20px}
 .capbar{display:flex;height:14px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.08);margin:12px 0 10px}
 .capbar i{display:block;height:100%;transition:width 1s ease}
@@ -422,6 +424,9 @@ function render(){
   $("upd").textContent="آخر تحديث للبيانات: "+new Date(s.updated_at||s.last_update_at).toLocaleDateString("ar-EG",{day:"numeric",month:"short",year:"numeric"});
   const hr=new Date().getHours(),greet=hr<12?"صباح الخير":"مساء الخير";
   const rooms=["a","b","c"];
+  const fm2=v=>f(v,Math.abs(v%1)>0.004?2:0);
+  const pOf=x=>{const ds=(DATA.dists||[]).filter(d=>d.investor_id===x.id);const due=ds.reduce((t,d)=>t+(+d.amount||0),0),got=ds.filter(d=>d.received).reduce((t,d)=>t+(+d.amount||0),0);const st=due<=0?["لا مستحقات","idle"]:got<=0?["لم يتم الاستلام","wait"]:due-got>0.005?["استُلم جزئيًا","part"]:["تم الاستلام","ok"];return{due,got,st}};
+  const pshare=x=>{const q=pOf(x);return `<div class="pshare"><div><span>نصيبه من الأرباح</span><b class="num">${f(x.pct,2)}%</b></div><div><span>مستحق له</span><b class="num">${fm2(q.due)} ج.م</b></div><span class="st ${q.st[1]}">${q.st[1]==="ok"?ic("check"):""}${q.st[0]}</span></div>`};
   const svcNames=svcList();
   const aiTxt=DATA.ai.map(a=>`${f(a.accounts)} حساب × ${f(a.price_per_account)} ج.م`).join(" + ");
   const usdSum=DATA.expenses.reduce((t,e)=>t+(e.currency==="USD"?+e.amount:0),0);
@@ -436,6 +441,7 @@ function render(){
       <div class="eq">${N(x.shares,2,"eq"+k)}<small>سهم</small></div>
       <p class="why">حصته = قيمة الكود المصدري (${f(c.code)} ج.م) + ما سدّده نقدًا على الخدمات (${f(x.paid)} ج.م). وهي بالظبط الأسهم المتبقية بعد أسهم المستثمر.</p>
       <div class="trio"><div><span>نسبة الملكية</span><b class="num">${f(x.pct,2)}%</b></div><div><span>قيمة الحصة</span><b class="num">${f(x.shares*c.price)}</b></div><div><span>المدفوع نقدًا</span><b class="num">${f(x.paid)}</b></div></div>
+      ${pshare(x)}
       ${x.pays.length?`<div class="pays">${x.pays.map(p=>`<div><span>${esc(p.label||"دفعة")}</span><b class="num">${f(p.amount)} ج.م</b></div>`).join("")}</div>`:""}
       <div class="det"><div class="h">كيف تتحسب حصته؟</div>
         <div class="r"><span class="a">قيمة الكود المصدري</span><span class="b num">${f(c.code)}</span><span class="m"></span></div>
@@ -447,6 +453,7 @@ function render(){
     <div class="paid-l">المبلغ المدفوع نقدًا</div>
     <div class="paid">${N(x.paid,0,"paid"+k)}<small>ج.م</small></div>
     <div class="trio"><div><span>عدد الأسهم</span><b class="num">${f(x.shares,2)}</b></div><div><span>نسبة الملكية</span><b class="num">${f(x.pct,2)}%</b></div><div><span>قيمة الحصة</span><b class="num">${f(x.shares*c.price)}</b></div></div>
+    ${pshare(x)}
     ${x.pays.length>1?`<div class="pays">${x.pays.map(p=>`<div><span>${esc(p.label||"دفعة")}${p.paid_at?` <small>· ${new Date(p.paid_at).toLocaleDateString("ar-EG",{day:"numeric",month:"short",year:"numeric"})}</small>`:""}</span><b class="num">${f(p.amount)} ج.م</b></div>`).join("")}</div>`:""}
     <div class="det"><div class="h">معلومات المنصة وأسعارها</div>
       ${items.map(it=>`<div class="r"><span class="a">${esc(it[0])}</span><span class="b num">${f(it[1])}</span>${Array.isArray(it[2])?`<div class="svc">${it[2].map(n=>`<span>${esc(n)}</span>`).join("")}<span>${f(DATA.expenses.reduce((t,e)=>t+(e.currency==="USD"?+e.amount:0),0))} دولار × ${f(c.rate,2)} ج.م</span></div>`:it[2]?`<div class="svc"><span>${esc(it[2])}</span></div>`:""}</div>`).join("")}
@@ -503,6 +510,12 @@ function render(){
     <div class="legend">${c.inv.map((x,k)=>`<div><span><i style="background:${COL[k%5]}"></i>${esc(x.name)}</span><b class="num">${f(x.pct,2)}%</b></div>`).join("")}</div></section>
 
   ${profitHtml}
+  <div class="sec" id="investors"><h3>المستثمرون والمدفوع</h3><span>الأسهم تُحسب تلقائيًا من المبلغ المدفوع</span></div>
+  ${invCards}
+
+  <section class="card cap" id="capital" style="--i:10"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><h3>من يملك ماذا</h3><b class="num" style="color:var(--mint)">${f(c.total)} ج.م</b></div>
+    <div class="capbar">${c.inv.map((x,k)=>`<i style="width:${x.pct}%;background:${COL[k%5]}"></i>`).join("")}</div>
+    <div class="caplg">${c.inv.map((x,k)=>`<span><i style="background:${COL[k%5]}"></i>${esc(x.name)}: ${x.is_remainder?`كود ${f(c.code)} + <b class="num">${f(x.paid)} ج.م</b> نقدًا · ${f(x.shares,2)} سهم`:x.paid<=0?`<b>بدون دفع نقدي</b> · ${f(x.shares,2)} سهم`:`<b class="num">${f(x.paid)} ج.م</b> نقدًا · ${f(x.shares,2)} سهم`} (${f(x.pct,1)}%)</span>`).join("")}</div></section>
   <article class="card scene teach" style="--i:2"><div class="tile big">${ic("grad")}</div>
     <div class="tb"><div class="t">إجمالي المعلمين على المنصة</div>
       <div class="v">${N((+s.trial_teachers||0)+(+s.pro_teachers||0),0,"tt")}<small>معلم</small></div>
@@ -531,12 +544,7 @@ function render(){
         <div class="simnote">حساب رياضي بسعر السهم الحالي، وليس عرض بيع.</div></div></div>
     </div></section>
 
-  <div class="sec" id="investors"><h3>المستثمرون والمدفوع</h3><span>الأسهم تُحسب تلقائيًا من المبلغ المدفوع</span></div>
-  ${invCards}
 
-  <section class="card cap" id="capital" style="--i:10"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><h3>من يملك ماذا</h3><b class="num" style="color:var(--mint)">${f(c.total)} ج.م</b></div>
-    <div class="capbar">${c.inv.map((x,k)=>`<i style="width:${x.pct}%;background:${COL[k%5]}"></i>`).join("")}</div>
-    <div class="caplg">${c.inv.map((x,k)=>`<span><i style="background:${COL[k%5]}"></i>${esc(x.name)}: ${x.is_remainder?`كود ${f(c.code)} + <b class="num">${f(x.paid)} ج.م</b> نقدًا · ${f(x.shares,2)} سهم`:x.paid<=0?`<b>بدون دفع نقدي</b> · ${f(x.shares,2)} سهم`:`<b class="num">${f(x.paid)} ج.م</b> نقدًا · ${f(x.shares,2)} سهم`} (${f(x.pct,1)}%)</span>`).join("")}</div></section>
 <div class="sec" id="growth"><h3>رحلة النمو</h3><span>أرقام حقيقية تتسجل تلقائيًا</span></div>
   <section class="card chartc" style="--i:11"><div class="label">مسار المنصة</div><div id="chart"></div></section>
   <section class="card miles" style="--i:12"><div class="label">المراحل القادمة</div><h3>خريطة الإنجازات</h3><div class="sub">أهداف النمو وتقدمنا نحوها</div>
