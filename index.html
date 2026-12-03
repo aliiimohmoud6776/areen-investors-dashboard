@@ -471,6 +471,7 @@ function render(){
   <article class="card metric pm" style="--i:10"><div class="k">${ic("chart")} الإيراد الشهري الجاري</div><div class="v">${N(mrr,0,"mr")} <small>ج.م</small></div><div class="bar"><i style="width:${c.monthly?Math.min(mrr/c.monthly*100,100):0}%"></i></div><div class="f">${c.monthly?`يغطي ${f(Math.min(mrr/c.monthly*100,100),1)}% من الخدمات الشهرية`:"معلمو Pro × السعر"}</div></article>
   <article class="card metric pm" style="--i:10"><div class="k">${ic("wallet")} إجمالي الأرباح المسجلة</div><div class="v">${N(totalProfit,0,"tp")} <small>ج.م</small></div><div class="bar"><i style="width:${totalProfit>0?100:0}%"></i></div><div class="f">${todayProfit>0?`منها اليوم ${fm(todayProfit)} ج.م`:"لم تُسجَّل أرباح اليوم"}</div></article>
   <section class="card pdist" style="--i:11"><div class="label">التوزيع على المساهمين</div><h3>نصيب كل مساهم من الأرباح</h3><div class="sub">يُوزَّع كل ربح تلقائيًا بنسبة الأسهم وقت تسجيله، وتظهر حالة الاستلام لكل مساهم</div>
+    <div class="capbar" style="margin:0 0 8px">${byInv.map(r=>`<i style="width:${r.x.pct}%;background:${COL[r.k%5]}"></i>`).join("")}</div><div class="caplg" style="margin-bottom:12px">${byInv.map(r=>`<span><i style="background:${COL[r.k%5]}"></i>${esc(r.x.name.split(" ")[0])}: <b class="num">${f(r.x.pct,2)}%</b> من كل ربح</span>`).join("")}</div>
     ${byInv.map(r=>{const st=stOf(r);return `<div class="hrow" style="--c:${COL[r.k%5]}"><div class="who" style="margin:0"><div class="av" style="width:42px;height:42px;font-size:17px">${esc((r.x.name||"؟").trim().charAt(0))}</div><div><div class="n" style="font-size:15px">${esc(r.x.name)}</div><div class="r" style="color:var(--mut);font-size:12px">${f(r.x.pct,2)}% من الأسهم</div></div></div>
       <div class="hnums"><div><span>مستحق</span><b class="num">${fm(r.due)}</b></div><div><span>مستلم</span><b class="num">${fm(r.got)}</b></div><div><span>متبقٍ</span><b class="num" style="color:var(--warm)">${fm(r.left)}</b></div></div>
       <span class="st ${st[1]}">${st[1]==="ok"?ic("check"):""}${st[0]}</span>
@@ -489,7 +490,8 @@ function render(){
     <div>
       <div class="chips" style="margin-bottom:12px">
         <span class="chip">${ic("grad")} ${f(s.trial_teachers)} معلم تجريبي</span>
-        <span class="chip">${ic("star")} ${f(s.pro_teachers)} معلم Pro</span>
+        <span class="chip ok">${ic("star")} ${f(s.pro_teachers)} معلم Pro</span>
+        <span class="chip ok">${ic("coin")} الأرباح ${fm(totalProfit)} ج.م</span>
         <span class="chip">${ic("users")} ${f(s.students)} طالب</span>
         <span class="chip ${on?"ok":"bad"}"><span class="dot ${on?"":"off"}"></span>${on?"الحملة شغالة":"الحملة متوقفة"}</span>
       </div>
@@ -500,6 +502,7 @@ function render(){
     <div class="wrap">${dial(c)}<div class="mid"><div class="v">${N(c.totalShares,0,"ts")}</div><div class="u">إجمالي الأسهم</div></div></div>
     <div class="legend">${c.inv.map((x,k)=>`<div><span><i style="background:${COL[k%5]}"></i>${esc(x.name)}</span><b class="num">${f(x.pct,2)}%</b></div>`).join("")}</div></section>
 
+  ${profitHtml}
   <article class="card scene teach" style="--i:2"><div class="tile big">${ic("grad")}</div>
     <div class="tb"><div class="t">إجمالي المعلمين على المنصة</div>
       <div class="v">${N((+s.trial_teachers||0)+(+s.pro_teachers||0),0,"tt")}<small>معلم</small></div>
@@ -534,8 +537,7 @@ function render(){
   <section class="card cap" id="capital" style="--i:10"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><h3>من يملك ماذا</h3><b class="num" style="color:var(--mint)">${f(c.total)} ج.م</b></div>
     <div class="capbar">${c.inv.map((x,k)=>`<i style="width:${x.pct}%;background:${COL[k%5]}"></i>`).join("")}</div>
     <div class="caplg">${c.inv.map((x,k)=>`<span><i style="background:${COL[k%5]}"></i>${esc(x.name)}: ${x.is_remainder?`كود ${f(c.code)} + <b class="num">${f(x.paid)} ج.م</b> نقدًا · ${f(x.shares,2)} سهم`:x.paid<=0?`<b>بدون دفع نقدي</b> · ${f(x.shares,2)} سهم`:`<b class="num">${f(x.paid)} ج.م</b> نقدًا · ${f(x.shares,2)} سهم`} (${f(x.pct,1)}%)</span>`).join("")}</div></section>
-${profitHtml}
-  <div class="sec" id="growth"><h3>رحلة النمو</h3><span>أرقام حقيقية تتسجل تلقائيًا</span></div>
+<div class="sec" id="growth"><h3>رحلة النمو</h3><span>أرقام حقيقية تتسجل تلقائيًا</span></div>
   <section class="card chartc" style="--i:11"><div class="label">مسار المنصة</div><div id="chart"></div></section>
   <section class="card miles" style="--i:12"><div class="label">المراحل القادمة</div><h3>خريطة الإنجازات</h3><div class="sub">أهداف النمو وتقدمنا نحوها</div>
     ${(()=>{const cur={teachers:(+s.trial_teachers||0)+(+s.pro_teachers||0),students:+s.students||0,pro_teachers:+s.pro_teachers||0,profits:+s.profits||0};const ms=(DATA.miles||[]).map(m=>({...m,v:cur[m.metric]||0,done:(cur[m.metric]||0)>=+m.target}));const nx=ms.find(m=>!m.done);return ms.map(m=>`<div class="ms ${m.done?"done":""}"><div class="mh"><span class="mi">${m.done?ic("check"):ic("flag")}</span><div style="flex:1;min-width:0"><div class="n">${esc(m.title)}${nx&&nx.id===m.id?'<em class="nxt">الهدف القادم</em>':""}</div><div class="m">${esc(m.note||"")}</div></div><b class="num">${f(Math.min(m.v,m.target))} / ${f(m.target)}</b></div><div class="bar"><i style="width:${Math.min(m.v/m.target*100,100)}%"></i></div></div>`).join("")})()}</section>
@@ -567,7 +569,7 @@ ${profitHtml}
     ${(()=>{const d=c.inv.find(x=>x.is_remainder);return `<div class="who"><div class="av" style="--c:#e0b87c;width:58px;height:58px;font-size:24px">${esc((s.developer_name||"؟").trim().charAt(0))}</div><div><div class="n" style="font-size:22px">${esc(s.developer_name)}</div>${d?`<div class="r" style="color:var(--mut)">${f(d.shares,2)} سهم · ${f(d.pct,2)}% من المنصة</div>`:""}</div></div>${d?`<div class="bar" style="margin-top:14px"><i style="width:${d.pct}%;background:linear-gradient(90deg,#b88a4a,var(--warm))"></i></div><div class="chips" style="margin-top:14px"><span class="chip">قيمة حصته ${f(d.shares*c.price)} ج.م</span>${d.paid>0?`<span class="chip">سدّد ${f(d.paid)} ج.م من الخدمات</span>`:""}</div>`:""}`})()}
   </section>`;
   window._c=c;simOut();drawChart();scnOut();
-  const tk=[["قيمة المنصة",f(c.total)+" ج.م"],["سعر السهم",f(c.price)+" ج.م"],["المعلمون",f(tt)],["الطلاب",f(s.students)],["نقد المستثمرين",f(c.cash)+" ج.م"],["الحملة",on?"شغالة":"متوقفة"]].map(x=>`<span>${x[0]} <b>${x[1]}</b></span>`).join("<i>•</i>");
+  const tk=[["قيمة المنصة",f(c.total)+" ج.م"],["الأرباح",fm(totalProfit)+" ج.م"],["معلمو Pro",f(proN)],["سعر السهم",f(c.price)+" ج.م"],["المعلمون",f(tt)],["الطلاب",f(s.students)],["نقد المستثمرين",f(c.cash)+" ج.م"],["الحملة",on?"شغالة":"متوقفة"]].map(x=>`<span>${x[0]} <b>${x[1]}</b></span>`).join("<i>•</i>");
   $("track").innerHTML=tk+"<i>•</i>"+tk+"<i>•</i>";
   counters();
 }
