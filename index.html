@@ -273,8 +273,8 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:22px}
 const SUPABASE_URL="https://lmgmagaiosadqnulybwp.supabase.co";
 const SUPABASE_KEY="sb_publishable_Sr-YQEenmzFnyptM5Pe8LQ_O1_FTgpU";
 let DATA={
-  settings:{platform_name:"منصة عرين",developer_name:"أحمد حسن حامد",share_price:1500,code_value:150000,usd_rate:50,trial_teachers:42,pro_teachers:0,students:584,shares_outstanding:100,value_per_student:0,value_per_trial_teacher:0,value_per_pro_teacher:0,profits:0,monthly_price:700,ad_campaign_price:13000,ad_campaign_status:"paused",ad_auto_stop_on_update:true,last_update_at:new Date().toISOString()},
-  expenses:[{name:"اشتراكات الخدمات",note:"SMS · Vercel · Supabase · Domain",amount:600,currency:"USD"},{name:"خدمات شهرية",note:"اشتراكات شهرية",amount:5450,currency:"EGP"}],
+  settings:{platform_name:"منصة عرين",developer_name:"أحمد حسن حامد",share_price:1500,code_value:150000,usd_rate:50,trial_teachers:37,pro_teachers:5,students:584,shares_outstanding:100,value_per_student:0,value_per_trial_teacher:0,value_per_pro_teacher:0,profits:0,monthly_price:700,ad_campaign_price:13000,ad_campaign_status:"paused",ad_auto_stop_on_update:true,last_update_at:new Date().toISOString()},
+  expenses:[{name:"اشتراكات الخدمات",note:"SMS · Vercel · Supabase · Domain",amount:600,currency:"USD"},{name:"خدمات شهرية",note:"اشتراكات شهرية",amount:5450,currency:"EGP",is_monthly:true},{name:"فوري بيزنس",note:"خدمة دفع إلكتروني",amount:3500,currency:"EGP",paid_by_investor_id:1}],
   ai:[{model_name:"Claude",accounts:2,price_per_account:2100}],
   snaps:[],miles:[],acts:[],subs:[],entries:[],dists:[],
   payments:[{investor_id:1,amount:34800,label:"الدفعة الأولى",paid_at:null},{investor_id:1,amount:5500,label:"استثمار إضافي",paid_at:"2026-11-26"},{investor_id:2,amount:22000,label:"سداد جزء من الخدمات (600 دولار)",paid_at:null}],
@@ -339,7 +339,7 @@ function calc(){
   const allCash=cash+progCash,capital=allCash;
   const spent=services+ai+ad,unalloc=allCash-spent;
   const total=code+allCash+traction,totalShares=+s.shares_outstanding||100,price=total/totalShares;
-  const monthly=DATA.expenses.filter(e=>e.currency==="EGP").reduce((t,e)=>t+(+e.amount||0),0);
+  const monthly=DATA.expenses.filter(e=>e.is_monthly).reduce((t,e)=>t+(+e.amount||0),0);
   const inv=DATA.investors.map(x=>{const shares=x.is_remainder?Math.max(totalShares-cash/price,0):paidOf(x)/price;return{...x,shares,pct:shares/totalShares*100,pays:paysOf(x),paid:paidOf(x)}});
   return{monthly,capital,progCash,allCash,spent,unalloc,services,ai,ad,code,cost,traction,total,totalShares,inv,price,rate,cash};
 }
@@ -355,7 +355,7 @@ function dial(c){
   return`<svg viewBox="0 0 240 240">${h}</svg>`;
 }
 
-const svcList=()=>DATA.expenses.flatMap(e=>e.currency==="EGP"?[`${e.name} · ${f(e.amount)} ج.م`]:String(e.note||e.name).split("·").map(t=>t.trim()).filter(Boolean));
+const svcList=()=>DATA.expenses.flatMap(e=>e.currency==="EGP"?[`${e.name} · ${f(e.amount)} ج.م${(()=>{const i=DATA.investors.find(z=>z.id===e.paid_by_investor_id);return i?" · دفعها "+i.name.split(" ")[0]:""})()}`]:String(e.note||e.name).split("·").map(t=>t.trim()).filter(Boolean));
 const SCN={n:5,p:300,m:2};
 const rtf=new Intl.RelativeTimeFormat("ar-EG",{numeric:"auto"});
 function ago(ts){const x=(Date.now()-new Date(ts).getTime())/1000;if(x<60)return"الآن";if(x<3600)return rtf.format(-Math.floor(x/60),"minute");if(x<86400)return rtf.format(-Math.floor(x/3600),"hour");return rtf.format(-Math.floor(x/86400),"day")}
