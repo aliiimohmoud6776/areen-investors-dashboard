@@ -212,6 +212,42 @@ em{font-style:normal;font-size:13px;font-weight:700}em.up{color:var(--mint)}em.d
 .pshare{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:12px;padding:10px 14px;border-radius:16px;background:linear-gradient(145deg,rgba(79,227,176,.14),rgba(0,0,0,.28));border:1px solid rgba(79,227,176,.3)}
 .pshare span{display:block;font-size:11.5px;color:#bdb9aa}.pshare b{font-size:18px;color:var(--mint)}.pshare .st{margin-inline-start:auto;font-size:12px;display:inline-flex}
 .metric.m6{grid-column:span 6}
+body:not(.authed) .shell{display:none}
+.gate{position:fixed;inset:0;z-index:70;overflow:auto;padding:max(24px,env(safe-area-inset-top)) 16px 40px;display:flex;justify-content:center}
+body.authed .gate{display:none}
+.gwrap{width:100%;max-width:460px;margin:auto;text-align:center}
+.glogo{width:64px;height:64px;border-radius:20px;margin:0 auto 14px;background:linear-gradient(145deg,var(--mint),var(--mint2));display:grid;place-items:center;color:#05261b;font-weight:800;font-size:32px;box-shadow:0 14px 40px rgba(79,227,176,.3)}
+.gwrap h1{margin:0;font-size:30px;font-weight:800}.gsub{color:var(--mut);margin:4px 0 18px}
+.gstats{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:16px}
+.gcard{background:var(--glass);border:1px solid var(--line);border-radius:24px;padding:20px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);text-align:right}
+.gtabs{display:flex;gap:6px;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:16px}
+.gtabs button{flex:1;font:inherit;font-size:14px;color:var(--mut);background:none;border:0;border-radius:999px;padding:9px;cursor:pointer}
+.gtabs button.on{background:rgba(79,227,176,.16);color:var(--mint);font-weight:700}
+label.fld{display:block;font-size:12.5px;color:#d8d4c6;margin-bottom:12px}
+.fld input,.fld select{width:100%;margin-top:6px;font:inherit;font-size:15px;color:var(--txt);background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:14px;padding:11px 14px;outline:none;color-scheme:dark}
+.fld input:focus,.fld select:focus{border-color:rgba(79,227,176,.6)}
+.fld.chk{display:flex;align-items:center;gap:10px}.fld.chk input{width:auto;margin:0}
+.gbtn{width:100%;font:inherit;font-weight:800;font-size:15px;color:#05261b;background:linear-gradient(145deg,var(--mint),var(--mint2));border:0;border-radius:14px;padding:12px;cursor:pointer}
+.gbtn:disabled{opacity:.6;cursor:wait}.gbtn.sm{width:auto;padding:8px 16px;font-size:13px}.gbtn.ghost{background:rgba(255,255,255,.1);color:var(--txt)}
+.gmsg{min-height:20px;margin-top:12px;font-size:13px}.gmsg.bad{color:var(--bad)}.gmsg.ok{color:var(--mint)}
+.gnote{margin-top:14px;font-size:12px;color:var(--mut)}
+.pbtn{font:inherit;cursor:pointer}.pbtn:hover{border-color:rgba(79,227,176,.5);color:var(--mint)}
+.me{font-style:normal;font-size:10.5px;padding:2px 9px;border-radius:999px;background:rgba(79,227,176,.2);color:var(--mint);border:1px solid rgba(79,227,176,.45);margin-inline-start:8px}
+.apanel{background:rgba(22,25,18,.97);border:1px solid var(--line);border-radius:24px;padding:18px}
+.ahead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.ahead h3{margin:0;font-size:18px}
+.atabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px}
+.atab{flex:none;font:inherit;font-size:13px;color:var(--mut);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
+.atab.on{background:rgba(79,227,176,.16);color:var(--mint);border-color:rgba(79,227,176,.45);font-weight:700}
+.ahint{font-size:12.5px;color:var(--mut);margin:0 0 14px}
+.urow{display:grid;grid-template-columns:1fr auto auto auto;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.urow small{display:block;color:var(--mut);font-size:11.5px}
+.urow select{font:inherit;font-size:13px;color:var(--txt);background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:10px;padding:6px 8px;color-scheme:dark}
+.lrow{padding:9px 0;border-top:1px solid var(--line);font-size:12.5px}.lrow b{color:var(--mint)}.lrow small{display:block;color:var(--mut)}
+.arow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:13px}
+#toast{position:fixed;inset-inline:0;bottom:96px;margin:auto;width:max-content;max-width:90%;padding:10px 20px;border-radius:999px;background:#1b2018;border:1px solid var(--line);z-index:90;opacity:0;transform:translateY(10px);transition:.3s;pointer-events:none;font-size:14px}
+#toast.show{opacity:1;transform:none}#toast.ok{border-color:rgba(79,227,176,.6);color:var(--mint)}#toast.bad{border-color:rgba(242,125,125,.6);color:var(--bad)}
+@media (max-width:700px){.urow{grid-template-columns:1fr 1fr}.urow>div:first-child{grid-column:1/-1}}
+@media print{.gate,#admModal,#toast{display:none!important}}
 .cap{grid-column:span 12;padding:18px 20px}
 .capbar{display:flex;height:14px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.08);margin:12px 0 10px}
 .capbar i{display:block;height:100%;transition:width 1s ease}
@@ -237,8 +273,37 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:22px}
 #app.static .card{animation:none;opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.card{animation:none;opacity:1;transform:none}.dot{animation:none}}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
 <body>
+<div class="gate" id="gate">
+  <div class="gwrap">
+    <div class="glogo">ع</div><h1>منصة عرين</h1><div class="gsub">لوحة المستثمرين</div>
+    <div class="gstats" id="gstats"></div>
+    <div class="gcard" id="gAuth">
+      <div class="gtabs"><button type="button" id="tLogin" class="on" onclick="gTab('login')">تسجيل الدخول</button><button type="button" id="tSign" onclick="gTab('signup')">حساب جديد</button></div>
+      <form id="fLogin" onsubmit="return doLogin(event)">
+        <label class="fld">البريد الإلكتروني<input id="lEmail" type="email" autocomplete="username" required dir="ltr"></label>
+        <label class="fld">كلمة السر<input id="lPass" type="password" autocomplete="current-password" required dir="ltr"></label>
+        <button class="gbtn" id="bLogin" type="submit">دخول</button>
+      </form>
+      <form id="fSign" hidden onsubmit="return doSignup(event)">
+        <label class="fld">الاسم الكامل<input id="sName" type="text" autocomplete="name" required></label>
+        <label class="fld">البريد الإلكتروني<input id="sEmail" type="email" autocomplete="username" required dir="ltr"></label>
+        <label class="fld">كلمة السر (8 أحرف على الأقل)<input id="sPass" type="password" autocomplete="new-password" minlength="8" required dir="ltr"></label>
+        <label class="fld">تأكيد كلمة السر<input id="sPass2" type="password" autocomplete="new-password" minlength="8" required dir="ltr"></label>
+        <button class="gbtn" id="bSign" type="submit">إنشاء حساب</button>
+        <div class="gnote">الحسابات الجديدة بتتراجع من المبرمج قبل ما تفتح لها لوحة المستثمرين. المبرمج والمستثمرين المدعوين بيتعرفوا تلقائيًا.</div>
+      </form>
+      <div class="gmsg" id="gmsg"></div>
+    </div>
+    <div class="gcard" id="gPend" hidden>
+      <h3 style="margin:0 0 8px" id="gpTitle">حسابك قيد المراجعة</h3>
+      <p class="ahint" id="gpText"></p>
+      <button type="button" class="gbtn ghost" onclick="logout()">تسجيل الخروج</button>
+    </div>
+  </div>
+</div>
 <div class="shell">
   <nav class="rail" aria-label="التنقل">
     <div class="logo">ع</div>
@@ -248,6 +313,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:22px}
     <a href="#components" title="المكونات" id="r4"></a>
     <a href="#growth" title="رحلة النمو" id="r6"></a>
     <a href="#campaign" title="الحملة" id="r5"></a>
+    <a href="#" title="لوحة التحكم" id="rAdm" style="display:none" onclick="openAdm();return false"></a>
     <div class="sp"></div>
   </nav>
 
@@ -257,29 +323,28 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:22px}
       <div class="pills">
         <span class="pill"><span class="dot"></span><span id="rate">سعر الدولار…</span></span>
         <span class="pill" id="upd">—</span>
+        <span class="pill" id="who"></span><button type="button" class="pill pbtn" onclick="logout()">خروج</button>
       </div>
     </div>
-    <div class="err" id="err">تعذّر الاتصال بقاعدة البيانات، يتم عرض آخر بيانات محفوظة.</div>
+    <div class="err" id="err">تعذّر تحديث البيانات من قاعدة البيانات. جرّب إعادة التحميل.</div>
 
     <div class="ticker" aria-hidden="true"><div class="track" id="track"></div></div>
     <div class="grid" id="app"></div>
-    <footer>بيانات مباشرة من Supabase · تتحدث تلقائيًا كل 30 ثانية</footer>
+    <footer>بيانات محمية بتسجيل الدخول · تتحدث تلقائيًا كل 30 ثانية</footer>
   </main>
 </div>
 
 <div class="modal" id="certModal" onclick="if(event.target===this)closeCert()"><div class="mwrap"><div class="certActions"><button type="button" onclick="window.print()">طباعة / حفظ PDF</button><button type="button" class="ghost" onclick="closeCert()">إغلاق</button></div><div id="certBox"></div></div></div>
 
+<div class="modal" id="admModal" onclick="if(event.target===this)closeAdm()"><div class="mwrap" style="max-width:640px"><div class="apanel">
+  <div class="ahead"><h3>لوحة تحكم المبرمج</h3><button type="button" class="gbtn ghost sm" onclick="closeAdm()">إغلاق</button></div>
+  <div class="atabs" id="admTabs"></div><div id="admBody"></div></div></div></div>
+<div id="toast" role="status"></div>
+
 <script>
 const SUPABASE_URL="https://lmgmagaiosadqnulybwp.supabase.co";
 const SUPABASE_KEY="sb_publishable_Sr-YQEenmzFnyptM5Pe8LQ_O1_FTgpU";
-let DATA={
-  settings:{platform_name:"منصة عرين",developer_name:"أحمد حسن حامد",share_price:1500,code_value:150000,usd_rate:50,trial_teachers:37,pro_teachers:5,students:584,shares_outstanding:100,value_per_student:0,value_per_trial_teacher:0,value_per_pro_teacher:0,profits:0,monthly_price:700,ad_campaign_price:13000,ad_campaign_status:"paused",ad_auto_stop_on_update:true,last_update_at:new Date().toISOString()},
-  expenses:[{name:"اشتراكات الخدمات",note:"SMS · Vercel · Supabase · Domain",amount:600,currency:"USD"},{name:"خدمات شهرية",note:"اشتراكات شهرية",amount:5450,currency:"EGP",is_monthly:true},{name:"فوري بيزنس",note:"خدمة دفع إلكتروني",amount:3500,currency:"EGP",paid_by_investor_id:1}],
-  ai:[{model_name:"Claude",accounts:2,price_per_account:2100}],
-  snaps:[],miles:[],acts:[],subs:[],entries:[],dists:[],
-  payments:[{investor_id:1,amount:34800,label:"الدفعة الأولى",paid_at:null},{investor_id:1,amount:5500,label:"استثمار إضافي",paid_at:"2026-11-26"},{investor_id:2,amount:22000,label:"سداد جزء من الخدمات (600 دولار)",paid_at:null}],
-  investors:[{id:1,name:"رامي أحمد جادالله",role:"مستثمر",paid_amount:34800,is_remainder:false,sort_order:1},{id:2,name:"أحمد حسن حامد",role:"مبرمج المنصة",paid_amount:null,is_remainder:true,sort_order:2}]
-};
+let DATA=null;
 let LIVE_RATE=null,SIM=25000;
 const COL=["#4fe3b0","#e0b87c","#7cc8f0","#c79bf2","#f08fb0"];
 const $=id=>document.getElementById(id);
@@ -298,6 +363,8 @@ const P={
  chart:'<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',
  server:'<rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01"/>',
  code:'<path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/>',
+ lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+ gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
  file:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
  pulse:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',
  flag:'<path d="M4 22V4M4 4h13l-2 4 2 4H4"/>',
@@ -319,13 +386,134 @@ function counters(){
 }
 const N=(v,d=0,k)=>`<span class="num" data-count="${v}" data-dec="${d}" data-key="${k}">${f(v,d)}</span>`;
 
-async function q(t,o,x){const r=await fetch(`${SUPABASE_URL}/rest/v1/${t}?select=*${o?`&order=${o}`:""}${x||""}`,{headers:{apikey:SUPABASE_KEY,Authorization:`Bearer ${SUPABASE_KEY}`}});if(!r.ok)throw 0;return r.json()}
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+let PROFILE=null,CURUID=null,TIMER=null,ADM_TAB="sub";
+async function q(t,o,x){
+  let r=sb.from(t).select("*");
+  if(o){const[c,d]=o.split(".");r=r.order(c,{ascending:d!=="desc"})}
+  const m=x&&x.match(/limit=(\d+)/);if(m)r=r.limit(+m[1]);
+  const{data,error}=await r;if(error)throw error;return data;
+}
 async function fetchRate(){try{const r=await fetch("https://open.er-api.com/v6/latest/USD");const j=await r.json();if(j&&j.rates&&j.rates.EGP)LIVE_RATE=+j.rates.EGP}catch(e){}}
 async function load(){
   await fetchRate();
   try{const[s,e,a,i,pm,sn,ml,ac,su,en,di]=await Promise.all([q("platform_settings"),q("expenses","id"),q("ai_subscriptions","id"),q("investors","sort_order"),q("investor_payments","id").catch(()=>[]),q("platform_snapshots","day").catch(()=>[]),q("milestones","sort_order").catch(()=>[]),q("activity_log","created_at.desc","&limit=12").catch(()=>[]),q("subscriptions","id").catch(()=>[]),q("profit_entries","created_at.desc").catch(()=>[]),q("profit_distributions","id").catch(()=>[])]);if(!s.length)throw 0;DATA={settings:s[0],expenses:e,ai:a,investors:i,payments:pm,snaps:sn,miles:ml,acts:ac,subs:su,entries:en,dists:di};$("err").style.display="none"}catch(x){$("err").style.display="block"}
   render();
 }
+/* ---------- auth UI ---------- */
+function gTab(t){const l=t==="login";$("fLogin").hidden=!l;$("fSign").hidden=l;$("tLogin").classList.toggle("on",l);$("tSign").classList.toggle("on",!l);gMsg("")}
+function gMsg(t,k){const m=$("gmsg");m.textContent=t||"";m.className="gmsg "+(k||"")}
+function errAr(e){const m=String((e&&e.message)||e||"");
+  if(/Invalid login/i.test(m))return"البريد أو كلمة السر غير صحيحة";
+  if(/Email not confirmed/i.test(m))return"لازم تأكد بريدك الأول: افتح رسالة التأكيد اللي وصلتك";
+  if(/already registered|already been registered/i.test(m))return"الحساب موجود بالفعل، سجّل الدخول";
+  if(/at least|weak|short/i.test(m))return"كلمة السر ضعيفة، استخدم 8 أحرف على الأقل";
+  if(/rate limit|too many/i.test(m))return"محاولات كتير، جرّب بعد شوية";
+  if(/not allowed|42501/i.test(m))return"ليس لديك صلاحية لهذه العملية";
+  if(/invalid/i.test(m))return"بيانات غير صحيحة، راجع المدخلات";
+  return"حدث خطأ: "+m;}
+function toast(t,k){const e=$("toast");e.textContent=t;e.className="show "+(k||"");clearTimeout(window._tt);window._tt=setTimeout(()=>e.className="",3200)}
+async function loadPublic(){
+  try{const{data}=await sb.rpc("public_overview");if(!data)return;
+    const T=(+data.trial_teachers||0)+(+data.pro_teachers||0);
+    $("gstats").innerHTML=`<span class="chip">${ic("grad")} ${f(T)} معلم</span><span class="chip">${ic("users")} ${f(data.students)} طالب</span><span class="chip">${ic("star")} ${f(data.pro_teachers)} Pro</span><span class="chip ${data.campaign==="running"?"ok":"bad"}"><span class="dot ${data.campaign==="running"?"":"off"}"></span>${data.campaign==="running"?"الحملة شغالة":"الحملة متوقفة"}</span>`;
+  }catch(e){}
+}
+async function doLogin(ev){ev.preventDefault();const b=$("bLogin");b.disabled=true;gMsg("");
+  const{error}=await sb.auth.signInWithPassword({email:$("lEmail").value.trim(),password:$("lPass").value});
+  b.disabled=false;if(error)gMsg(errAr(error),"bad");return false}
+async function doSignup(ev){ev.preventDefault();gMsg("");
+  if($("sPass").value!==$("sPass2").value){gMsg("كلمتا السر غير متطابقتين","bad");return false}
+  const b=$("bSign");b.disabled=true;
+  const{data,error}=await sb.auth.signUp({email:$("sEmail").value.trim(),password:$("sPass").value,options:{data:{full_name:$("sName").value.trim()}}});
+  b.disabled=false;
+  if(error){gMsg(errAr(error),"bad");return false}
+  if(!data.session){gMsg("تم إنشاء الحساب. افتح رسالة التأكيد في بريدك ثم سجّل الدخول.","ok");gTab("login")}
+  return false}
+async function logout(){await sb.auth.signOut()}
+const ROLE_AR={admin:"المبرمج (مدير)",investor:"مستثمر",pending:"قيد المراجعة",rejected:"مرفوض"};
+async function onSession(ses){
+  if(!ses){PROFILE=null;CURUID=null;DATA=null;clearInterval(TIMER);TIMER=null;document.body.classList.remove("authed");$("gate").style.display="";$("gAuth").hidden=false;$("gPend").hidden=true;$("app").innerHTML="";gTab("login");loadPublic();return}
+  if(CURUID===ses.user.id&&PROFILE&&document.body.classList.contains("authed"))return;
+  CURUID=ses.user.id;
+  const{data}=await sb.from("profiles").select("*").eq("id",ses.user.id).maybeSingle();
+  PROFILE=data;
+  if(PROFILE&&(PROFILE.role==="admin"||PROFILE.role==="investor")){
+    document.body.classList.add("authed");$("gate").style.display="none";
+    $("who").textContent=(PROFILE.full_name||PROFILE.email)+" · "+ROLE_AR[PROFILE.role];
+    $("rAdm").style.display=PROFILE.role==="admin"?"":"none";$("rAdm").innerHTML=ic("gear");
+    await load();clearInterval(TIMER);TIMER=setInterval(load,30000);
+  }else{
+    document.body.classList.remove("authed");$("gate").style.display="";$("gAuth").hidden=true;$("gPend").hidden=false;loadPublic();
+    const rej=PROFILE&&PROFILE.role==="rejected";
+    $("gpTitle").textContent=rej?"تعذّر تفعيل حسابك":"حسابك قيد المراجعة";
+    $("gpText").textContent=rej?"تواصل مع المبرمج لمعرفة السبب.":"تم إنشاء حسابك ("+ses.user.email+"). هيتفعّل أول ما يوافق عليه المبرمج، وبعدها تقدر تدخل لوحتك.";
+  }
+}
+function boot(){sb.auth.onAuthStateChange((ev,ses)=>{if(["INITIAL_SESSION","SIGNED_IN","SIGNED_OUT"].includes(ev))setTimeout(()=>onSession(ses),0)})}
+/* ---------- admin panel ---------- */
+function openAdm(t){if(!PROFILE||PROFILE.role!=="admin")return;if(t)ADM_TAB=t;$("admModal").classList.add("open");renderAdm()}
+function closeAdm(){$("admModal").classList.remove("open")}
+async function admCall(fn,args,ok){const{error}=await sb.rpc(fn,args);if(error){toast(errAr(error),"bad");return false}toast(ok,"ok");await load();renderAdm();return true}
+const ATABS=[["sub","اشتراك Pro"],["pay","دفعة مستثمر"],["exp","مصروف"],["num","الأرقام والحملة"],["profit","استلام الأرباح"],["users","المستخدمون"],["log","السجل"]];
+const num=id=>{const v=parseFloat($(id).value);return isNaN(v)?null:v};
+function admSub(){admCall("admin_confirm_subscription",{p_label:$("a_label").value||null,p_price:num("a_price")},"تم تأكيد الاشتراك وتوزيع الربح")}
+function admPay(){const v=num("a_amt");if(!v){toast("اكتب المبلغ","bad");return}admCall("admin_add_payment",{p_investor:+$("a_inv").value,p_amount:v,p_label:$("a_lbl").value,p_date:$("a_date").value||null},"تم تسجيل الدفعة")}
+function admExp(){const v=num("a_amt");if(!v||!$("a_name").value.trim()){toast("اكتب الاسم والمبلغ","bad");return}admCall("admin_add_expense",{p_name:$("a_name").value,p_note:$("a_note").value,p_amount:v,p_currency:$("a_cur").value,p_monthly:$("a_mon").checked,p_payer:$("a_payer").value?+$("a_payer").value:null},"تم تسجيل المصروف")}
+function admNum(){const t=num("a_tr"),st=num("a_st");admCall("admin_set_metrics",{p_trial:t==null?null:Math.round(t),p_students:st==null?null:Math.round(st),p_campaign:$("a_camp").value},"تم تحديث الأرقام")}
+function admRecvHolder(id,v){admCall("admin_mark_holder_received",{p_investor:id,p_received:v},v?"تم تسجيل الاستلام":"تم التراجع")}
+function admRecvOne(id,v){admCall("admin_mark_received",{p_dist:id,p_received:v},v?"تم تسجيل الاستلام":"تم التراجع")}
+function admUser(id){const r=$("ur_"+id).value,i=$("ui_"+id).value;if(r==="investor"&&!i){toast("اختر المستثمر المرتبط بالحساب","bad");return}admCall("admin_set_user",{p_user:id,p_role:r,p_investor:i?+i:null},"تم حفظ المستخدم")}
+function admInvite(){const e=$("a_mail").value.trim();if(!e){toast("اكتب البريد","bad");return}const r=$("a_role").value,i=$("a_invi").value;if(r==="investor"&&!i){toast("اختر المستثمر","bad");return}admCall("admin_invite",{p_email:e,p_role:r,p_investor:i?+i:null},"تم حفظ الدعوة")}
+async function renderAdm(){
+  const el=$("admBody");if(!DATA)return;
+  $("admTabs").innerHTML=ATABS.map(t=>`<button type="button" class="atab ${t[0]===ADM_TAB?"on":""}" onclick="ADM_TAB='${t[0]}';renderAdm()">${t[1]}</button>`).join("");
+  const s=DATA.settings,invOpts=DATA.investors.map(i=>`<option value="${i.id}">${esc(i.name)}</option>`).join("");
+  if(ADM_TAB==="sub"){el.innerHTML=`<p class="ahint">أكّد اشتراك معلم Pro بعد وصول الدفع فعلًا. بيتسجل كربح ويتوزع على المساهمين بنسبة الأسهم.</p>
+    <label class="fld">اسم أو وصف (اختياري)<input id="a_label" placeholder="معلم Pro #${(DATA.subs||[]).length+1}"></label>
+    <label class="fld">السعر (ج.م)<input id="a_price" type="number" min="1" step="1" value="${s.monthly_price}" dir="ltr"></label>
+    <button type="button" class="gbtn" onclick="admSub()">تأكيد الاشتراك</button>`}
+  else if(ADM_TAB==="pay"){el.innerHTML=`<p class="ahint">دفعة جديدة بتزيد استثمار المساهم وقيمة المنصة.</p>
+    <label class="fld">المساهم<select id="a_inv">${invOpts}</select></label>
+    <label class="fld">المبلغ (ج.م)<input id="a_amt" type="number" min="1" step="1" dir="ltr"></label>
+    <label class="fld">وصف (مثلًا: استثمار إضافي)<input id="a_lbl"></label>
+    <label class="fld">التاريخ (اختياري)<input id="a_date" type="date" dir="ltr"></label>
+    <button type="button" class="gbtn" onclick="admPay()">تسجيل الدفعة</button>`}
+  else if(ADM_TAB==="exp"){el.innerHTML=`<p class="ahint">المصروف بيوضح أين صُرفت الأموال، ومش بيغيّر قيمة المنصة. الفلوس الجديدة تتسجل من تبويب "دفعة مستثمر".</p>
+    <label class="fld">اسم المصروف<input id="a_name"></label><label class="fld">تفاصيل (اختياري)<input id="a_note"></label>
+    <label class="fld">المبلغ<input id="a_amt" type="number" min="1" step="1" dir="ltr"></label>
+    <label class="fld">العملة<select id="a_cur"><option value="EGP">جنيه</option><option value="USD">دولار</option></select></label>
+    <label class="fld">دفعها<select id="a_payer"><option value="">— غير محدد —</option>${invOpts}</select></label>
+    <label class="fld chk"><input id="a_mon" type="checkbox"> مصروف شهري متكرر</label>
+    <button type="button" class="gbtn" onclick="admExp()">تسجيل المصروف</button>`}
+  else if(ADM_TAB==="num"){el.innerHTML=`<p class="ahint">معلمو Pro بيتحسبوا تلقائيًا من الاشتراكات المؤكدة.</p>
+    <label class="fld">المعلمون التجريبيون<input id="a_tr" type="number" min="0" step="1" value="${s.trial_teachers}" dir="ltr"></label>
+    <label class="fld">عدد الطلاب<input id="a_st" type="number" min="0" step="1" value="${s.students}" dir="ltr"></label>
+    <label class="fld">الحملة الإعلانية<select id="a_camp"><option value="running" ${s.ad_campaign_status==="running"?"selected":""}>شغالة</option><option value="paused" ${s.ad_campaign_status==="paused"?"selected":""}>متوقفة</option></select></label>
+    <button type="button" class="gbtn" onclick="admNum()">حفظ</button>`}
+  else if(ADM_TAB==="profit"){const ds=DATA.dists||[];
+    el.innerHTML=`<p class="ahint">سجّل استلام الأرباح هنا. الحالة بتظهر للمستثمرين في لوحتهم.</p>`+DATA.investors.map(i=>{const m=ds.filter(d=>d.investor_id===i.id),due=m.reduce((t,d)=>t+(+d.amount||0),0),got=m.filter(d=>d.received).reduce((t,d)=>t+(+d.amount||0),0);
+      return `<div class="arow"><div><b>${esc(i.name)}</b><div class="ahint" style="margin:0">مستحق ${f(due,2)} · مستلم ${f(got,2)} · متبقٍ ${f(due-got,2)}</div></div><div style="display:flex;gap:6px"><button type="button" class="gbtn sm" onclick="admRecvHolder(${i.id},true)">تم استلام الكل</button><button type="button" class="gbtn sm ghost" onclick="admRecvHolder(${i.id},false)">تراجع</button></div></div>`}).join("")+
+      `<div class="label" style="margin-top:16px">كل عملية على حدة</div>`+ds.slice(-14).reverse().map(d=>{const i=DATA.investors.find(z=>z.id===d.investor_id);return `<div class="arow"><span>${esc(i?i.name.split(" ")[0]:"")} · ${f(d.amount,2)} ج.م · ${d.received?"✓ مستلم":"لم يُستلم"}</span><button type="button" class="gbtn sm ghost" onclick="admRecvOne(${d.id},${!d.received})">${d.received?"تراجع":"تم الاستلام"}</button></div>`}).join("")}
+  else if(ADM_TAB==="users"){el.innerHTML='<p class="ahint">جارٍ التحميل…</p>';
+    const{data:us}=await sb.from("profiles").select("*").order("created_at",{ascending:false});
+    const roles=["pending","investor","admin","rejected"];
+    el.innerHTML=`<p class="ahint">وافق على الحسابات الجديدة واربط كل مستثمر بحسابه.</p>`+(us||[]).map(u=>`<div class="urow"><div><b>${esc(u.full_name||"—")}</b><small dir="ltr">${esc(u.email)}</small></div>
+      <select id="ur_${u.id}">${roles.map(r=>`<option value="${r}" ${u.role===r?"selected":""}>${ROLE_AR[r]}</option>`).join("")}</select>
+      <select id="ui_${u.id}"><option value="">— المستثمر —</option>${DATA.investors.map(i=>`<option value="${i.id}" ${u.investor_id===i.id?"selected":""}>${esc(i.name)}</option>`).join("")}</select>
+      <button type="button" class="gbtn sm" onclick="admUser('${u.id}')">حفظ</button></div>`).join("")+
+      `<div class="label" style="margin-top:18px">دعوة بالبريد (يتفعّل تلقائيًا عند التسجيل)</div>
+       <label class="fld">البريد<input id="a_mail" type="email" dir="ltr"></label>
+       <label class="fld">الدور<select id="a_role"><option value="investor">مستثمر</option><option value="admin">مدير</option></select></label>
+       <label class="fld">المستثمر المرتبط<select id="a_invi"><option value="">—</option>${invOpts}</select></label>
+       <button type="button" class="gbtn" onclick="admInvite()">حفظ الدعوة</button>`}
+  else{el.innerHTML='<p class="ahint">جارٍ التحميل…</p>';
+    const[{data:lg},{data:us}]=await Promise.all([sb.from("audit_log").select("*").order("created_at",{ascending:false}).limit(40),sb.from("profiles").select("id,email,full_name")]);
+    const nm=Object.fromEntries((us||[]).map(u=>[u.id,u.full_name||u.email]));
+    const AA={add_payment:"تسجيل دفعة",add_expense:"تسجيل مصروف",confirm_subscription:"تأكيد اشتراك",set_metrics:"تحديث الأرقام",mark_received:"استلام ربح",mark_holder_received:"استلام أرباح مساهم",set_user:"تعديل مستخدم",invite:"دعوة"};
+    el.innerHTML=(lg||[]).length?(lg||[]).map(l=>`<div class="lrow"><b>${AA[l.action]||esc(l.action)}</b> · ${esc(nm[l.actor]||"")}<small dir="ltr">${esc(JSON.stringify(l.details||{}))}</small><small>${new Date(l.created_at).toLocaleString("ar-EG")}</small></div>`).join(""):'<p class="ahint">لا توجد عمليات مسجلة بعد.</p>'}
+}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAdm()});
 function calc(){
   const s=DATA.settings,rate=LIVE_RATE||+s.usd_rate;
   const services=DATA.expenses.reduce((t,x)=>t+(x.currency==="USD"?x.amount*rate:+x.amount),0);
@@ -418,6 +606,7 @@ function simOut(){
   document.getElementById("simPc").textContent=f(SIM/(c.total+SIM)*100,2)+"%";
 }
 function render(){
+  if(!DATA)return;
   const s=DATA.settings,c=calc(),on=s.ad_campaign_status==="running";
   $("pname").textContent=s.platform_name;
   $("today").textContent=new Date().toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
@@ -434,7 +623,7 @@ function render(){
   const spendChips=[...svcNames,aiTxt,`الحملة ${f(c.ad)} ج.م`].concat(c.unalloc>0.5?[`مصروفات أخرى ${f(c.unalloc)} ج.م`]:[]);
   const items=[["سعر المنصة (كود المشروع)",c.code,null],["المدفوع نقدًا وصُرف على الخدمات والتشغيل",c.allCash,spendChips]].concat(c.traction>0?[["قيمة المستخدمين (معلمين وطلاب)",c.traction,null]]:[]);
   const invCards=c.inv.map((x,k)=>{
-    const head=`<div class="who"><div class="av">${esc((x.name||"؟").trim().charAt(0))}</div><div><div class="n">${esc(x.name)}</div><div class="r">${esc(x.role)}</div></div><button type="button" class="certbtn" onclick="openCert(${x.id})">${ic("file")} شهادة ملكية</button></div>`;
+    const head=`<div class="who"><div class="av">${esc((x.name||"؟").trim().charAt(0))}</div><div><div class="n">${esc(x.name)}</div><div class="r">${esc(x.role)}${(PROFILE&&PROFILE.investor_id===x.id)?'<em class="me">حسابك</em>':""}</div></div><button type="button" class="certbtn" onclick="openCert(${x.id})">${ic("file")} شهادة ملكية</button></div>`;
     if(x.is_remainder){
       return `<article class="card room ${rooms[k%3]}" style="--c:${COL[k%5]};--i:${8+k}"><div class="bg"></div><div class="body">${head}
       <span class="seal">${ic("code")} كود المنصة ${f(c.code)} ج.م${x.paid>0?` + سدّد ${f(x.paid)} ج.م نقدًا`:""}</span>
@@ -581,7 +770,7 @@ function render(){
   counters();
 }
 document.addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.closest(".card");if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")});
-load();setInterval(load,30000);
+boot();
 </script>
 </body>
 </html>
