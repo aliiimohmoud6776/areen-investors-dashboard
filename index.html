@@ -292,6 +292,24 @@ body.route-admin .shell{display:none}
 .room .body{padding:22px}
 .rgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:26px;align-items:start}
 @media (max-width:1000px){.rgrid{grid-template-columns:1fr;gap:0}}
+.lnk{font:inherit;font-size:13px;color:var(--mint);background:none;border:0;border-bottom:1px dashed var(--mint);cursor:pointer;padding:0;margin-inline-start:6px}
+.cok{position:relative;overflow:hidden;text-align:center;border-color:rgba(79,227,176,.5);background:radial-gradient(320px 220px at 50% 0%,rgba(79,227,176,.24),transparent 70%),var(--glass);margin-bottom:14px}
+.cfx{position:relative;width:96px;height:96px;margin:6px auto 12px}.cfx svg{width:96px;height:96px;position:relative;z-index:1}
+.cf-ring{fill:none;stroke:rgba(79,227,176,.22);stroke-width:4}
+.cf-arc{fill:none;stroke:#4fe3b0;stroke-width:4;stroke-linecap:round;stroke-dasharray:290;stroke-dashoffset:290;animation:cfdraw .9s .1s ease forwards}
+.cf-check{fill:none;stroke:#4fe3b0;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:64;stroke-dashoffset:64;animation:cfdraw .5s .85s ease forwards}
+@keyframes cfdraw{to{stroke-dashoffset:0}}
+.cfx::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(79,227,176,.55);animation:cfpulse 2.2s 1.3s infinite}
+@keyframes cfpulse{0%{transform:scale(.92);opacity:.8}100%{transform:scale(1.5);opacity:0}}
+.cok h3{margin:6px 0 4px;font-size:22px;color:var(--mint)}
+.cemail{display:inline-block;direction:ltr;padding:4px 14px;border-radius:999px;background:rgba(0,0,0,.35);border:1px solid var(--line);font-size:13px;margin:6px 0}
+.cok p{margin:8px 0;color:#d8d4c6;font-size:14px}
+.cstep{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:12px;color:var(--mut)}.cstep b{color:var(--mint)}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;top:-14px;width:8px;height:14px;border-radius:2px;opacity:0;animation:cfall 2.6s ease-in forwards}
+@keyframes cfall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(460px) rotate(560deg)}}
+.cfail{border-color:rgba(242,125,125,.5);margin-bottom:14px}.cfail h3{color:var(--bad);margin:0 0 6px}
+@media (prefers-reduced-motion:reduce){.confetti{display:none}.cf-arc,.cf-check{animation:none;stroke-dashoffset:0}.cfx::after{animation:none}}
 .cap{grid-column:span 12;padding:18px 20px}
 .capbar{display:flex;height:14px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.08);margin:12px 0 10px}
 .capbar i{display:block;height:100%;transition:width 1s ease}
@@ -324,6 +342,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:22px}
   <div class="gwrap">
     <div class="glogo">ع</div><h1>منصة عرين</h1><div class="gsub">لوحة المستثمرين</div>
     <div class="gstats" id="gstats"></div>
+    <div class="gcard" id="gConfirm" hidden></div>
     <div class="gcard" id="gAuth">
       <div class="gtabs"><button type="button" id="tLogin" class="on" onclick="gTab('login')">تسجيل الدخول</button><button type="button" id="tSign" onclick="gTab('signup')">حساب جديد</button></div>
       <form id="fLogin" onsubmit="return doLogin(event)">
@@ -466,19 +485,47 @@ async function loadPublic(){
 }
 async function doLogin(ev){ev.preventDefault();const b=$("bLogin");b.disabled=true;gMsg("");
   const{error}=await sb.auth.signInWithPassword({email:$("lEmail").value.trim(),password:$("lPass").value});
-  b.disabled=false;if(error)gMsg(errAr(error),"bad");return false}
+  b.disabled=false;
+  if(error){gMsg(errAr(error),"bad");if(/not confirmed/i.test(error.message||"")){$("gmsg").innerHTML=`${errAr(error)} <button type="button" class="lnk" onclick="resendConfirm('lEmail')">ابعت رابط جديد</button>`}}return false}
+async function resendConfirm(id){const e=($(id||"lEmail").value||"").trim();if(!e){toast("اكتب بريدك الأول","bad");return}
+  const{error}=await sb.auth.resend({type:"signup",email:e,options:{emailRedirectTo:location.origin}});
+  if(error){toast(errAr(error),"bad");return}toast("بعتنالك رابط تأكيد جديد على بريدك","ok")}
 async function doSignup(ev){ev.preventDefault();gMsg("");
   if($("sPass").value!==$("sPass2").value){gMsg("كلمتا السر غير متطابقتين","bad");return false}
   const b=$("bSign");b.disabled=true;
-  const{data,error}=await sb.auth.signUp({email:$("sEmail").value.trim(),password:$("sPass").value,options:{data:{full_name:$("sName").value.trim()}}});
+  const{data,error}=await sb.auth.signUp({email:$("sEmail").value.trim(),password:$("sPass").value,options:{emailRedirectTo:location.origin,data:{full_name:$("sName").value.trim()}}});
   b.disabled=false;
   if(error){gMsg(errAr(error),"bad");return false}
   if(!data.session){gMsg("تم إنشاء الحساب. افتح رسالة التأكيد في بريدك ثم سجّل الدخول.","ok");gTab("login")}
   return false}
 async function logout(){await sb.auth.signOut()}
+/* ---------- email confirmation landing ---------- */
+function handleAuthReturn(){
+  const hp=new URLSearchParams(location.hash.replace(/^#/,"")),q=new URLSearchParams(location.search);
+  const err=hp.get("error_description")||q.get("error_description");
+  const t=hp.get("type"),ok=t==="signup"||t==="email"||t==="invite"||q.get("confirmed")==="1"||(hp.has("access_token")&&t!=="recovery");
+  if(!err&&!ok)return;
+  let email="";try{const tk=hp.get("access_token");if(tk)email=JSON.parse(decodeURIComponent(escape(atob(tk.split(".")[1].replace(/-/g,"+").replace(/_/g,"/")))))?.email||""}catch(e){}
+  history.replaceState(null,"",location.pathname);
+  window.AUTH_RETURN=err?{error:String(err).replace(/\+/g," ")}:{email};
+}
+function showReturn(){
+  const r=window.AUTH_RETURN;if(!r)return;window.AUTH_RETURN=null;const el=$("gConfirm");el.hidden=false;
+  if(r.error){el.className="gcard cfail";
+    el.innerHTML=`<h3>الرابط مش شغال</h3><p class="ahint">الرابط انتهت صلاحيته أو اتستخدم قبل كده. لو بريدك اتأكد فعلًا سجّل دخولك، ولو لأ اطلب رابط جديد.</p><label class="fld">بريدك<input id="rsEmail" type="email" dir="ltr"></label><button type="button" class="gbtn sm" onclick="resendConfirm('rsEmail')">ابعت رابط تأكيد جديد</button>`;return}
+  el.className="gcard cok";
+  el.innerHTML=`<div class="confetti" id="confetti"></div><div class="cfx"><svg viewBox="0 0 96 96"><circle class="cf-ring" cx="48" cy="48" r="46"/><circle class="cf-arc" cx="48" cy="48" r="46" transform="rotate(-90 48 48)"/><path class="cf-check" d="M30 50l13 13 24-28"/></svg></div>
+    <h3>تم تأكيد بريدك الإلكتروني</h3>${r.email?`<div class="cemail">${esc(r.email)}</div>`:""}
+    <p>حسابك اتأكّد وبقى جاهز. ادخل بكلمة السر اللي اخترتها.</p>
+    <div class="cstep"><span>① أنشأت الحساب</span><span>②<b> أكّدت البريد ✓</b></span><span>③ سجّل دخولك</span></div>`;
+  if(r.email)$("lEmail").value=r.email;
+  const cf=$("confetti"),cols=["#4fe3b0","#e0b87c","#7cc8f0","#c79bf2","#f08fb0"];
+  for(let i=0;i<30;i++){const n=document.createElement("i");n.style.left=(Math.random()*100)+"%";n.style.background=cols[i%5];n.style.animationDelay=(Math.random()*.9)+"s";n.style.transform=`rotate(${Math.random()*360}deg)`;cf.appendChild(n)}
+  setTimeout(()=>{const pw=$("lPass");if(pw)pw.focus()},900);
+}
 const ROLE_AR={admin:"المبرمج (مدير)",investor:"مستثمر",pending:"قيد المراجعة",rejected:"مرفوض"};
 async function onSession(ses){
-  if(!ses){PROFILE=null;CURUID=null;DATA=null;clearInterval(TIMER);TIMER=null;document.body.classList.remove("authed","route-admin");$("admin").hidden=true;$("gate").style.display="";$("gAuth").hidden=false;$("gPend").hidden=true;$("app").innerHTML="";gTab("login");loadPublic();return}
+  if(!ses){PROFILE=null;CURUID=null;DATA=null;clearInterval(TIMER);TIMER=null;document.body.classList.remove("authed","route-admin");$("admin").hidden=true;$("gate").style.display="";$("gAuth").hidden=false;$("gPend").hidden=true;$("app").innerHTML="";gTab("login");loadPublic();showReturn();return}
   if(CURUID===ses.user.id&&PROFILE&&document.body.classList.contains("authed"))return;
   CURUID=ses.user.id;
   const{data}=await sb.from("profiles").select("*").eq("id",ses.user.id).maybeSingle();
@@ -495,7 +542,7 @@ async function onSession(ses){
     $("gpText").textContent=rej?"تواصل مع المبرمج لمعرفة السبب.":"تم إنشاء حسابك ("+ses.user.email+"). هيتفعّل أول ما يوافق عليه المبرمج، وبعدها تقدر تدخل لوحتك.";
   }
 }
-function boot(){sb.auth.onAuthStateChange((ev,ses)=>{if(["INITIAL_SESSION","SIGNED_IN","SIGNED_OUT"].includes(ev))setTimeout(()=>onSession(ses),0)})}
+function boot(){handleAuthReturn();sb.auth.onAuthStateChange((ev,ses)=>{if(["INITIAL_SESSION","SIGNED_IN","SIGNED_OUT"].includes(ev))setTimeout(()=>onSession(ses),0)})}
 /* ---------- admin center (standalone page) ---------- */
 let ADM={sec:"overview",meta:{users:[],pending:0}};
 const ADM_SECS=[["overview","grid","نظرة عامة","الحالة والتنبيهات"],["sub","star","اشتراكات Pro","تأكيد اشتراك وربحه"],["pay","wallet","دفعات المستثمرين","الاستثمار وقيمة المنصة"],["exp","server","المصروفات","أين صُرفت الأموال"],["num","users","الأرقام والحملة","معلمون وطلاب وإعلان"],["profit","coin","تسليم الأرباح","استلام كل مساهم"],["users","lock","المستخدمون","موافقات ودعوات"],["log","file","سجل العمليات","من فعل ماذا ومتى"]];
