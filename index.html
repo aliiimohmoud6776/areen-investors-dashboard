@@ -248,6 +248,50 @@ label.fld{display:block;font-size:12.5px;color:#d8d4c6;margin-bottom:12px}
 #toast.show{opacity:1;transform:none}#toast.ok{border-color:rgba(79,227,176,.6);color:var(--mint)}#toast.bad{border-color:rgba(242,125,125,.6);color:var(--bad)}
 @media (max-width:700px){.urow{grid-template-columns:1fr 1fr}.urow>div:first-child{grid-column:1/-1}}
 @media print{.gate,#admModal,#toast{display:none!important}}
+body.route-admin .shell{display:none}
+.admin{position:relative;min-height:100vh;padding:max(18px,env(safe-area-inset-top)) 16px 60px}#admin[hidden]{display:none}
+.awrap{max-width:1180px;margin:0 auto}.atop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.atop h1{margin:0;font-size:22px;font-weight:800}.atop small{color:var(--mut)}
+.alayout{display:grid;grid-template-columns:272px minmax(0,1fr);gap:16px;align-items:start}
+.anav{position:sticky;top:16px;display:flex;flex-direction:column;gap:4px;background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:10px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.anv{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:14px;color:var(--mut);text-decoration:none;transition:.2s}
+.anv b{display:block;color:var(--txt);font-size:14px}.anv small{font-size:11.5px}.anv:hover{background:rgba(255,255,255,.06)}
+.anv.on{background:rgba(79,227,176,.14);color:var(--mint)}.anv.on b{color:var(--mint)}
+.nb{margin-inline-start:auto;font-style:normal;background:var(--warm);color:#1b1608;border-radius:999px;font-size:11px;font-weight:800;padding:2px 8px}
+.amain{display:flex;flex-direction:column;gap:14px;min-width:0}
+.acard{background:var(--glass);border:1px solid var(--line);border-radius:24px;padding:20px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.ahd{display:flex;gap:16px;align-items:flex-start}.ahi{flex:none;width:54px;height:54px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(145deg,var(--mint),var(--mint2));color:#05261b}.ahi .ic{width:26px;height:26px}
+.ahd h2{margin:0;font-size:22px}.ahd p{margin:4px 0 10px;color:#d8d4c6;font-size:14px;max-width:640px}
+.aaff{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--mut)}.aaff em{font-style:normal;padding:3px 10px;border-radius:999px;background:rgba(124,200,240,.14);color:var(--blue);border:1px solid rgba(124,200,240,.35)}
+.apv{border:1px dashed rgba(79,227,176,.45);background:rgba(79,227,176,.05);border-radius:20px;padding:16px}.apv h4{margin:0 0 10px;font-size:13px;color:var(--mint);letter-spacing:.08em}
+.cmp{display:grid;gap:2px}.cmh,.cmr{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px;align-items:center;padding:7px 0}.cmh{font-size:11px;color:var(--mut);letter-spacing:.1em}
+.cmr{border-top:1px solid var(--line);font-size:13.5px}.cmr b{font-size:14px}.cmr b.up{color:var(--mint)}.cmr b.dn{color:var(--bad)}.cmr em{font-style:normal;font-size:10px}
+.apn{margin:10px 0 0;font-size:12.5px;color:var(--mut)}.apn.warn{color:var(--warm)}.apn.bad{color:var(--bad)}
+.akpi{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.ak{background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:18px;padding:14px}.ak span{display:block;font-size:12px;color:var(--mut)}.ak b{font-size:24px;font-weight:700}
+.aal{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:rgba(0,0,0,.25);text-decoration:none;color:var(--txt);margin-bottom:8px}
+.aal.bad{border-color:rgba(242,125,125,.5)}.aal.warn{border-color:rgba(224,184,124,.5)}.aal.info{border-color:rgba(124,200,240,.4)}.aal.ok{border-color:rgba(79,227,176,.45)}
+.aal b{display:block;font-size:14px}.aal small{color:var(--mut);font-size:12px}.aal .go{margin-inline-start:auto;color:var(--mint);font-size:13px;white-space:nowrap}
+.amap{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.amap div{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:13px;color:#d8d4c6}.amap b{color:var(--mint);display:block;margin-bottom:4px}
+@media (max-width:900px){.alayout{grid-template-columns:1fr}.anav{position:static;flex-direction:row;overflow-x:auto}.anv small{display:none}.anv{flex:none}.akpi{grid-template-columns:1fr 1fr}.amap{grid-template-columns:1fr}}
+.cmpbar{display:flex;height:12px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.08);margin:6px 0 8px}.cmpbar i{display:block;height:100%}
+.cmpl{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:#d8d4c6;margin-bottom:12px}.cmpl i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-inline-end:6px}.cmpl b{color:var(--txt)}
+.h2b{font-size:11px;letter-spacing:.12em;color:#bdb9aa;font-weight:700;margin:14px 0 6px}
+.lgr{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line)}.lgr:first-of-type{border-top:0}
+.lgd{flex:none;width:10px;height:10px;border-radius:4px;margin-top:6px}.lgm{flex:1;min-width:0}.lgn{font-size:13.5px;font-weight:700}.lgs{font-size:11.5px;color:#a3a695;margin:1px 0 5px}
+.lgp{font-style:normal;font-size:10.5px;padding:1px 8px;border-radius:999px;background:rgba(79,227,176,.16);color:var(--mint);margin-inline-start:7px;font-weight:600}
+.lgv{text-align:left;white-space:nowrap}.lgv b{display:block;font-size:14px}.lgv small{font-size:11px;color:#a3a695}
+.ptl{position:relative;margin-top:12px}
+.pti{position:relative;display:flex;align-items:center;gap:12px;padding:8px 0}
+.pti::before{content:"";position:absolute;inset-inline-start:5px;top:0;bottom:0;width:2px;background:linear-gradient(var(--mint),rgba(79,227,176,.1))}
+.pti:first-child::before{top:50%}
+.ptd{position:relative;flex:none;width:12px;height:12px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(79,227,176,.2);z-index:1}
+.ptm{flex:1}.ptn{font-size:13.5px}.pts{font-size:11.5px;color:#a3a695}.pti b{font-size:14px}
+.ptt{display:flex;justify-content:space-between;margin-top:6px;padding:10px 14px;border-radius:14px;background:rgba(79,227,176,.1);border:1px solid rgba(79,227,176,.3);font-weight:700}.ptt b{color:var(--mint)}
+.ai,.ad,.dev{grid-column:span 4}
+.room{grid-column:span 12;min-height:0}
+.room .body{padding:22px}
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:26px;align-items:start}
+@media (max-width:1000px){.rgrid{grid-template-columns:1fr;gap:0}}
 .cap{grid-column:span 12;padding:18px 20px}
 .capbar{display:flex;height:14px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.08);margin:12px 0 10px}
 .capbar i{display:block;height:100%;transition:width 1s ease}
@@ -313,7 +357,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:22px}
     <a href="#components" title="المكونات" id="r4"></a>
     <a href="#growth" title="رحلة النمو" id="r6"></a>
     <a href="#campaign" title="الحملة" id="r5"></a>
-    <a href="#" title="لوحة التحكم" id="rAdm" style="display:none" onclick="openAdm();return false"></a>
+    <a href="#/admin" title="مركز التحكم" id="rAdm" style="display:none"></a>
     <div class="sp"></div>
   </nav>
 
@@ -336,9 +380,10 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:22px}
 
 <div class="modal" id="certModal" onclick="if(event.target===this)closeCert()"><div class="mwrap"><div class="certActions"><button type="button" onclick="window.print()">طباعة / حفظ PDF</button><button type="button" class="ghost" onclick="closeCert()">إغلاق</button></div><div id="certBox"></div></div></div>
 
-<div class="modal" id="admModal" onclick="if(event.target===this)closeAdm()"><div class="mwrap" style="max-width:640px"><div class="apanel">
-  <div class="ahead"><h3>لوحة تحكم المبرمج</h3><button type="button" class="gbtn ghost sm" onclick="closeAdm()">إغلاق</button></div>
-  <div class="atabs" id="admTabs"></div><div id="admBody"></div></div></div></div>
+<div id="admin" class="admin" hidden><div class="awrap">
+  <header class="atop"><div style="display:flex;gap:12px;align-items:center"><div class="logo" style="width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,var(--mint),var(--mint2));display:grid;place-items:center;color:#05261b;font-weight:800;font-size:22px">ع</div><div><h1>مركز تحكم المبرمج</h1><small>كل عملية هنا بتتسجل وبتتأثر بيها لوحة المستثمرين فورًا</small></div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="pill pbtn" href="#top" style="text-decoration:none">→ العودة للوحة المستثمرين</a><button type="button" class="pill pbtn" onclick="logout()">خروج</button></div></header>
+  <div class="alayout"><nav class="anav" id="anav"></nav><section class="amain" id="amain"></section></div></div></div>
 <div id="toast" role="status"></div>
 
 <script>
@@ -433,7 +478,7 @@ async function doSignup(ev){ev.preventDefault();gMsg("");
 async function logout(){await sb.auth.signOut()}
 const ROLE_AR={admin:"المبرمج (مدير)",investor:"مستثمر",pending:"قيد المراجعة",rejected:"مرفوض"};
 async function onSession(ses){
-  if(!ses){PROFILE=null;CURUID=null;DATA=null;clearInterval(TIMER);TIMER=null;document.body.classList.remove("authed");$("gate").style.display="";$("gAuth").hidden=false;$("gPend").hidden=true;$("app").innerHTML="";gTab("login");loadPublic();return}
+  if(!ses){PROFILE=null;CURUID=null;DATA=null;clearInterval(TIMER);TIMER=null;document.body.classList.remove("authed","route-admin");$("admin").hidden=true;$("gate").style.display="";$("gAuth").hidden=false;$("gPend").hidden=true;$("app").innerHTML="";gTab("login");loadPublic();return}
   if(CURUID===ses.user.id&&PROFILE&&document.body.classList.contains("authed"))return;
   CURUID=ses.user.id;
   const{data}=await sb.from("profiles").select("*").eq("id",ses.user.id).maybeSingle();
@@ -442,7 +487,7 @@ async function onSession(ses){
     document.body.classList.add("authed");$("gate").style.display="none";
     $("who").textContent=(PROFILE.full_name||PROFILE.email)+" · "+ROLE_AR[PROFILE.role];
     $("rAdm").style.display=PROFILE.role==="admin"?"":"none";$("rAdm").innerHTML=ic("gear");
-    await load();clearInterval(TIMER);TIMER=setInterval(load,30000);
+    await load();clearInterval(TIMER);TIMER=setInterval(load,30000);route();
   }else{
     document.body.classList.remove("authed");$("gate").style.display="";$("gAuth").hidden=true;$("gPend").hidden=false;loadPublic();
     const rej=PROFILE&&PROFILE.role==="rejected";
@@ -451,69 +496,123 @@ async function onSession(ses){
   }
 }
 function boot(){sb.auth.onAuthStateChange((ev,ses)=>{if(["INITIAL_SESSION","SIGNED_IN","SIGNED_OUT"].includes(ev))setTimeout(()=>onSession(ses),0)})}
-/* ---------- admin panel ---------- */
-function openAdm(t){if(!PROFILE||PROFILE.role!=="admin")return;if(t)ADM_TAB=t;$("admModal").classList.add("open");renderAdm()}
-function closeAdm(){$("admModal").classList.remove("open")}
-async function admCall(fn,args,ok){const{error}=await sb.rpc(fn,args);if(error){toast(errAr(error),"bad");return false}toast(ok,"ok");await load();renderAdm();return true}
-const ATABS=[["sub","اشتراك Pro"],["pay","دفعة مستثمر"],["exp","مصروف"],["num","الأرقام والحملة"],["profit","استلام الأرباح"],["users","المستخدمون"],["log","السجل"]];
+/* ---------- admin center (standalone page) ---------- */
+let ADM={sec:"overview",meta:{users:[],pending:0}};
+const ADM_SECS=[["overview","grid","نظرة عامة","الحالة والتنبيهات"],["sub","star","اشتراكات Pro","تأكيد اشتراك وربحه"],["pay","wallet","دفعات المستثمرين","الاستثمار وقيمة المنصة"],["exp","server","المصروفات","أين صُرفت الأموال"],["num","users","الأرقام والحملة","معلمون وطلاب وإعلان"],["profit","coin","تسليم الأرباح","استلام كل مساهم"],["users","lock","المستخدمون","موافقات ودعوات"],["log","file","سجل العمليات","من فعل ماذا ومتى"]];
+const fx=v=>f(v,Math.abs(v%1)>0.004?2:0);
 const num=id=>{const v=parseFloat($(id).value);return isNaN(v)?null:v};
-function admSub(){admCall("admin_confirm_subscription",{p_label:$("a_label").value||null,p_price:num("a_price")},"تم تأكيد الاشتراك وتوزيع الربح")}
-function admPay(){const v=num("a_amt");if(!v){toast("اكتب المبلغ","bad");return}admCall("admin_add_payment",{p_investor:+$("a_inv").value,p_amount:v,p_label:$("a_lbl").value,p_date:$("a_date").value||null},"تم تسجيل الدفعة")}
-function admExp(){const v=num("a_amt");if(!v||!$("a_name").value.trim()){toast("اكتب الاسم والمبلغ","bad");return}admCall("admin_add_expense",{p_name:$("a_name").value,p_note:$("a_note").value,p_amount:v,p_currency:$("a_cur").value,p_monthly:$("a_mon").checked,p_payer:$("a_payer").value?+$("a_payer").value:null},"تم تسجيل المصروف")}
+function route(){
+  const isAdm=location.hash.startsWith("#/admin");
+  const ok=isAdm&&PROFILE&&PROFILE.role==="admin"&&document.body.classList.contains("authed");
+  document.body.classList.toggle("route-admin",ok);$("admin").hidden=!ok;
+  if(ok){const sec=location.hash.split("/")[2];if(sec&&ADM_SECS.some(z=>z[0]===sec))ADM.sec=sec;else if(!sec)ADM.sec="overview";window.scrollTo(0,0);renderAdmin()}
+  else if(isAdm)history.replaceState(null,"","#top");
+}
+window.addEventListener("hashchange",route);
+async function admMeta(){try{const{data}=await sb.from("profiles").select("*").order("created_at",{ascending:false});ADM.meta.users=data||[];ADM.meta.pending=(data||[]).filter(u=>u.role==="pending").length}catch(e){}}
+function sim(mut){const d=JSON.parse(JSON.stringify(DATA));mut(d);const old=DATA;DATA=d;try{return calc()}finally{DATA=old}}
+function aHead(icn,t,d,aff){return `<div class="acard"><div class="ahd"><div class="ahi">${ic(icn)}</div><div><h2>${t}</h2><p>${d}</p><div class="aaff"><span>يؤثر على:</span>${aff.map(x=>`<em>${x}</em>`).join("")}</div></div></div></div>`}
+function cmpRows(rows){return `<div class="cmp"><div class="cmh"><span></span><span>قبل</span><span>بعد</span></div>${rows.map(r=>{const ch=Math.abs(r[2]-r[1])>0.004;return `<div class="cmr"><span>${r[0]}</span><b class="num">${r[3](r[1])}</b><b class="num ${ch?(r[2]>r[1]?"up":"dn"):""}">${r[3](r[2])}${ch?` <em>${r[2]>r[1]?"▲":"▼"}</em>`:""}</b></div>`}).join("")}</div>`}
+const EGP=v=>fx(v)+" ج.م",PCT=v=>f(v,2)+"%",INT=v=>f(v);
+async function admCall(fn,args,ok){const{error}=await sb.rpc(fn,args);if(error){toast(errAr(error),"bad");return false}toast(ok,"ok");await load();await renderAdmin();return true}
+async function renderAdmin(){
+  if(!DATA)return;
+  await admMeta();
+  const unrec=(DATA.dists||[]).filter(d=>!d.received).reduce((t,d)=>t+(+d.amount||0),0);
+  $("anav").innerHTML=ADM_SECS.map(z=>`<a class="anv ${z[0]===ADM.sec?"on":""}" href="#/admin/${z[0]}">${ic(z[1])}<span><b>${z[2]}</b><small>${z[3]}</small></span>${z[0]==="users"&&ADM.meta.pending?`<em class="nb">${ADM.meta.pending}</em>`:""}${z[0]==="profit"&&unrec>0.004?`<em class="nb">!</em>`:""}</a>`).join("");
+  const V={overview:secOverview,sub:secSub,pay:secPay,exp:secExp,num:secNum,profit:secProfit,users:secUsers,log:secLog};
+  $("amain").innerHTML=await V[ADM.sec]();
+  const after={sub:pvSub,pay:pvPay,exp:pvExp,num:pvNum}[ADM.sec];if(after)after();
+}
+/* ---- overview ---- */
+async function secOverview(){
+  const c=calc(),s=DATA.settings,ds=DATA.dists||[];
+  const unrec=ds.filter(d=>!d.received).reduce((t,d)=>t+(+d.amount||0),0),totalP=(DATA.entries||[]).reduce((t,e)=>t+(+e.amount||0),0);
+  const al=[];
+  if(ADM.meta.pending>0)al.push(["users","bad",`${ADM.meta.pending} حساب ينتظر موافقتك`,"راجعهم وفعّل المستثمرين الحقيقيين فقط"]);
+  if(unrec>0.004)al.push(["profit","warn",`أرباح بقيمة ${fx(unrec)} ج.م لم تُستلم بعد`,"سجّل الاستلام لما يتم التسليم الفعلي"]);
+  if(c.unalloc>0.5)al.push(["exp","info",`${fx(c.unalloc)} ج.م مدفوعة ولم تُوزَّع على بنود`,"أضف المصروفات الناقصة لتكتمل الصورة للمستثمرين"]);
+  if(c.unalloc<-0.5)al.push(["exp","bad",`المصروفات المسجلة أكبر من المدفوع بـ ${fx(-c.unalloc)} ج.م`,"راجع المبالغ أو سجّل الدفعة الناقصة"]);
+  if((DATA.subs||[]).some(x=>x.status==="pending"))al.push(["sub","warn","فيه اشتراكات قيد التأكيد","أكّد الاشتراك لما يوصل الدفع"]);
+  if(s.ad_campaign_status!=="running")al.push(["num","info","الحملة الإعلانية متوقفة","شغّلها لو عايز تجيب مستخدمين جدد"]);
+  const alHtml=al.length?al.map(a=>`<a class="aal ${a[1]}" href="#/admin/${a[0]}"><div><b>${a[2]}</b><small>${a[3]}</small></div><span class="go">افتح ←</span></a>`).join(""):`<div class="aal ok"><div><b>كل شيء مضبوط ✓</b><small>مفيش حاجة محتاجة تدخّل دلوقتي</small></div></div>`;
+  setTimeout(admRecent,0);
+  return aHead("grid","نظرة عامة","حالة المنصة والمستثمرين في مكان واحد، مع تنبيهات ذكية بتقولك إيه اللي محتاج قرار.",["كل الأقسام"])+
+  `<div class="acard"><div class="akpi">
+    <div class="ak"><span>قيمة المنصة</span><b class="num">${fx(c.total)}</b></div><div class="ak"><span>سعر السهم</span><b class="num">${fx(c.price)}</b></div>
+    <div class="ak"><span>معلمو Pro</span><b class="num">${f(s.pro_teachers)}</b></div><div class="ak"><span>الأرباح المسجلة</span><b class="num">${fx(totalP)}</b></div>
+    <div class="ak"><span>أرباح لم تُستلم</span><b class="num" style="color:var(--warm)">${fx(unrec)}</b></div><div class="ak"><span>حسابات بانتظار الموافقة</span><b class="num">${ADM.meta.pending}</b></div></div></div>
+  <div class="acard"><div class="label">تنبيهات ذكية</div>${alHtml}</div>
+  <div class="acard"><div class="label">خريطة التأثير: إيه اللي بيتغير لما تعمل إيه؟</div><div class="amap">
+    <div><b>دفعة مستثمر</b>تزيد قيمة المنصة وسعر السهم، وتغيّر نسب الملكية. الأرباح القديمة تفضل بنسبها.</div>
+    <div><b>اشتراك Pro</b>يتحوّل لربح، يتوزع على المساهمين بنسبهم، ويزوّد عدد Pro وينقص التجريبيين.</div>
+    <div><b>مصروف</b>بيوضح أين صُرفت الأموال بس. مش بيغيّر قيمة المنصة ولا الأسهم.</div>
+    <div><b>الأرقام والحملة</b>بتتحدث في الصفحة والمنحنى ونبض المنصة. الحملة بتظهر "شغالة/متوقفة".</div>
+    <div><b>تسليم الأرباح</b>بيغيّر حالة الاستلام اللي بيشوفها كل مستثمر في بطاقته.</div>
+    <div><b>المستخدمون</b>بيحدد مين يدخل اللوحة ويشوف إيه. المدير بس يشوف هذا المركز.</div></div></div>
+  <div class="acard"><div class="label">آخر العمليات</div><div id="recent"><p class="ahint">جارٍ التحميل…</p></div></div>`;
+}
+const AA={add_payment:"تسجيل دفعة",add_expense:"تسجيل مصروف",confirm_subscription:"تأكيد اشتراك",set_metrics:"تحديث الأرقام",mark_received:"استلام ربح",mark_holder_received:"استلام أرباح مساهم",set_user:"تعديل مستخدم",invite:"دعوة"};
+async function admRecent(){const el=$("recent");if(!el)return;try{const[{data:lg},{data:us}]=await Promise.all([sb.from("audit_log").select("*").order("created_at",{ascending:false}).limit(5),sb.from("profiles").select("id,email,full_name")]);const nm=Object.fromEntries((us||[]).map(u=>[u.id,u.full_name||u.email]));el.innerHTML=(lg||[]).length?(lg||[]).map(l=>`<div class="lrow"><b>${AA[l.action]||esc(l.action)}</b> · ${esc(nm[l.actor]||"")}<small>${new Date(l.created_at).toLocaleString("ar-EG")}</small></div>`).join(""):'<p class="ahint">لا توجد عمليات بعد.</p>'}catch(e){}}
+/* ---- subscriptions ---- */
+function secSub(){const s=DATA.settings;return aHead("star","تأكيد اشتراك Pro","سجّل اشتراك معلم بعد وصول الدفع فعلًا. النظام يحوّله لربح ويقسمه تلقائيًا بنسبة الأسهم، ويحوّل المعلم من تجريبي إلى Pro.",["الأرباح","توزيع المساهمين","عدد Pro والتجريبي","نبض المنصة"])+
+  `<div class="acard"><label class="fld">وصف المعلم (اختياري)<input id="a_label" placeholder="معلم Pro #${(DATA.subs||[]).length+1}"></label><label class="fld">سعر الاشتراك (ج.م)<input id="a_price" type="number" min="1" value="${s.monthly_price}" dir="ltr" oninput="pvSub()"></label><button type="button" class="gbtn" onclick="admSub()">تأكيد الاشتراك وتوزيع الربح</button></div><div class="apv" id="pv"></div>`}
+function pvSub(){const el=$("pv");if(!el)return;const price=num("a_price")||0,c=calc(),s=DATA.settings;let given=0;const parts=c.inv.map(x=>{if(x.is_remainder)return{x,amt:null};const a=Math.round(price*x.pct)/100;given+=a;return{x,amt:a}});parts.forEach(q=>{if(q.amt==null)q.amt=price-given});
+  const totalP=(DATA.entries||[]).reduce((t,e)=>t+(+e.amount||0),0);
+  el.innerHTML=`<h4>التأثير قبل التنفيذ</h4><div class="label" style="margin-bottom:6px">توزيع ${fx(price)} ج.م بنسبة الأسهم الحالية</div>`+parts.map(q=>`<div class="cmr" style="grid-template-columns:1.4fr 1fr 1fr"><span>${esc(q.x.name)}</span><b class="num">${PCT(q.x.pct)}</b><b class="num up">+ ${fx(q.amt)} ج.م</b></div>`).join("")+
+  cmpRows([["إجمالي الأرباح المسجلة",totalP,totalP+price,EGP],["معلمو Pro",+s.pro_teachers,+s.pro_teachers+1,INT],["المعلمون التجريبيون",+s.trial_teachers,Math.max(+s.trial_teachers-1,0),INT]])+`<p class="apn warn">أكّد فقط بعد وصول الدفع الفعلي. كل المستحقات الجديدة بتبدأ "لم يتم الاستلام".</p>`}
+function admSub(){const p=num("a_price");if(!confirm(`تأكيد اشتراك Pro بقيمة ${fx(p||0)} ج.م وتوزيع ربحه على المساهمين؟`))return;admCall("admin_confirm_subscription",{p_label:$("a_label").value||null,p_price:p},"تم تأكيد الاشتراك وتوزيع الربح")}
+/* ---- payments ---- */
+function invOptions(sel){return DATA.investors.map(i=>`<option value="${i.id}" ${i.id===sel?"selected":""}>${esc(i.name)}</option>`).join("")}
+function secPay(){return aHead("wallet","دفعات المستثمرين","سجّل أي فلوس جديدة دخلت. بتزيد استثمار المساهم، وتزوّد قيمة المنصة، وبالتالي سعر السهم ونسب الملكية بتتعدل تلقائيًا.",["قيمة المنصة","سعر السهم","نسب الملكية","بطاقة المستثمر","الشهادة"])+
+  `<div class="acard"><label class="fld">المساهم<select id="a_inv" onchange="pvPay()">${invOptions(DATA.investors.find(i=>!i.is_remainder)?.id)}</select></label>
+  <label class="fld">المبلغ (ج.م)<input id="a_amt" type="number" min="1" dir="ltr" oninput="pvPay()"></label><label class="fld">وصف الدفعة<input id="a_lbl" placeholder="مثلًا: استثمار إضافي"></label><label class="fld">التاريخ (اختياري)<input id="a_date" type="date" dir="ltr"></label>
+  <button type="button" class="gbtn" onclick="admPay()">تسجيل الدفعة</button></div><div class="apv" id="pv"></div>`}
+function pvPay(){const el=$("pv");if(!el)return;const inv=+$("a_inv").value,amt=num("a_amt")||0,b=calc(),a=sim(d=>d.payments.push({investor_id:inv,amount:amt}));
+  const rows=[["قيمة المنصة",b.total,a.total,EGP],["سعر السهم",b.price,a.price,EGP]];
+  b.inv.forEach((x,i)=>{const y=a.inv[i],nm=esc(x.name.split(" ")[0]);rows.push([nm+" · النسبة",x.pct,y.pct,PCT]);rows.push([nm+" · قيمة الحصة",x.shares*b.price,y.shares*a.price,EGP])});
+  el.innerHTML=`<h4>التأثير قبل التنفيذ</h4>${cmpRows(rows)}<p class="apn">الأرباح اللي اتسجلت قبل كده بتفضل بنسب وقتها، والجديدة بس هتتوزع بالنسب الجديدة.</p>`}
+function admPay(){const v=num("a_amt");if(!v||v<=0){toast("اكتب المبلغ","bad");return}const nm=$("a_inv").selectedOptions[0].text;if(!confirm(`تسجيل دفعة ${fx(v)} ج.م لـ ${nm}؟ هتتغير قيمة المنصة والنسب.`))return;admCall("admin_add_payment",{p_investor:+$("a_inv").value,p_amount:v,p_label:$("a_lbl").value,p_date:$("a_date").value||null},"تم تسجيل الدفعة")}
+/* ---- expenses ---- */
+function secExp(){return aHead("server","المصروفات","سجّل أين صُرفت الأموال. المصروف بيوضح التوزيع للمستثمرين فقط، ومش بيغيّر قيمة المنصة. الفلوس الجديدة نفسها تتسجل من دفعات المستثمرين.",["أين صُرفت الأموال","المصروفات غير الموزعة","الخدمات الشهرية"])+
+  `<div class="acard"><label class="fld">اسم المصروف<input id="a_name" oninput="pvExp()"></label><label class="fld">تفاصيل (اختياري)<input id="a_note"></label>
+  <label class="fld">المبلغ<input id="a_amt" type="number" min="1" dir="ltr" oninput="pvExp()"></label><label class="fld">العملة<select id="a_cur" onchange="pvExp()"><option value="EGP">جنيه</option><option value="USD">دولار</option></select></label>
+  <label class="fld">دفعه<select id="a_payer"><option value="">— غير محدد —</option>${invOptions(-1)}</select></label><label class="fld chk"><input id="a_mon" type="checkbox" onchange="pvExp()"> مصروف شهري متكرر</label>
+  <button type="button" class="gbtn" onclick="admExp()">تسجيل المصروف</button></div><div class="apv" id="pv"></div>`}
+function pvExp(){const el=$("pv");if(!el)return;const amt=num("a_amt")||0,cur=$("a_cur").value,mon=$("a_mon").checked,b=calc(),a=sim(d=>d.expenses.push({name:"x",amount:amt,currency:cur,is_monthly:mon}));
+  el.innerHTML=`<h4>التأثير قبل التنفيذ</h4>${cmpRows([["قيمة المنصة",b.total,a.total,EGP],["إجمالي المصروفات المسجلة",b.spent,a.spent,EGP],["مدفوع غير موزّع على بنود",b.unalloc,a.unalloc,EGP],["الخدمات الشهرية",b.monthly,a.monthly,EGP]])}${a.unalloc<-0.5?`<p class="apn bad">المصروفات هتبقى أكبر من الفلوس المدفوعة بـ ${fx(-a.unalloc)} ج.م. سجّل الدفعة الناقصة الأول.</p>`:`<p class="apn">قيمة المنصة وأسهم المساهمين مش بتتغير بالمصروف.</p>`}`}
+function admExp(){const v=num("a_amt");if(!v||v<=0||!$("a_name").value.trim()){toast("اكتب الاسم والمبلغ","bad");return}admCall("admin_add_expense",{p_name:$("a_name").value,p_note:$("a_note").value,p_amount:v,p_currency:$("a_cur").value,p_monthly:$("a_mon").checked,p_payer:$("a_payer").value?+$("a_payer").value:null},"تم تسجيل المصروف")}
+/* ---- numbers & campaign ---- */
+function secNum(){const s=DATA.settings;return aHead("users","الأرقام والحملة","حدّث عدد المعلمين التجريبيين والطلاب وحالة الحملة الإعلانية. معلمو Pro بيتحسبوا من الاشتراكات المؤكدة فقط ومش بيتعدلوا يدويًا.",["كارت المعلمين والطلاب","المنحنى والنبض","الشريط المتحرك","الصفحة العامة"])+
+  `<div class="acard"><label class="fld">المعلمون التجريبيون<input id="a_tr" type="number" min="0" value="${s.trial_teachers}" dir="ltr" oninput="pvNum()"></label><label class="fld">عدد الطلاب<input id="a_st" type="number" min="0" value="${s.students}" dir="ltr" oninput="pvNum()"></label>
+  <label class="fld">الحملة الإعلانية<select id="a_camp" onchange="pvNum()"><option value="running" ${s.ad_campaign_status==="running"?"selected":""}>شغالة</option><option value="paused" ${s.ad_campaign_status==="paused"?"selected":""}>متوقفة</option></select></label>
+  <button type="button" class="gbtn" onclick="admNum()">حفظ</button></div><div class="apv" id="pv"></div>`}
+function pvNum(){const el=$("pv");if(!el)return;const s=DATA.settings,t=num("a_tr"),st=num("a_st"),camp=$("a_camp").value;
+  el.innerHTML=`<h4>التأثير قبل التنفيذ</h4>${cmpRows([["المعلمون التجريبيون",+s.trial_teachers,t==null?+s.trial_teachers:t,INT],["إجمالي المعلمين",+s.trial_teachers+ +s.pro_teachers,(t==null?+s.trial_teachers:t)+ +s.pro_teachers,INT],["الطلاب",+s.students,st==null?+s.students:st,INT],["الحملة (1 = شغالة)",s.ad_campaign_status==="running"?1:0,camp==="running"?1:0,v=>v?"شغالة":"متوقفة"]])}<p class="apn">كل تغيير هيتسجل في نبض المنصة، واللقطة اليومية للمنحنى هتتحدث تلقائيًا.</p>`}
 function admNum(){const t=num("a_tr"),st=num("a_st");admCall("admin_set_metrics",{p_trial:t==null?null:Math.round(t),p_students:st==null?null:Math.round(st),p_campaign:$("a_camp").value},"تم تحديث الأرقام")}
+/* ---- profits delivery ---- */
 function admRecvHolder(id,v){admCall("admin_mark_holder_received",{p_investor:id,p_received:v},v?"تم تسجيل الاستلام":"تم التراجع")}
 function admRecvOne(id,v){admCall("admin_mark_received",{p_dist:id,p_received:v},v?"تم تسجيل الاستلام":"تم التراجع")}
+function secProfit(){const ds=DATA.dists||[];
+  return aHead("coin","تسليم الأرباح","الأرباح بتتوزع تلقائيًا بنسبة الأسهم. هنا بتسجّل مين استلم نصيبه فعلًا، والحالة بتظهر للمستثمر في بطاقته.",["بطاقة المستثمر","محرك الأرباح في الصفحة","حالة الاستلام"])+
+  `<div class="acard">`+DATA.investors.map(i=>{const m=ds.filter(d=>d.investor_id===i.id),due=m.reduce((t,d)=>t+(+d.amount||0),0),got=m.filter(d=>d.received).reduce((t,d)=>t+(+d.amount||0),0);
+    return `<div class="arow"><div><b>${esc(i.name)}</b><div class="ahint" style="margin:2px 0 0">مستحق ${fx(due)} · مستلم ${fx(got)} · متبقٍ <b style="color:var(--warm)">${fx(due-got)}</b></div></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="gbtn sm" onclick="if(confirm('تسجيل استلام كل مستحقات ${esc(i.name)}؟'))admRecvHolder(${i.id},true)">تم استلام الكل</button><button type="button" class="gbtn sm ghost" onclick="admRecvHolder(${i.id},false)">تراجع</button></div></div>`}).join("")+`</div>
+  <div class="acard"><div class="label">كل عملية على حدة (آخر 14)</div>`+(ds.length?ds.slice(-14).reverse().map(d=>{const i=DATA.investors.find(z=>z.id===d.investor_id),e=(DATA.entries||[]).find(z=>z.id===d.entry_id);return `<div class="arow"><span>${esc(i?i.name.split(" ")[0]:"")} · ${fx(d.amount)} ج.م <small style="color:var(--mut)">${e?"· "+new Date(e.created_at).toLocaleDateString("ar-EG",{day:"numeric",month:"short"}):""}</small> · ${d.received?'<b style="color:var(--mint)">✓ مستلم</b>':"لم يُستلم"}</span><button type="button" class="gbtn sm ghost" onclick="admRecvOne(${d.id},${!d.received})">${d.received?"تراجع":"تم الاستلام"}</button></div>`}).join(""):'<p class="ahint">لا توجد أرباح موزعة بعد.</p>')+`</div>`}
+/* ---- users ---- */
 function admUser(id){const r=$("ur_"+id).value,i=$("ui_"+id).value;if(r==="investor"&&!i){toast("اختر المستثمر المرتبط بالحساب","bad");return}admCall("admin_set_user",{p_user:id,p_role:r,p_investor:i?+i:null},"تم حفظ المستخدم")}
 function admInvite(){const e=$("a_mail").value.trim();if(!e){toast("اكتب البريد","bad");return}const r=$("a_role").value,i=$("a_invi").value;if(r==="investor"&&!i){toast("اختر المستثمر","bad");return}admCall("admin_invite",{p_email:e,p_role:r,p_investor:i?+i:null},"تم حفظ الدعوة")}
-async function renderAdm(){
-  const el=$("admBody");if(!DATA)return;
-  $("admTabs").innerHTML=ATABS.map(t=>`<button type="button" class="atab ${t[0]===ADM_TAB?"on":""}" onclick="ADM_TAB='${t[0]}';renderAdm()">${t[1]}</button>`).join("");
-  const s=DATA.settings,invOpts=DATA.investors.map(i=>`<option value="${i.id}">${esc(i.name)}</option>`).join("");
-  if(ADM_TAB==="sub"){el.innerHTML=`<p class="ahint">أكّد اشتراك معلم Pro بعد وصول الدفع فعلًا. بيتسجل كربح ويتوزع على المساهمين بنسبة الأسهم.</p>
-    <label class="fld">اسم أو وصف (اختياري)<input id="a_label" placeholder="معلم Pro #${(DATA.subs||[]).length+1}"></label>
-    <label class="fld">السعر (ج.م)<input id="a_price" type="number" min="1" step="1" value="${s.monthly_price}" dir="ltr"></label>
-    <button type="button" class="gbtn" onclick="admSub()">تأكيد الاشتراك</button>`}
-  else if(ADM_TAB==="pay"){el.innerHTML=`<p class="ahint">دفعة جديدة بتزيد استثمار المساهم وقيمة المنصة.</p>
-    <label class="fld">المساهم<select id="a_inv">${invOpts}</select></label>
-    <label class="fld">المبلغ (ج.م)<input id="a_amt" type="number" min="1" step="1" dir="ltr"></label>
-    <label class="fld">وصف (مثلًا: استثمار إضافي)<input id="a_lbl"></label>
-    <label class="fld">التاريخ (اختياري)<input id="a_date" type="date" dir="ltr"></label>
-    <button type="button" class="gbtn" onclick="admPay()">تسجيل الدفعة</button>`}
-  else if(ADM_TAB==="exp"){el.innerHTML=`<p class="ahint">المصروف بيوضح أين صُرفت الأموال، ومش بيغيّر قيمة المنصة. الفلوس الجديدة تتسجل من تبويب "دفعة مستثمر".</p>
-    <label class="fld">اسم المصروف<input id="a_name"></label><label class="fld">تفاصيل (اختياري)<input id="a_note"></label>
-    <label class="fld">المبلغ<input id="a_amt" type="number" min="1" step="1" dir="ltr"></label>
-    <label class="fld">العملة<select id="a_cur"><option value="EGP">جنيه</option><option value="USD">دولار</option></select></label>
-    <label class="fld">دفعها<select id="a_payer"><option value="">— غير محدد —</option>${invOpts}</select></label>
-    <label class="fld chk"><input id="a_mon" type="checkbox"> مصروف شهري متكرر</label>
-    <button type="button" class="gbtn" onclick="admExp()">تسجيل المصروف</button>`}
-  else if(ADM_TAB==="num"){el.innerHTML=`<p class="ahint">معلمو Pro بيتحسبوا تلقائيًا من الاشتراكات المؤكدة.</p>
-    <label class="fld">المعلمون التجريبيون<input id="a_tr" type="number" min="0" step="1" value="${s.trial_teachers}" dir="ltr"></label>
-    <label class="fld">عدد الطلاب<input id="a_st" type="number" min="0" step="1" value="${s.students}" dir="ltr"></label>
-    <label class="fld">الحملة الإعلانية<select id="a_camp"><option value="running" ${s.ad_campaign_status==="running"?"selected":""}>شغالة</option><option value="paused" ${s.ad_campaign_status==="paused"?"selected":""}>متوقفة</option></select></label>
-    <button type="button" class="gbtn" onclick="admNum()">حفظ</button>`}
-  else if(ADM_TAB==="profit"){const ds=DATA.dists||[];
-    el.innerHTML=`<p class="ahint">سجّل استلام الأرباح هنا. الحالة بتظهر للمستثمرين في لوحتهم.</p>`+DATA.investors.map(i=>{const m=ds.filter(d=>d.investor_id===i.id),due=m.reduce((t,d)=>t+(+d.amount||0),0),got=m.filter(d=>d.received).reduce((t,d)=>t+(+d.amount||0),0);
-      return `<div class="arow"><div><b>${esc(i.name)}</b><div class="ahint" style="margin:0">مستحق ${f(due,2)} · مستلم ${f(got,2)} · متبقٍ ${f(due-got,2)}</div></div><div style="display:flex;gap:6px"><button type="button" class="gbtn sm" onclick="admRecvHolder(${i.id},true)">تم استلام الكل</button><button type="button" class="gbtn sm ghost" onclick="admRecvHolder(${i.id},false)">تراجع</button></div></div>`}).join("")+
-      `<div class="label" style="margin-top:16px">كل عملية على حدة</div>`+ds.slice(-14).reverse().map(d=>{const i=DATA.investors.find(z=>z.id===d.investor_id);return `<div class="arow"><span>${esc(i?i.name.split(" ")[0]:"")} · ${f(d.amount,2)} ج.م · ${d.received?"✓ مستلم":"لم يُستلم"}</span><button type="button" class="gbtn sm ghost" onclick="admRecvOne(${d.id},${!d.received})">${d.received?"تراجع":"تم الاستلام"}</button></div>`}).join("")}
-  else if(ADM_TAB==="users"){el.innerHTML='<p class="ahint">جارٍ التحميل…</p>';
-    const{data:us}=await sb.from("profiles").select("*").order("created_at",{ascending:false});
-    const roles=["pending","investor","admin","rejected"];
-    el.innerHTML=`<p class="ahint">وافق على الحسابات الجديدة واربط كل مستثمر بحسابه.</p>`+(us||[]).map(u=>`<div class="urow"><div><b>${esc(u.full_name||"—")}</b><small dir="ltr">${esc(u.email)}</small></div>
-      <select id="ur_${u.id}">${roles.map(r=>`<option value="${r}" ${u.role===r?"selected":""}>${ROLE_AR[r]}</option>`).join("")}</select>
-      <select id="ui_${u.id}"><option value="">— المستثمر —</option>${DATA.investors.map(i=>`<option value="${i.id}" ${u.investor_id===i.id?"selected":""}>${esc(i.name)}</option>`).join("")}</select>
-      <button type="button" class="gbtn sm" onclick="admUser('${u.id}')">حفظ</button></div>`).join("")+
-      `<div class="label" style="margin-top:18px">دعوة بالبريد (يتفعّل تلقائيًا عند التسجيل)</div>
-       <label class="fld">البريد<input id="a_mail" type="email" dir="ltr"></label>
-       <label class="fld">الدور<select id="a_role"><option value="investor">مستثمر</option><option value="admin">مدير</option></select></label>
-       <label class="fld">المستثمر المرتبط<select id="a_invi"><option value="">—</option>${invOpts}</select></label>
-       <button type="button" class="gbtn" onclick="admInvite()">حفظ الدعوة</button>`}
-  else{el.innerHTML='<p class="ahint">جارٍ التحميل…</p>';
-    const[{data:lg},{data:us}]=await Promise.all([sb.from("audit_log").select("*").order("created_at",{ascending:false}).limit(40),sb.from("profiles").select("id,email,full_name")]);
-    const nm=Object.fromEntries((us||[]).map(u=>[u.id,u.full_name||u.email]));
-    const AA={add_payment:"تسجيل دفعة",add_expense:"تسجيل مصروف",confirm_subscription:"تأكيد اشتراك",set_metrics:"تحديث الأرقام",mark_received:"استلام ربح",mark_holder_received:"استلام أرباح مساهم",set_user:"تعديل مستخدم",invite:"دعوة"};
-    el.innerHTML=(lg||[]).length?(lg||[]).map(l=>`<div class="lrow"><b>${AA[l.action]||esc(l.action)}</b> · ${esc(nm[l.actor]||"")}<small dir="ltr">${esc(JSON.stringify(l.details||{}))}</small><small>${new Date(l.created_at).toLocaleString("ar-EG")}</small></div>`).join(""):'<p class="ahint">لا توجد عمليات مسجلة بعد.</p>'}
-}
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAdm()});
+function secUsers(){const roles=["pending","investor","admin","rejected"],us=ADM.meta.users;
+  return aHead("lock","المستخدمون والدعوات","تحكّم في مين يدخل اللوحة ويشوف إيه. الحسابات الجديدة بتبدأ قيد المراجعة لحد ما توافق عليها.",["صلاحيات الدخول","ما يظهر لكل مستخدم"])+
+  `<div class="acard"><div class="label">الأدوار</div><div class="amap"><div><b>المبرمج (مدير)</b>يشوف كل شيء وهذا المركز، وينفذ العمليات.</div><div><b>مستثمر</b>يشوف لوحة المنصة بالكامل ويتعرّف على بطاقته، بدون صلاحيات تعديل.</div><div><b>قيد المراجعة</b>مايشوفش أي بيانات مالية لحد ما توافق.</div><div><b>مرفوض</b>محجوب بالكامل.</div></div></div>
+  <div class="acard"><div class="label">الحسابات (${us.length})</div>`+us.map(u=>`<div class="urow"><div><b>${esc(u.full_name||"—")}</b>${u.role==="pending"?' <em class="nb">جديد</em>':""}<small dir="ltr">${esc(u.email)}</small></div>
+    <select id="ur_${u.id}">${roles.map(r=>`<option value="${r}" ${u.role===r?"selected":""}>${ROLE_AR[r]}</option>`).join("")}</select>
+    <select id="ui_${u.id}"><option value="">— المستثمر —</option>${DATA.investors.map(i=>`<option value="${i.id}" ${u.investor_id===i.id?"selected":""}>${esc(i.name)}</option>`).join("")}</select>
+    <button type="button" class="gbtn sm" onclick="admUser('${u.id}')">حفظ</button></div>`).join("")+`</div>
+  <div class="acard"><div class="label">دعوة بالبريد (يتفعّل تلقائيًا عند التسجيل)</div><label class="fld">البريد<input id="a_mail" type="email" dir="ltr"></label><label class="fld">الدور<select id="a_role"><option value="investor">مستثمر</option><option value="admin">مدير</option></select></label><label class="fld">المستثمر المرتبط<select id="a_invi"><option value="">—</option>${invOptions(-1)}</select></label><button type="button" class="gbtn" onclick="admInvite()">حفظ الدعوة</button></div>`}
+/* ---- audit log ---- */
+async function secLog(){const[{data:lg},{data:us}]=await Promise.all([sb.from("audit_log").select("*").order("created_at",{ascending:false}).limit(60),sb.from("profiles").select("id,email,full_name")]);
+  const nm=Object.fromEntries((us||[]).map(u=>[u.id,u.full_name||u.email]));
+  return aHead("file","سجل العمليات","كل عملية إدارية بتتسجل باسم اللي عملها ووقتها وتفاصيلها، ومش ممكن تتعدل من الواجهة.",["الشفافية والمراجعة"])+`<div class="acard">`+((lg||[]).length?(lg||[]).map(l=>`<div class="lrow"><b>${AA[l.action]||esc(l.action)}</b> · ${esc(nm[l.actor]||"")}<small dir="ltr">${esc(JSON.stringify(l.details||{}))}</small><small>${new Date(l.created_at).toLocaleString("ar-EG")}</small></div>`).join(""):'<p class="ahint">لا توجد عمليات مسجلة بعد.</p>')+`</div>`}
 function calc(){
   const s=DATA.settings,rate=LIVE_RATE||+s.usd_rate;
   const services=DATA.expenses.reduce((t,x)=>t+(x.currency==="USD"?x.amount*rate:+x.amount),0);
@@ -619,35 +718,53 @@ function render(){
   const pshare=x=>{const q=pOf(x);return `<div class="pshare"><div><span>نصيبه من الأرباح</span><b class="num">${f(x.pct,2)}%</b></div><div><span>مستحق له</span><b class="num">${fm2(q.due)} ج.م</b></div><span class="st ${q.st[1]}">${q.st[1]==="ok"?ic("check"):""}${q.st[0]}</span></div>`};
   const svcNames=svcList();
   const aiTxt=DATA.ai.map(a=>`${f(a.accounts)} حساب × ${f(a.price_per_account)} ج.م`).join(" + ");
-  const usdSum=DATA.expenses.reduce((t,e)=>t+(e.currency==="USD"?+e.amount:0),0);
-  const spendChips=[...svcNames,aiTxt,`الحملة ${f(c.ad)} ج.م`].concat(c.unalloc>0.5?[`مصروفات أخرى ${f(c.unalloc)} ج.م`]:[]);
-  const items=[["سعر المنصة (كود المشروع)",c.code,null],["المدفوع نقدًا وصُرف على الخدمات والتشغيل",c.allCash,spendChips]].concat(c.traction>0?[["قيمة المستخدمين (معلمين وطلاب)",c.traction,null]]:[]);
+  const KC={tech:"#7cc8f0",month:"#e0b87c",svc:"#4fe3b0",ai:"#c79bf2",ad:"#f08fb0",other:"#8d9082"};
+  const ledgerRows=[];
+  DATA.expenses.forEach(e=>{const usd=e.currency==="USD",v=usd?e.amount*c.rate:+e.amount,py=DATA.investors.find(z=>z.id===e.paid_by_investor_id);
+    ledgerRows.push({n:usd?"الخدمات التقنية":e.name,sub:usd?`<bdi dir="ltr">${esc(String(e.note||""))}</bdi><br>${f(e.amount)} دولار × ${f(c.rate,2)} ج.م`:esc(e.note&&e.note!==e.name?e.note:""),v,pay:py?py.name.split(" ")[0]:"",k:usd?"tech":(e.is_monthly?"month":"svc")})});
+  DATA.ai.forEach(a=>ledgerRows.push({n:"اشتراكات "+a.model_name,sub:esc(`${f(a.accounts)} حساب × ${f(a.price_per_account)} ج.م`),v:a.accounts*a.price_per_account,k:"ai"}));
+  ledgerRows.push({n:"الحملة الإعلانية",sub:on?"شغالة":"متوقفة",v:c.ad,k:"ad"});
+  ledgerRows.sort((x,y)=>y.v-x.v);
+  if(c.unalloc>0.5)ledgerRows.push({n:"مصروفات أخرى غير مفصّلة",sub:"باقي المدفوع نقدًا بعد البنود المسجلة",v:c.unalloc,k:"other"});
+  const ledger=ledgerRows.map(r=>`<div class="lgr"><span class="lgd" style="background:${KC[r.k]}"></span><div class="lgm"><div class="lgn">${esc(r.n)}${r.pay?`<em class="lgp">دفعها ${esc(r.pay)}</em>`:""}</div>${r.sub?`<div class="lgs">${r.sub}</div>`:""}<div class="bar"><i style="width:${Math.min(r.v/c.allCash*100,100)}%;background:${KC[r.k]}"></i></div></div><div class="lgv"><b class="num">${f(r.v)}</b><small>${f(r.v/c.allCash*100,1)}%</small></div></div>`).join("");
+  const codePct=c.code/c.total*100;
+  const payTimeline=(x,min)=>x.pays.length>=min?`<div class="ptl">${x.pays.map(p=>`<div class="pti"><span class="ptd"></span><div class="ptm"><div class="ptn">${esc(p.label||"دفعة")}</div>${p.paid_at?`<div class="pts">${new Date(p.paid_at).toLocaleDateString("ar-EG",{day:"numeric",month:"long",year:"numeric"})}</div>`:""}</div><b class="num">${f(p.amount)} ج.م</b></div>`).join("")}<div class="ptt"><span>إجمالي المدفوع نقدًا</span><b class="num">${f(x.paid)} ج.م</b></div></div>`:"";
   const invCards=c.inv.map((x,k)=>{
     const head=`<div class="who"><div class="av">${esc((x.name||"؟").trim().charAt(0))}</div><div><div class="n">${esc(x.name)}</div><div class="r">${esc(x.role)}${(PROFILE&&PROFILE.investor_id===x.id)?'<em class="me">حسابك</em>':""}</div></div><button type="button" class="certbtn" onclick="openCert(${x.id})">${ic("file")} شهادة ملكية</button></div>`;
     if(x.is_remainder){
       return `<article class="card room ${rooms[k%3]}" style="--c:${COL[k%5]};--i:${8+k}"><div class="bg"></div><div class="body">${head}
+      <div class="rgrid"><div class="rl">
       <span class="seal">${ic("code")} كود المنصة ${f(c.code)} ج.م${x.paid>0?` + سدّد ${f(x.paid)} ج.م نقدًا`:""}</span>
       <div class="paid-l">الأسهم المتبقية بعد المستثمر تعود إليه</div>
       <div class="eq">${N(x.shares,2,"eq"+k)}<small>سهم</small></div>
       <p class="why">حصته = قيمة الكود المصدري (${f(c.code)} ج.م) + ما سدّده نقدًا على الخدمات (${f(x.paid)} ج.م). وهي بالظبط الأسهم المتبقية بعد أسهم المستثمر.</p>
       <div class="trio"><div><span>نسبة الملكية</span><b class="num">${f(x.pct,2)}%</b></div><div><span>قيمة الحصة</span><b class="num">${f(x.shares*c.price)}</b></div><div><span>المدفوع نقدًا</span><b class="num">${f(x.paid)}</b></div></div>
       ${pshare(x)}
-      ${x.pays.length?`<div class="pays">${x.pays.map(p=>`<div><span>${esc(p.label||"دفعة")}</span><b class="num">${f(p.amount)} ج.م</b></div>`).join("")}</div>`:""}
+      ${payTimeline(x,1)}
+      </div><div class="rr">
       <div class="det"><div class="h">كيف تتحسب حصته؟</div>
+        <div class="cmpbar"><i style="width:${c.code/(c.code+x.paid)*100}%;background:var(--warm)"></i><i style="width:${x.paid/(c.code+x.paid)*100}%;background:var(--mint)"></i></div>
+        <div class="cmpl"><span><i style="background:var(--warm)"></i>الكود المصدري <b class="num">${f(c.code)}</b></span><span><i style="background:var(--mint)"></i>المدفوع نقدًا <b class="num">${f(x.paid)}</b></span></div>
         <div class="r"><span class="a">قيمة الكود المصدري</span><span class="b num">${f(c.code)}</span><span class="m"></span></div>
         <div class="r"><span class="a">زائد: المدفوع نقدًا</span><span class="b num">+ ${f(x.paid)}</span><span class="m"></span></div>
         <div class="tot"><span>إجمالي مساهمته</span><span class="num" style="color:var(--warm)">${f(c.code+x.paid)} ج.م</span></div></div>
-      </div></article>`;
+      </div></div></div></article>`;
     }
     return `<article class="card room ${rooms[k%3]}" style="--c:${COL[k%5]};--i:${8+k}"><div class="bg"></div><div class="body">${head}
+    <div class="rgrid"><div class="rl">
     <div class="paid-l">المبلغ المدفوع نقدًا</div>
     <div class="paid">${N(x.paid,0,"paid"+k)}<small>ج.م</small></div>
     <div class="trio"><div><span>عدد الأسهم</span><b class="num">${f(x.shares,2)}</b></div><div><span>نسبة الملكية</span><b class="num">${f(x.pct,2)}%</b></div><div><span>قيمة الحصة</span><b class="num">${f(x.shares*c.price)}</b></div></div>
     ${pshare(x)}
-    ${x.pays.length>1?`<div class="pays">${x.pays.map(p=>`<div><span>${esc(p.label||"دفعة")}${p.paid_at?` <small>· ${new Date(p.paid_at).toLocaleDateString("ar-EG",{day:"numeric",month:"short",year:"numeric"})}</small>`:""}</span><b class="num">${f(p.amount)} ج.م</b></div>`).join("")}</div>`:""}
+    ${payTimeline(x,2)}
+    </div><div class="rr">
     <div class="det"><div class="h">معلومات المنصة وأسعارها</div>
-      ${items.map(it=>`<div class="r"><span class="a">${esc(it[0])}</span><span class="b num">${f(it[1])}</span>${Array.isArray(it[2])?`<div class="svc">${it[2].map(n=>`<span>${esc(n)}</span>`).join("")}<span>${f(DATA.expenses.reduce((t,e)=>t+(e.currency==="USD"?+e.amount:0),0))} دولار × ${f(c.rate,2)} ج.م</span></div>`:it[2]?`<div class="svc"><span>${esc(it[2])}</span></div>`:""}</div>`).join("")}
-      <div class="tot"><span>قيمة المنصة الإجمالية</span><span class="num">${f(c.total)} ج.م</span></div></div>
+      <div class="cmpbar"><i style="width:${codePct}%;background:var(--warm)"></i><i style="width:${100-codePct}%;background:var(--mint)"></i></div>
+      <div class="cmpl"><span><i style="background:var(--warm)"></i>الكود المصدري <b class="num">${f(c.code)}</b> (${f(codePct,1)}%)</span><span><i style="background:var(--mint)"></i>المدفوع نقدًا <b class="num">${f(c.allCash)}</b> (${f(100-codePct,1)}%)</span></div>
+      <div class="h2b">أين صُرف المدفوع نقدًا؟</div>
+      ${ledger}
+      ${c.traction>0?`<div class="lgr"><span class="lgd" style="background:var(--blue)"></span><div class="lgm"><div class="lgn">قيمة المستخدمين</div></div><div class="lgv"><b class="num">${f(c.traction)}</b></div></div>`:""}
+      <div class="tot"><span>قيمة المنصة الإجمالية</span><span class="num">${f(c.total)} ج.م</span></div></div></div>
     </div></article>`;}).join("");
   const parts=[["كود المشروع",c.code,"تكلفة تطوير الكود المصدري",ic("code")],["اشتراكات الخدمات",c.services,svcList().join(" · "),ic("server")],["اشتراكات نماذج AI",c.ai,DATA.ai.map(a=>`حسابات ${a.model_name}: ${a.accounts}`).join(" · "),ic("bot")],["الحملة الإعلانية",c.ad,on?"شغالة الآن":"متوقفة",ic("mega")]].concat(c.unalloc>0.5?[["مصروفات أخرى غير مفصّلة",c.unalloc,"باقي المدفوع نقدًا بعد البنود المسجلة",ic("wallet")]]:[]).concat(c.traction>0?[["قيمة المستخدمين",c.traction,"معلمون وطلاب",ic("users")]]:[]);
   const cashPct=c.cash/c.total*100;
@@ -749,9 +866,7 @@ function render(){
       <div class="simnote">المضاعف هو عدد المرات اللي بنضرب بيها الإيراد السنوي لتقدير القيمة، وبيختلف حسب السوق والمرحلة.</div></div>
       <div id="scnRes"></div></div></section>
 
-  <div class="sec" id="components"><h3>مكونات القيمة</h3><span>الاشتراكات والنماذج</span></div>
-  <section class="card comp" style="--i:11"><h3>أين ذهبت الأموال؟</h3><div class="sub">كود المشروع + توزيع المدفوع نقدًا على الخدمات والتشغيل</div>
-    ${parts.map(p=>`<div class="row"><div class="l"><div style="display:flex;gap:11px;align-items:center"><div class="tile" style="width:38px;height:38px;border-radius:12px">${p[3]}</div><div><div class="n">${esc(p[0])}</div><div class="m">${esc(p[2])}</div></div></div><div class="num" style="font-weight:800">${f(p[1])} ج.م</div></div><div class="bar"><i style="width:${p[1]/c.total*100}%"></i></div></div>`).join("")}</section>
+  <div class="sec" id="components"><h3>التشغيل والفريق</h3><span>النماذج والحملة والمبرمج</span></div>
   <section class="card ai" style="--i:12"><h3>اشتراكات نماذج الذكاء الاصطناعي</h3><div class="sub">عدد الحسابات وسعر الاشتراك</div>
     ${DATA.ai.map(a=>`<div class="row"><div class="l"><div style="display:flex;gap:11px;align-items:center"><div class="tile" style="--c:#c79bf2">${ic("bot")}</div><div><div class="n">${esc(a.model_name)}</div><div class="m">${f(a.accounts)} حساب × ${f(a.price_per_account)} ج.م</div></div></div><div class="num" style="font-weight:800">${f(a.accounts*a.price_per_account)} ج.م</div></div></div>`).join("")}
     <div class="row"><div class="l"><span class="n">إجمالي الاشتراكات</span><b class="num">${f(c.ai)} ج.م</b></div><div class="bar"><i style="width:${c.ai/c.total*100}%;background:linear-gradient(90deg,#8d6bc0,#c79bf2)"></i></div><div class="m" style="margin-top:6px">${f(c.ai/c.total*100,1)}% من قيمة المنصة</div></div>
