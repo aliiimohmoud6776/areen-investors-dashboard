@@ -310,6 +310,90 @@ body.route-admin .shell{display:none}
 @keyframes cfall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(460px) rotate(560deg)}}
 .cfail{border-color:rgba(242,125,125,.5);margin-bottom:14px}.cfail h3{color:var(--bad);margin:0 0 6px}
 @media (prefers-reduced-motion:reduce){.confetti{display:none}.cf-arc,.cf-check{animation:none;stroke-dashoffset:0}.cfx::after{animation:none}}
+.gate{display:block}
+.au-bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.au-bg i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;animation:drift 22s ease-in-out infinite alternate}
+.au-bg .b1{width:520px;height:520px;background:#1f9d6c;top:-170px;inset-inline-end:-130px}
+.au-bg .b2{width:460px;height:460px;background:#a9772f;bottom:-150px;inset-inline-start:-110px;animation-delay:-8s}
+.au-bg .b3{width:340px;height:340px;background:#2b6f8f;top:38%;left:38%;opacity:.28;animation-delay:-14s}
+@keyframes drift{to{transform:translate(60px,40px) scale(1.15)}}
+.au-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(circle at 50% 38%,#000,transparent 72%);mask-image:radial-gradient(circle at 50% 38%,#000,transparent 72%)}
+.au-shell{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center;max-width:1100px;min-height:100%;margin:0 auto;padding:26px 8px}
+.au-hero{text-align:right}
+.au-mane{position:relative;width:min(300px,60vw);aspect-ratio:1;margin-bottom:18px}
+.au-mane svg{width:100%;height:100%;animation:spin 120s linear infinite}
+.au-mane line{animation:tw 4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.3}50%{opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.au-logo{position:absolute;inset:0;margin:auto;width:34%;aspect-ratio:1;border-radius:30%;background:linear-gradient(145deg,var(--mint),var(--mint2));display:grid;place-items:center;color:#05261b;font-weight:800;font-size:clamp(40px,9vw,66px);box-shadow:0 0 70px rgba(79,227,176,.5)}
+.au-title{margin:0;font-size:clamp(34px,6vw,58px);font-weight:300;line-height:1.1}
+.au-title b{font-weight:800;background:linear-gradient(90deg,#fff,var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+.au-tag{color:#d8d4c6;font-size:16px;max-width:470px;margin:14px 0 18px}
+.au-pts{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:10px}
+.au-pts li{display:flex;align-items:center;gap:12px;font-size:14px;color:#d8d4c6}
+.au-pi{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:rgba(79,227,176,.14);color:var(--mint)}
+.au-stats{display:grid;grid-template-columns:repeat(4,auto);gap:10px;justify-content:start}
+.au-stat{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:10px 14px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);min-width:84px}
+.au-stat b{display:block;font-size:22px;font-weight:700}.au-stat>span{font-size:11.5px;color:var(--mut)}
+.au-side{width:100%;max-width:440px;justify-self:center}
+.au-card{background:rgba(24,27,20,.74);border:1px solid var(--line);border-radius:28px;padding:24px;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06);margin-bottom:14px}
+.au-card.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.au-seg{position:relative;display:grid;grid-template-columns:1fr 1fr;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:20px}
+.au-seg[hidden]{display:none}
+.au-seg button{position:relative;z-index:1;font:inherit;font-size:14px;color:var(--mut);background:none;border:0;padding:10px;cursor:pointer;border-radius:999px;transition:.25s}
+.au-seg button.on{color:var(--mint);font-weight:800}
+.au-seg::before{content:"";position:absolute;top:4px;bottom:4px;width:calc(50% - 4px);inset-inline-start:4px;border-radius:999px;background:rgba(79,227,176,.16);border:1px solid rgba(79,227,176,.35);transition:transform .3s cubic-bezier(.3,.9,.3,1)}
+.au-seg[data-pos="1"]::before{transform:translateX(-100%)}
+.au-card h2{margin:0 0 4px;font-size:26px;font-weight:800}
+.au-sub{margin:0 0 18px;color:var(--mut);font-size:14px}
+.au-f{position:relative;margin-bottom:12px}
+.au-f input{width:100%;font:inherit;font-size:16px;color:var(--txt);background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:16px;padding:14px 46px;outline:none;transition:.2s;color-scheme:dark}
+.au-f input::placeholder{color:#7d8173}
+.au-f input:focus{border-color:rgba(79,227,176,.65);box-shadow:0 0 0 4px rgba(79,227,176,.12)}
+.au-f input:-webkit-autofill,.au-f input:-webkit-autofill:hover,.au-f input:-webkit-autofill:focus{-webkit-text-fill-color:var(--txt);box-shadow:0 0 0 1000px #15180f inset;caret-color:var(--txt);transition:background-color 99999s}
+.au-i{position:absolute;inset-inline-start:15px;top:50%;transform:translateY(-50%);color:var(--mut);display:grid;pointer-events:none}
+.au-eye{position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--mut);cursor:pointer;padding:8px;display:grid}.au-eye:hover{color:var(--mint)}
+.au-btn{position:relative;width:100%;display:flex;justify-content:center;align-items:center;gap:10px;font:inherit;font-weight:800;font-size:16px;color:#05261b;background:linear-gradient(135deg,#6af0bc,var(--mint2));border:0;border-radius:16px;padding:14px;cursor:pointer;box-shadow:0 12px 30px rgba(39,166,122,.35);transition:.2s;text-decoration:none;overflow:hidden}
+.au-btn[hidden]{display:none}
+.au-btn:hover{transform:translateY(-1px);box-shadow:0 16px 38px rgba(39,166,122,.5)}.au-btn:active{transform:none}
+.au-btn[disabled]{opacity:.75;cursor:wait}
+.au-spin{display:none;width:18px;height:18px;border-radius:50%;border:3px solid rgba(5,38,27,.3);border-top-color:#05261b;animation:spin .7s linear infinite}
+.au-btn.busy .au-spin{display:inline-block}
+.au-ghost{width:100%;font:inherit;font-size:14px;color:var(--txt);background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:16px;padding:12px;cursor:pointer;margin-top:10px}
+.au-ghost:disabled{color:var(--mut);cursor:default}
+.au-msg{display:none;margin-top:12px;padding:10px 14px;border-radius:14px;font-size:13.5px;line-height:1.6}
+.au-msg.show{display:block}.au-msg.bad{background:rgba(242,125,125,.12);border:1px solid rgba(242,125,125,.4);color:#ffb4b4}.au-msg.ok{background:rgba(79,227,176,.12);border:1px solid rgba(79,227,176,.4);color:var(--mint)}
+.au-alt{margin-top:16px;text-align:center;font-size:13.5px;color:var(--mut)}
+.au-row{display:flex;justify-content:flex-start;margin:-2px 0 14px}
+.au-caps{font-size:12px;color:var(--warm);margin:-4px 0 10px}.au-caps[hidden]{display:none}
+.au-wb{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:rgba(79,227,176,.08);border:1px solid rgba(79,227,176,.25);margin-bottom:16px}
+.au-wb[hidden]{display:none}
+.au-av{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:linear-gradient(145deg,var(--mint),var(--mint2));color:#05261b;text-transform:uppercase}
+.au-wb b{display:block;font-size:14px}.au-wb small{color:var(--mut);font-size:11.5px;display:block;overflow:hidden;text-overflow:ellipsis}
+.au-steps{display:flex;gap:6px;margin-bottom:16px}.au-steps i{flex:1;height:4px;border-radius:99px;background:rgba(255,255,255,.12);transition:.3s}.au-steps i.on{background:var(--mint)}
+.au-typo{margin:-4px 0 10px;font-size:12.5px;color:var(--warm)}.au-typo[hidden]{display:none}
+.au-meter{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:-2px 0 6px}.au-meter i{height:5px;border-radius:99px;background:rgba(255,255,255,.12);transition:.3s}
+.au-meter[data-lv="1"] i:nth-child(-n+1){background:var(--bad)}
+.au-meter[data-lv="2"] i:nth-child(-n+2){background:var(--warm)}
+.au-meter[data-lv="3"] i:nth-child(-n+3){background:var(--blue)}
+.au-meter[data-lv="4"] i{background:var(--mint)}
+.au-pwl{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-bottom:8px}
+.au-rules{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.au-rules span{font-size:11.5px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--mut);transition:.2s}.au-rules span.ok{background:rgba(79,227,176,.16);color:var(--mint)}
+.au-row2{display:grid;grid-template-columns:auto 1fr;gap:10px}
+.au-back{font:inherit;color:var(--txt);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:16px;padding:0 18px;cursor:pointer}
+.au-env{width:84px;height:84px;margin:4px auto 10px;color:var(--mint);animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.au-foot{text-align:center;color:var(--mut);font-size:12px;margin:10px 0 0}
+.au-view[hidden]{display:none}
+@media (max-width:899px){
+ .au-shell{grid-template-columns:1fr;gap:10px;padding:10px 0 30px}
+ .au-hero{text-align:center;display:flex;flex-direction:column;align-items:center}
+ .au-mane{width:150px;margin-bottom:6px}.au-pts{display:none}.au-tag{font-size:14px;margin:8px 0 12px}.au-title{font-size:36px}
+ .au-stats{grid-template-columns:repeat(4,1fr);width:100%;gap:6px}.au-stat{min-width:0;padding:8px 4px;text-align:center}.au-stat b{font-size:17px}.au-stat>span{font-size:10.5px}
+ .au-side{max-width:520px}}
+@media (prefers-reduced-motion:reduce){.au-mane svg,.au-bg i,.au-mane line,.au-env,.au-card.shake{animation:none}}
 .cap{grid-column:span 12;padding:18px 20px}
 .capbar{display:flex;height:14px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.08);margin:12px 0 10px}
 .capbar i{display:block;height:100%;transition:width 1s ease}
@@ -339,32 +423,94 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:22px}
 </head>
 <body>
 <div class="gate" id="gate">
-  <div class="gwrap">
-    <div class="glogo">ع</div><h1>منصة عرين</h1><div class="gsub">لوحة المستثمرين</div>
-    <div class="gstats" id="gstats"></div>
-    <div class="gcard" id="gConfirm" hidden></div>
-    <div class="gcard" id="gAuth">
-      <div class="gtabs"><button type="button" id="tLogin" class="on" onclick="gTab('login')">تسجيل الدخول</button><button type="button" id="tSign" onclick="gTab('signup')">حساب جديد</button></div>
-      <form id="fLogin" onsubmit="return doLogin(event)">
-        <label class="fld">البريد الإلكتروني<input id="lEmail" type="email" autocomplete="username" required dir="ltr"></label>
-        <label class="fld">كلمة السر<input id="lPass" type="password" autocomplete="current-password" required dir="ltr"></label>
-        <button class="gbtn" id="bLogin" type="submit">دخول</button>
-      </form>
-      <form id="fSign" hidden onsubmit="return doSignup(event)">
-        <label class="fld">الاسم الكامل<input id="sName" type="text" autocomplete="name" required></label>
-        <label class="fld">البريد الإلكتروني<input id="sEmail" type="email" autocomplete="username" required dir="ltr"></label>
-        <label class="fld">كلمة السر (8 أحرف على الأقل)<input id="sPass" type="password" autocomplete="new-password" minlength="8" required dir="ltr"></label>
-        <label class="fld">تأكيد كلمة السر<input id="sPass2" type="password" autocomplete="new-password" minlength="8" required dir="ltr"></label>
-        <button class="gbtn" id="bSign" type="submit">إنشاء حساب</button>
-        <div class="gnote">الحسابات الجديدة بتتراجع من المبرمج قبل ما تفتح لها لوحة المستثمرين. المبرمج والمستثمرين المدعوين بيتعرفوا تلقائيًا.</div>
-      </form>
-      <div class="gmsg" id="gmsg"></div>
-    </div>
-    <div class="gcard" id="gPend" hidden>
-      <h3 style="margin:0 0 8px" id="gpTitle">حسابك قيد المراجعة</h3>
-      <p class="ahint" id="gpText"></p>
-      <button type="button" class="gbtn ghost" onclick="logout()">تسجيل الخروج</button>
-    </div>
+  <div class="au-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><div class="au-grid"></div></div>
+  <div class="au-shell">
+    <section class="au-hero">
+      <div class="au-mane"><svg id="auMane" viewBox="0 0 200 200" aria-hidden="true"></svg><div class="au-logo">ع</div></div>
+      <h1 class="au-title">منصة <b>عرين</b></h1>
+      <p class="au-tag">مكانك لمتابعة استثمارك بشفافية: أرقام حقيقية، أرباح بتتوزع بنسبة الأسهم، وكل عملية مسجّلة.</p>
+      <ul class="au-pts">
+        <li><span class="au-pi" data-ic="chart"></span>قيمة المنصة وسعر السهم ونصيبك لحظة بلحظة</li>
+        <li><span class="au-pi" data-ic="coin"></span>أرباح الاشتراكات بتتوزع تلقائيًا بنسبة الأسهم</li>
+        <li><span class="au-pi" data-ic="shield"></span>كل عملية بتتسجل باسم اللي عملها ووقتها</li>
+      </ul>
+      <div class="au-stats" id="gstats"></div>
+    </section>
+    <section class="au-side">
+      <div class="au-card" id="gConfirm" hidden></div>
+      <div class="au-card" id="gAuth">
+        <div class="au-seg" id="auSeg" data-pos="0"><button type="button" id="tLogin" class="on" onclick="gView('login')">تسجيل الدخول</button><button type="button" id="tSign" onclick="gView('signup')">حساب جديد</button></div>
+
+        <div class="au-view" id="vLogin">
+          <div class="au-wb" id="auWelcome" hidden></div>
+          <h2>أهلًا بيك</h2><p class="au-sub" id="loginSub">سجّل دخولك للوحة الاستثمار</p>
+          <form onsubmit="return doLogin(event)" novalidate>
+            <div class="au-f"><span class="au-i" data-ic="mail"></span><input id="lEmail" type="email" inputmode="email" autocomplete="username" placeholder="البريد الإلكتروني" aria-label="البريد الإلكتروني" dir="ltr" oninput="checkTypo('lEmail','lTypo')"></div>
+            <div class="au-typo" id="lTypo" hidden></div>
+            <div class="au-f"><span class="au-i" data-ic="lock"></span><input id="lPass" type="password" autocomplete="current-password" placeholder="كلمة السر" aria-label="كلمة السر" dir="ltr"><button type="button" class="au-eye" data-ic="eye" aria-label="إظهار كلمة السر" onclick="togglePw('lPass',this)"></button></div>
+            <div class="au-caps" hidden>⚠ زر Caps Lock شغّال</div>
+            <div class="au-row"><button type="button" class="lnk" onclick="gView('forgot')">نسيت كلمة السر؟</button></div>
+            <button class="au-btn" id="bLogin" type="submit"><span>دخول</span><i class="au-spin"></i></button>
+          </form>
+          <div class="au-alt">ماعندكش حساب؟ <button type="button" class="lnk" onclick="gView('signup')">أنشئ حساب جديد</button></div>
+        </div>
+
+        <div class="au-view" id="vSign" hidden>
+          <div class="au-steps"><i class="on" id="st1"></i><i id="st2"></i></div>
+          <h2>حساب جديد</h2><p class="au-sub" id="signSub">الخطوة 1 من 2 · عرّفنا بيك</p>
+          <form id="fSign1" onsubmit="return signNext(event)" novalidate>
+            <div class="au-f"><span class="au-i" data-ic="user"></span><input id="sName" type="text" autocomplete="name" placeholder="الاسم الكامل" aria-label="الاسم الكامل"></div>
+            <div class="au-f"><span class="au-i" data-ic="mail"></span><input id="sEmail" type="email" inputmode="email" autocomplete="username" placeholder="البريد الإلكتروني" aria-label="البريد الإلكتروني" dir="ltr" oninput="checkTypo('sEmail','sTypo')"></div>
+            <div class="au-typo" id="sTypo" hidden></div>
+            <button class="au-btn" type="submit"><span>التالي</span></button>
+          </form>
+          <form id="fSign2" hidden onsubmit="return doSignup(event)" novalidate>
+            <div class="au-f"><span class="au-i" data-ic="lock"></span><input id="sPass" type="password" autocomplete="new-password" placeholder="كلمة سر قوية" aria-label="كلمة السر" dir="ltr" oninput="pwMeter('sPass','sMeter','sPwl','sRules')"><button type="button" class="au-eye" data-ic="eye" aria-label="إظهار كلمة السر" onclick="togglePw('sPass',this)"></button></div>
+            <div class="au-meter" id="sMeter" data-lv="0"><i></i><i></i><i></i><i></i></div><div class="au-pwl" id="sPwl"><span>قوة كلمة السر</span><b>—</b></div>
+            <div class="au-rules" id="sRules"><span data-r="len">8 أحرف أو أكتر</span><span data-r="num">رقم</span><span data-r="case">حرف كبير وصغير</span></div>
+            <div class="au-f"><span class="au-i" data-ic="key"></span><input id="sPass2" type="password" autocomplete="new-password" placeholder="تأكيد كلمة السر" aria-label="تأكيد كلمة السر" dir="ltr"></div>
+            <div class="au-caps" hidden>⚠ زر Caps Lock شغّال</div>
+            <div class="au-row2"><button type="button" class="au-back" onclick="signStep(1)">رجوع</button><button class="au-btn" id="bSign" type="submit"><span>إنشاء الحساب</span><i class="au-spin"></i></button></div>
+          </form>
+          <div class="au-alt">عندك حساب؟ <button type="button" class="lnk" onclick="gView('login')">سجّل دخولك</button></div>
+        </div>
+
+        <div class="au-view" id="vSent" hidden>
+          <div class="au-env"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+          <h2 style="text-align:center" id="sentTitle">افتح بريدك</h2><p class="au-sub" id="sentText" style="text-align:center"></p>
+          <a class="au-btn" id="sentOpen" target="_blank" rel="noopener" hidden><span>افتح بريدك</span></a>
+          <button type="button" class="au-ghost" id="sentResend" onclick="resendNow()"></button>
+          <div class="au-alt"><button type="button" class="lnk" onclick="gView('login')">رجوع لتسجيل الدخول</button></div>
+        </div>
+
+        <div class="au-view" id="vForgot" hidden>
+          <h2>نسيت كلمة السر؟</h2><p class="au-sub">اكتب بريدك وهنبعتلك رابط تختار بيه كلمة سر جديدة</p>
+          <form onsubmit="return doForgot(event)" novalidate>
+            <div class="au-f"><span class="au-i" data-ic="mail"></span><input id="fEmail" type="email" inputmode="email" autocomplete="username" placeholder="البريد الإلكتروني" aria-label="البريد الإلكتروني" dir="ltr"></div>
+            <button class="au-btn" id="bForgot" type="submit"><span>ابعت الرابط</span><i class="au-spin"></i></button>
+          </form>
+          <div class="au-alt"><button type="button" class="lnk" onclick="gView('login')">رجوع لتسجيل الدخول</button></div>
+        </div>
+
+        <div class="au-view" id="vRecover" hidden>
+          <h2>كلمة سر جديدة</h2><p class="au-sub">اختار كلمة سر قوية لحسابك</p>
+          <form onsubmit="return doRecover(event)" novalidate>
+            <div class="au-f"><span class="au-i" data-ic="lock"></span><input id="rPass" type="password" autocomplete="new-password" placeholder="كلمة السر الجديدة" aria-label="كلمة السر الجديدة" dir="ltr" oninput="pwMeter('rPass','rMeter','rPwl','rRules')"><button type="button" class="au-eye" data-ic="eye" aria-label="إظهار كلمة السر" onclick="togglePw('rPass',this)"></button></div>
+            <div class="au-meter" id="rMeter" data-lv="0"><i></i><i></i><i></i><i></i></div><div class="au-pwl" id="rPwl"><span>قوة كلمة السر</span><b>—</b></div>
+            <div class="au-rules" id="rRules"><span data-r="len">8 أحرف أو أكتر</span><span data-r="num">رقم</span><span data-r="case">حرف كبير وصغير</span></div>
+            <div class="au-f"><span class="au-i" data-ic="key"></span><input id="rPass2" type="password" autocomplete="new-password" placeholder="تأكيد كلمة السر" aria-label="تأكيد كلمة السر" dir="ltr"></div>
+            <button class="au-btn" id="bRecover" type="submit"><span>حفظ كلمة السر</span><i class="au-spin"></i></button>
+          </form>
+        </div>
+
+        <div class="au-msg" id="gmsg" role="alert"></div>
+      </div>
+      <div class="au-card" id="gPend" hidden>
+        <h2 id="gpTitle" style="margin-bottom:8px">حسابك قيد المراجعة</h2><p class="au-sub" id="gpText"></p>
+        <button type="button" class="au-ghost" onclick="logout()">تسجيل الخروج</button>
+      </div>
+      <p class="au-foot">© منصة عرين · لوحة المستثمرين</p>
+    </section>
   </div>
 </div>
 <div class="shell">
@@ -427,6 +573,12 @@ const P={
  chart:'<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',
  server:'<rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01"/>',
  code:'<path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+ eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ eyeoff:'<path d="M17.9 17.9A10.1 10.1 0 0 1 12 19C6 19 2 12 2 12a18 18 0 0 1 5.1-5.9M9.9 4.2A9.1 9.1 0 0 1 12 4c6 0 10 8 10 8a18 18 0 0 1-2.2 3.2M1 1l22 22"/>',
+ shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+ key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>',
  lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
  gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
  file:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
@@ -465,66 +617,147 @@ async function load(){
   render();
 }
 /* ---------- auth UI ---------- */
-function gTab(t){const l=t==="login";$("fLogin").hidden=!l;$("fSign").hidden=l;$("tLogin").classList.toggle("on",l);$("tSign").classList.toggle("on",!l);gMsg("")}
-function gMsg(t,k){const m=$("gmsg");m.textContent=t||"";m.className="gmsg "+(k||"")}
+const AU={email:"",kind:"signup",cd:null};
+let RECOVERY_MODE=false;
+const $q=sel=>document.querySelector(sel);
+function gView(v){
+  const map={login:"vLogin",signup:"vSign",sent:"vSent",forgot:"vForgot",recover:"vRecover"};
+  Object.values(map).forEach(id=>$(id).hidden=true);$(map[v]).hidden=false;
+  const seg=v==="login"||v==="signup";$("auSeg").hidden=!seg;$("auSeg").dataset.pos=v==="signup"?"1":"0";
+  $("tLogin").classList.toggle("on",v!=="signup");$("tSign").classList.toggle("on",v==="signup");
+  gMsg("");if(v==="signup")signStep(1);if(v==="login")welcomeBack();
+}
+function gTab(t){gView(t==="signup"?"signup":"login")}
+function gMsg(t,k){const m=$("gmsg");m.textContent=t||"";m.className="au-msg "+(k||"")+(t?" show":"");if(k==="bad"&&t)shake()}
+function shake(){const c=$("gAuth");c.classList.remove("shake");void c.offsetWidth;c.classList.add("shake")}
+function busy(id,on){const b=$(id);if(!b)return;b.disabled=on;b.classList.toggle("busy",on)}
 function errAr(e){const m=String((e&&e.message)||e||"");
   if(/Invalid login/i.test(m))return"البريد أو كلمة السر غير صحيحة";
   if(/Email not confirmed/i.test(m))return"لازم تأكد بريدك الأول: افتح رسالة التأكيد اللي وصلتك";
   if(/already registered|already been registered/i.test(m))return"الحساب موجود بالفعل، سجّل الدخول";
+  if(/same password|different from the old/i.test(m))return"اختار كلمة سر مختلفة عن القديمة";
   if(/at least|weak|short/i.test(m))return"كلمة السر ضعيفة، استخدم 8 أحرف على الأقل";
-  if(/rate limit|too many/i.test(m))return"محاولات كتير، جرّب بعد شوية";
+  if(/rate limit|too many|seconds/i.test(m))return"محاولات كتير، جرّب بعد شوية";
   if(/not allowed|42501/i.test(m))return"ليس لديك صلاحية لهذه العملية";
   if(/invalid/i.test(m))return"بيانات غير صحيحة، راجع المدخلات";
   return"حدث خطأ: "+m;}
 function toast(t,k){const e=$("toast");e.textContent=t;e.className="show "+(k||"");clearTimeout(window._tt);window._tt=setTimeout(()=>e.className="",3200)}
+/* fields */
+function togglePw(id,btn){const i=$(id),show=i.type==="password";i.type=show?"text":"password";btn.innerHTML=ic(show?"eyeoff":"eye");btn.setAttribute("aria-label",show?"إخفاء كلمة السر":"إظهار كلمة السر")}
+document.addEventListener("keyup",e=>{if(e.target&&e.target.type==="password"&&e.getModifierState){const on=e.getModifierState("CapsLock");document.querySelectorAll(".au-caps").forEach(x=>x.hidden=!on)}});
+const TYPOS={"gmial.com":"gmail.com","gmai.com":"gmail.com","gamil.com":"gmail.com","gmail.con":"gmail.com","gmail.co":"gmail.com","gnail.com":"gmail.com","gmaill.com":"gmail.com","hotmial.com":"hotmail.com","hotmal.com":"hotmail.com","hotmail.con":"hotmail.com","yaho.com":"yahoo.com","yahooo.com":"yahoo.com","outlok.com":"outlook.com","outllook.com":"outlook.com"};
+function typoFix(e){const m=String(e).trim().toLowerCase().match(/^(.+)@(.+)$/);if(!m)return null;const d=TYPOS[m[2]];return d?m[1]+"@"+d:null}
+function checkTypo(id,box){const fix=typoFix($(id).value),b=$(box);if(fix){b.hidden=false;b.innerHTML=`هل تقصد <b dir="ltr">${esc(fix)}</b>؟ <button type="button" class="lnk" onclick="$('${id}').value='${esc(fix)}';$('${box}').hidden=true">تصحيح</button>`}else b.hidden=true}
+const validEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(e).trim());
+function pwLevel(p){if(!p)return{lv:0,len:false,num:false,cs:false};const len=p.length>=8,num=/\d/.test(p),cs=/[a-z]/.test(p)&&/[A-Z]/.test(p),sym=/[^A-Za-z0-9]/.test(p);let sc=(len?1:0)+(p.length>=12?1:0)+(cs?1:0)+(num?1:0)+(sym?1:0);if(!len)sc=Math.min(sc,1);const lv=sc<=1?1:sc===2?2:sc===3?3:4;return{lv,len,num,cs}}
+function pwMeter(id,meter,lab,rules){const r=pwLevel($(id).value),L=["—","ضعيفة","متوسطة","جيدة","قوية جدًا"];$(meter).dataset.lv=r.lv;$(lab).querySelector("b").textContent=L[r.lv];
+  const map={len:r.len,num:r.num,case:r.cs};$(rules).querySelectorAll("span").forEach(x=>x.classList.toggle("ok",!!map[x.dataset.r]))}
+/* welcome back */
+function welcomeBack(){let last="";try{last=localStorage.getItem("areen_last")||""}catch(e){}const w=$("auWelcome");
+  if(last&&validEmail(last)){if(!$("lEmail").value)$("lEmail").value=last;const hr=new Date().getHours();w.hidden=false;
+    w.innerHTML=`<span class="au-av">${esc(last.charAt(0))}</span><div style="flex:1;min-width:0"><b>${hr<12?"صباح الخير":"مساء الخير"}، أهلًا بعودتك</b><small dir="ltr">${esc(last)}</small></div><button type="button" class="lnk" onclick="forgetMe()">مش أنت؟</button>`}else w.hidden=true}
+function forgetMe(){try{localStorage.removeItem("areen_last")}catch(e){}$("lEmail").value="";$("auWelcome").hidden=true}
+/* public stats */
 async function loadPublic(){
   try{const{data}=await sb.rpc("public_overview");if(!data)return;
-    const T=(+data.trial_teachers||0)+(+data.pro_teachers||0);
-    $("gstats").innerHTML=`<span class="chip">${ic("grad")} ${f(T)} معلم</span><span class="chip">${ic("users")} ${f(data.students)} طالب</span><span class="chip">${ic("star")} ${f(data.pro_teachers)} Pro</span><span class="chip ${data.campaign==="running"?"ok":"bad"}"><span class="dot ${data.campaign==="running"?"":"off"}"></span>${data.campaign==="running"?"الحملة شغالة":"الحملة متوقفة"}</span>`;
+    const T=(+data.trial_teachers||0)+(+data.pro_teachers||0),run=data.campaign==="running";
+    $("gstats").innerHTML=`<div class="au-stat"><b class="num" data-count="${T}" data-key="g_t">${f(T)}</b><span>معلم</span></div><div class="au-stat"><b class="num" data-count="${+data.students||0}" data-key="g_s">${f(data.students)}</b><span>طالب</span></div><div class="au-stat"><b class="num" data-count="${+data.pro_teachers||0}" data-key="g_p">${f(data.pro_teachers)}</b><span>معلم Pro</span></div><div class="au-stat"><b style="font-size:14px;color:${run?"var(--mint)":"var(--bad)"}"><span class="dot ${run?"":"off"}" style="display:inline-block;margin-inline-end:6px"></span>${run?"شغالة":"متوقفة"}</b><span>الحملة</span></div>`;
+    counters();
   }catch(e){}
 }
-async function doLogin(ev){ev.preventDefault();const b=$("bLogin");b.disabled=true;gMsg("");
-  const{error}=await sb.auth.signInWithPassword({email:$("lEmail").value.trim(),password:$("lPass").value});
-  b.disabled=false;
-  if(error){gMsg(errAr(error),"bad");if(/not confirmed/i.test(error.message||"")){$("gmsg").innerHTML=`${errAr(error)} <button type="button" class="lnk" onclick="resendConfirm('lEmail')">ابعت رابط جديد</button>`}}return false}
-async function resendConfirm(id){const e=($(id||"lEmail").value||"").trim();if(!e){toast("اكتب بريدك الأول","bad");return}
-  const{error}=await sb.auth.resend({type:"signup",email:e,options:{emailRedirectTo:location.origin}});
-  if(error){toast(errAr(error),"bad");return}toast("بعتنالك رابط تأكيد جديد على بريدك","ok")}
-async function doSignup(ev){ev.preventDefault();gMsg("");
-  if($("sPass").value!==$("sPass2").value){gMsg("كلمتا السر غير متطابقتين","bad");return false}
-  const b=$("bSign");b.disabled=true;
-  const{data,error}=await sb.auth.signUp({email:$("sEmail").value.trim(),password:$("sPass").value,options:{emailRedirectTo:location.origin,data:{full_name:$("sName").value.trim()}}});
-  b.disabled=false;
-  if(error){gMsg(errAr(error),"bad");return false}
-  if(!data.session){gMsg("تم إنشاء الحساب. افتح رسالة التأكيد في بريدك ثم سجّل الدخول.","ok");gTab("login")}
+/* login */
+async function doLogin(ev){ev.preventDefault();gMsg("");
+  const email=$("lEmail").value.trim(),pw=$("lPass").value;
+  if(!validEmail(email)){gMsg("اكتب بريدك الإلكتروني صح","bad");return false}
+  if(!pw){gMsg("اكتب كلمة السر","bad");return false}
+  busy("bLogin",true);
+  const{error}=await sb.auth.signInWithPassword({email,password:pw});
+  busy("bLogin",false);
+  if(error){gMsg(errAr(error),"bad");if(/not confirmed/i.test(error.message||"")){AU.email=email;AU.kind="signup";$("gmsg").innerHTML=`${errAr(error)} <button type="button" class="lnk" onclick="resendNow()">ابعت رابط جديد</button>`}return false}
+  try{localStorage.setItem("areen_last",email)}catch(e){}
   return false}
+/* signup wizard */
+function signStep(n){$("fSign1").hidden=n!==1;$("fSign2").hidden=n!==2;$("st1").classList.toggle("on",true);$("st2").classList.toggle("on",n===2);
+  $("signSub").textContent=n===1?"الخطوة 1 من 2 · عرّفنا بيك":"الخطوة 2 من 2 · اختار كلمة سر قوية";gMsg("")}
+function signNext(ev){ev.preventDefault();gMsg("");const n=$("sName").value.trim(),e=$("sEmail").value.trim();
+  if(n.length<2){gMsg("اكتب اسمك الكامل","bad");return false}
+  if(!validEmail(e)){gMsg("اكتب بريدك الإلكتروني صح","bad");return false}
+  if(typoFix(e)){gMsg("راجع البريد: شكله فيه غلطة إملائية","bad");checkTypo("sEmail","sTypo");return false}
+  signStep(2);pwMeter("sPass","sMeter","sPwl","sRules");return false}
+async function doSignup(ev){ev.preventDefault();gMsg("");
+  const pw=$("sPass").value,r=pwLevel(pw);
+  if(!r.len){gMsg("كلمة السر لازم تكون 8 أحرف على الأقل","bad");return false}
+  if(r.lv<2){gMsg("كلمة السر ضعيفة، زوّد أرقام أو حروف كبيرة وصغيرة","bad");return false}
+  if(pw!==$("sPass2").value){gMsg("كلمتا السر غير متطابقتين","bad");return false}
+  const email=$("sEmail").value.trim();busy("bSign",true);
+  const{data,error}=await sb.auth.signUp({email,password:pw,options:{emailRedirectTo:location.origin,data:{full_name:$("sName").value.trim()}}});
+  busy("bSign",false);
+  if(error){gMsg(errAr(error),"bad");return false}
+  if(!data.session){AU.email=email;AU.kind="signup";showSent()}
+  return false}
+/* "check your inbox" screen */
+function providerLink(email){const d=String(email).split("@")[1]||"";
+  if(/gmail|googlemail/i.test(d))return["https://mail.google.com/","افتح Gmail"];
+  if(/outlook|hotmail|live|msn/i.test(d))return["https://outlook.live.com/mail/","افتح Outlook"];
+  if(/yahoo/i.test(d))return["https://mail.yahoo.com/","افتح Yahoo Mail"];return null}
+function showSent(){const su=AU.kind==="signup";gView("sent");
+  $("sentTitle").textContent=su?"تم إنشاء حسابك، افتح بريدك":"تفقّد بريدك";
+  $("sentText").innerHTML=(su?"بعتنالك رابط تأكيد على ":"بعتنالك رابط تغيير كلمة السر على ")+`<b dir="ltr">${esc(AU.email)}</b>.<br>افتح الرابط وهيرجّعك هنا.`;
+  const pl=providerLink(AU.email),o=$("sentOpen");if(pl){o.hidden=false;o.href=pl[0];o.querySelector("span").textContent=pl[1]}else o.hidden=true;
+  startCd(60)}
+function startCd(n){clearInterval(AU.cd);const b=$("sentResend");b.disabled=true;const tick=()=>{if(n<=0){clearInterval(AU.cd);b.disabled=false;b.textContent="ماوصلش؟ ابعت الرابط تاني";return}b.textContent=`إعادة الإرسال بعد ${n} ث`;n--};tick();AU.cd=setInterval(tick,1000)}
+async function resendNow(){const e=AU.email;if(!e){toast("اكتب بريدك الأول","bad");return}
+  const{error}=AU.kind==="signup"?await sb.auth.resend({type:"signup",email:e,options:{emailRedirectTo:location.origin}}):await sb.auth.resetPasswordForEmail(e,{redirectTo:location.origin});
+  if(error){toast(errAr(error),"bad");return}toast("بعتنالك الرابط تاني","ok");if(!$("vSent").hidden)startCd(60)}
+/* forgot / recover */
+async function doForgot(ev){ev.preventDefault();gMsg("");const e=$("fEmail").value.trim();
+  if(!validEmail(e)){gMsg("اكتب بريدك الإلكتروني صح","bad");return false}
+  busy("bForgot",true);const{error}=await sb.auth.resetPasswordForEmail(e,{redirectTo:location.origin});busy("bForgot",false);
+  if(error){gMsg(errAr(error),"bad");return false}AU.email=e;AU.kind="forgot";showSent();return false}
+async function doRecover(ev){ev.preventDefault();gMsg("");const pw=$("rPass").value,r=pwLevel(pw);
+  if(!r.len){gMsg("كلمة السر لازم تكون 8 أحرف على الأقل","bad");return false}
+  if(r.lv<2){gMsg("كلمة السر ضعيفة، زوّد أرقام أو حروف كبيرة وصغيرة","bad");return false}
+  if(pw!==$("rPass2").value){gMsg("كلمتا السر غير متطابقتين","bad");return false}
+  busy("bRecover",true);const{error}=await sb.auth.updateUser({password:pw});busy("bRecover",false);
+  if(error){gMsg(errAr(error),"bad");return false}
+  window.AUTH_RETURN={flash:"تم تغيير كلمة السر. سجّل دخولك بها."};RECOVERY_MODE=false;await sb.auth.signOut();return false}
+/* hero art: a "mane" of ticks around the logo */
+function buildMane(){const g=$("auMane");if(!g)return;let h="";const n=96,cols=["#4fe3b0","#4fe3b0","#e0b87c"];
+  for(let i=0;i<n;i++){const a=i/n*Math.PI*2,lg=i%4===0,r1=lg?62:70,r2=lg?96:90;h+=`<line x1="${(100+r1*Math.cos(a)).toFixed(1)}" y1="${(100+r1*Math.sin(a)).toFixed(1)}" x2="${(100+r2*Math.cos(a)).toFixed(1)}" y2="${(100+r2*Math.sin(a)).toFixed(1)}" stroke="${cols[i%3]}" stroke-width="${lg?2.6:1.6}" stroke-linecap="round" style="animation-delay:${((i%16)*.25).toFixed(2)}s"/>`}g.innerHTML=h}
+function initAuthUI(){document.querySelectorAll("[data-ic]").forEach(e=>e.innerHTML=ic(e.dataset.ic));buildMane();welcomeBack()}
 async function logout(){await sb.auth.signOut()}
-/* ---------- email confirmation landing ---------- */
+/* ---------- email links landing (confirm / recovery) ---------- */
 function handleAuthReturn(){
   const hp=new URLSearchParams(location.hash.replace(/^#/,"")),q=new URLSearchParams(location.search);
-  const err=hp.get("error_description")||q.get("error_description");
-  const t=hp.get("type"),ok=t==="signup"||t==="email"||t==="invite"||q.get("confirmed")==="1"||(hp.has("access_token")&&t!=="recovery");
-  if(!err&&!ok)return;
+  const err=hp.get("error_description")||q.get("error_description"),t=hp.get("type");
+  const ok=t==="signup"||t==="email"||t==="invite"||q.get("confirmed")==="1"||(hp.has("access_token")&&t!=="recovery");
+  if(!err&&!ok&&t!=="recovery")return;
   let email="";try{const tk=hp.get("access_token");if(tk)email=JSON.parse(decodeURIComponent(escape(atob(tk.split(".")[1].replace(/-/g,"+").replace(/_/g,"/")))))?.email||""}catch(e){}
+  const at=hp.get("access_token"),rt=hp.get("refresh_token");
   history.replaceState(null,"",location.pathname);
-  window.AUTH_RETURN=err?{error:String(err).replace(/\+/g," ")}:{email};
+  window.AUTH_RETURN=err?{error:String(err).replace(/\+/g," ")}:(t==="recovery"&&at&&rt?{recovery:{at,rt}}:{email});
 }
-function showReturn(){
-  const r=window.AUTH_RETURN;if(!r)return;window.AUTH_RETURN=null;const el=$("gConfirm");el.hidden=false;
-  if(r.error){el.className="gcard cfail";
-    el.innerHTML=`<h3>الرابط مش شغال</h3><p class="ahint">الرابط انتهت صلاحيته أو اتستخدم قبل كده. لو بريدك اتأكد فعلًا سجّل دخولك، ولو لأ اطلب رابط جديد.</p><label class="fld">بريدك<input id="rsEmail" type="email" dir="ltr"></label><button type="button" class="gbtn sm" onclick="resendConfirm('rsEmail')">ابعت رابط تأكيد جديد</button>`;return}
-  el.className="gcard cok";
+function failCard(msg){const el=$("gConfirm");el.hidden=false;el.className="au-card cfail";
+  el.innerHTML=`<h3>${msg}</h3><p class="au-sub">الرابط انتهت صلاحيته أو اتستخدم قبل كده. لو بريدك اتأكد فعلًا سجّل دخولك، ولو لأ اطلب رابط جديد.</p><div class="au-f"><span class="au-i">${ic("mail")}</span><input id="rsEmail" type="email" dir="ltr" placeholder="بريدك الإلكتروني"></div><button type="button" class="au-btn" onclick="AU.email=$('rsEmail').value.trim();AU.kind='signup';resendNow()"><span>ابعت رابط تأكيد جديد</span></button>`}
+async function showReturn(){
+  const r=window.AUTH_RETURN;if(!r)return;window.AUTH_RETURN=null;
+  if(r.flash){gView("login");gMsg(r.flash,"ok");return}
+  if(r.error){failCard("الرابط مش شغال");return}
+  if(r.recovery){RECOVERY_MODE=true;const{error}=await sb.auth.setSession({access_token:r.recovery.at,refresh_token:r.recovery.rt});
+    if(error){RECOVERY_MODE=false;failCard("رابط تغيير كلمة السر مش شغال");return}gView("recover");return}
+  const el=$("gConfirm");el.hidden=false;el.className="au-card cok";
   el.innerHTML=`<div class="confetti" id="confetti"></div><div class="cfx"><svg viewBox="0 0 96 96"><circle class="cf-ring" cx="48" cy="48" r="46"/><circle class="cf-arc" cx="48" cy="48" r="46" transform="rotate(-90 48 48)"/><path class="cf-check" d="M30 50l13 13 24-28"/></svg></div>
     <h3>تم تأكيد بريدك الإلكتروني</h3>${r.email?`<div class="cemail">${esc(r.email)}</div>`:""}
     <p>حسابك اتأكّد وبقى جاهز. ادخل بكلمة السر اللي اخترتها.</p>
     <div class="cstep"><span>① أنشأت الحساب</span><span>②<b> أكّدت البريد ✓</b></span><span>③ سجّل دخولك</span></div>`;
-  if(r.email)$("lEmail").value=r.email;
+  gView("login");if(r.email)$("lEmail").value=r.email;
   const cf=$("confetti"),cols=["#4fe3b0","#e0b87c","#7cc8f0","#c79bf2","#f08fb0"];
   for(let i=0;i<30;i++){const n=document.createElement("i");n.style.left=(Math.random()*100)+"%";n.style.background=cols[i%5];n.style.animationDelay=(Math.random()*.9)+"s";n.style.transform=`rotate(${Math.random()*360}deg)`;cf.appendChild(n)}
   setTimeout(()=>{const pw=$("lPass");if(pw)pw.focus()},900);
 }
 const ROLE_AR={admin:"المبرمج (مدير)",investor:"مستثمر",pending:"قيد المراجعة",rejected:"مرفوض"};
 async function onSession(ses){
+  if(RECOVERY_MODE)return;
   if(!ses){PROFILE=null;CURUID=null;DATA=null;clearInterval(TIMER);TIMER=null;document.body.classList.remove("authed","route-admin");$("admin").hidden=true;$("gate").style.display="";$("gAuth").hidden=false;$("gPend").hidden=true;$("app").innerHTML="";gTab("login");loadPublic();showReturn();return}
   if(CURUID===ses.user.id&&PROFILE&&document.body.classList.contains("authed"))return;
   CURUID=ses.user.id;
@@ -542,7 +775,7 @@ async function onSession(ses){
     $("gpText").textContent=rej?"تواصل مع المبرمج لمعرفة السبب.":"تم إنشاء حسابك ("+ses.user.email+"). هيتفعّل أول ما يوافق عليه المبرمج، وبعدها تقدر تدخل لوحتك.";
   }
 }
-function boot(){handleAuthReturn();sb.auth.onAuthStateChange((ev,ses)=>{if(["INITIAL_SESSION","SIGNED_IN","SIGNED_OUT"].includes(ev))setTimeout(()=>onSession(ses),0)})}
+function boot(){initAuthUI();handleAuthReturn();sb.auth.onAuthStateChange((ev,ses)=>{if(["INITIAL_SESSION","SIGNED_IN","SIGNED_OUT"].includes(ev))setTimeout(()=>onSession(ses),0)})}
 /* ---------- admin center (standalone page) ---------- */
 let ADM={sec:"overview",meta:{users:[],pending:0}};
 const ADM_SECS=[["overview","grid","نظرة عامة","الحالة والتنبيهات"],["sub","star","اشتراكات Pro","تأكيد اشتراك وربحه"],["pay","wallet","دفعات المستثمرين","الاستثمار وقيمة المنصة"],["exp","server","المصروفات","أين صُرفت الأموال"],["num","users","الأرقام والحملة","معلمون وطلاب وإعلان"],["profit","coin","تسليم الأرباح","استلام كل مساهم"],["users","lock","المستخدمون","موافقات ودعوات"],["log","file","سجل العمليات","من فعل ماذا ومتى"]];
