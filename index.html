@@ -320,7 +320,7 @@ body.route-admin .shell{display:none}
 .au-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(circle at 50% 38%,#000,transparent 72%);mask-image:radial-gradient(circle at 50% 38%,#000,transparent 72%)}
 .au-shell{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center;max-width:1100px;min-height:100%;margin:0 auto;padding:26px 8px}
 .au-hero{text-align:right}
-.au-mane{position:relative;width:min(300px,60vw);aspect-ratio:1;margin-bottom:18px}
+.au-mane{position:relative;width:min(330px,64vw);aspect-ratio:1;margin-bottom:18px}
 .au-mane svg{width:100%;height:100%;animation:spin 120s linear infinite}
 .au-mane line{animation:tw 4s ease-in-out infinite}
 @keyframes tw{0%,100%{opacity:.3}50%{opacity:1}}
@@ -390,10 +390,18 @@ body.route-admin .shell{display:none}
 @media (max-width:899px){
  .au-shell{grid-template-columns:1fr;gap:10px;padding:10px 0 30px}
  .au-hero{text-align:center;display:flex;flex-direction:column;align-items:center}
- .au-mane{width:150px;margin-bottom:6px}.au-pts{display:none}.au-tag{font-size:14px;margin:8px 0 12px}.au-title{font-size:36px}
+ .au-mane{width:200px;margin-bottom:4px}.au-pts{display:none}.au-tag{font-size:14px;margin:8px 0 12px}.au-title{font-size:36px}
  .au-stats{grid-template-columns:repeat(4,1fr);width:100%;gap:6px}.au-stat{min-width:0;padding:8px 4px;text-align:center}.au-stat b{font-size:17px}.au-stat>span{font-size:10.5px}
  .au-side{max-width:520px}}
 @media (prefers-reduced-motion:reduce){.au-mane svg,.au-bg i,.au-mane line,.au-env,.au-card.shake{animation:none}}
+.au-wolf{position:absolute;inset:0;margin:auto;width:70%;aspect-ratio:653/614;transform:perspective(700px) translate(var(--tx,0),var(--ty,0)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out;will-change:transform}
+.au-wolf img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 26px rgba(56,214,232,.38)) drop-shadow(0 14px 26px rgba(0,0,0,.65));animation:breathe 6s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.035)}}
+.weye{position:absolute;width:15%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(150,255,255,.95) 0,rgba(56,214,232,.55) 32%,transparent 70%);mix-blend-mode:screen;pointer-events:none;animation:eyeglow 3.2s ease-in-out infinite}
+.weye+.weye{animation-delay:.12s}
+@keyframes eyeglow{0%,100%{opacity:.45;transform:translate(-50%,-50%) scale(.85)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}}
+.au-mane::before{content:"";position:absolute;inset:14%;border-radius:50%;background:radial-gradient(circle,rgba(56,214,232,.22),rgba(79,227,176,.08) 55%,transparent 72%);filter:blur(10px);animation:breathe 6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.au-wolf img,.weye,.au-mane::before{animation:none}.au-wolf{transition:none}}
 .cap{grid-column:span 12;padding:18px 20px}
 .capbar{display:flex;height:14px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.08);margin:12px 0 10px}
 .capbar i{display:block;height:100%;transition:width 1s ease}
@@ -420,13 +428,14 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:22px}
 @media (prefers-reduced-motion:reduce){.card{animation:none;opacity:1;transform:none}.dot{animation:none}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<link rel="icon" type="image/png" href="wolf-icon.png">
 </head>
 <body>
 <div class="gate" id="gate">
   <div class="au-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><div class="au-grid"></div></div>
   <div class="au-shell">
     <section class="au-hero">
-      <div class="au-mane"><svg id="auMane" viewBox="0 0 200 200" aria-hidden="true"></svg><div class="au-logo">ع</div></div>
+      <div class="au-mane"><svg id="auMane" viewBox="0 0 200 200" aria-hidden="true"></svg><div class="au-wolf" id="auWolf"><img src="wolf.webp" alt="شعار عرين" width="620" height="583" decoding="async" fetchpriority="high"><i class="weye" style="left:37.4%;top:51.8%"></i><i class="weye" style="left:62.8%;top:51.8%"></i></div></div>
       <h1 class="au-title">منصة <b>عرين</b></h1>
       <p class="au-tag">مكانك لمتابعة استثمارك بشفافية: أرقام حقيقية، أرباح بتتوزع بنسبة الأسهم، وكل عملية مسجّلة.</p>
       <ul class="au-pts">
@@ -722,9 +731,14 @@ async function doRecover(ev){ev.preventDefault();gMsg("");const pw=$("rPass").va
   if(error){gMsg(errAr(error),"bad");return false}
   window.AUTH_RETURN={flash:"تم تغيير كلمة السر. سجّل دخولك بها."};RECOVERY_MODE=false;await sb.auth.signOut();return false}
 /* hero art: a "mane" of ticks around the logo */
-function buildMane(){const g=$("auMane");if(!g)return;let h="";const n=96,cols=["#4fe3b0","#4fe3b0","#e0b87c"];
-  for(let i=0;i<n;i++){const a=i/n*Math.PI*2,lg=i%4===0,r1=lg?62:70,r2=lg?96:90;h+=`<line x1="${(100+r1*Math.cos(a)).toFixed(1)}" y1="${(100+r1*Math.sin(a)).toFixed(1)}" x2="${(100+r2*Math.cos(a)).toFixed(1)}" y2="${(100+r2*Math.sin(a)).toFixed(1)}" stroke="${cols[i%3]}" stroke-width="${lg?2.6:1.6}" stroke-linecap="round" style="animation-delay:${((i%16)*.25).toFixed(2)}s"/>`}g.innerHTML=h}
-function initAuthUI(){document.querySelectorAll("[data-ic]").forEach(e=>e.innerHTML=ic(e.dataset.ic));buildMane();welcomeBack()}
+function buildMane(){const g=$("auMane");if(!g)return;let h="";const n=108,cols=["#4fe3b0","#38d6e8","#cf8f62"];
+  for(let i=0;i<n;i++){const a=i/n*Math.PI*2,lg=i%4===0,r1=lg?78:84,r2=lg?99:94;h+=`<line x1="${(100+r1*Math.cos(a)).toFixed(1)}" y1="${(100+r1*Math.sin(a)).toFixed(1)}" x2="${(100+r2*Math.cos(a)).toFixed(1)}" y2="${(100+r2*Math.sin(a)).toFixed(1)}" stroke="${cols[i%3]}" stroke-width="${lg?2.6:1.6}" stroke-linecap="round" style="animation-delay:${((i%16)*.25).toFixed(2)}s"/>`}g.innerHTML=h}
+function initWolf(){const w=$("auWolf");if(!w||matchMedia("(prefers-reduced-motion:reduce)").matches||!matchMedia("(hover:hover)").matches)return;
+  const g=$("gate");g.addEventListener("pointermove",e=>{const r=w.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+    const dx=Math.max(-1,Math.min(1,(e.clientX-cx)/(innerWidth/2))),dy=Math.max(-1,Math.min(1,(e.clientY-cy)/(innerHeight/2)));
+    w.style.setProperty("--ry",(dx*10).toFixed(2)+"deg");w.style.setProperty("--rx",(-dy*7).toFixed(2)+"deg");w.style.setProperty("--tx",(dx*6).toFixed(1)+"px");w.style.setProperty("--ty",(dy*5).toFixed(1)+"px")});
+  g.addEventListener("pointerleave",()=>{["--ry","--rx","--tx","--ty"].forEach(k=>w.style.removeProperty(k))})}
+function initAuthUI(){initWolf();document.querySelectorAll("[data-ic]").forEach(e=>e.innerHTML=ic(e.dataset.ic));buildMane();welcomeBack()}
 async function logout(){await sb.auth.signOut()}
 /* ---------- email links landing (confirm / recovery) ---------- */
 function handleAuthReturn(){
